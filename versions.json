@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-09T18:57:26Z",
+    "generated":  "2026-12-09T19:07:57Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -22,17 +22,17 @@
                      {
                          "id":  "faderhaus",
                          "repo":  "Faderhaus-vst/faderhaus",
-                         "version":  "2.1.3",
-                         "tag":  "v2.1.3",
-                         "date":  "2026-12-06T17:22:23Z",
-                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.1.3",
-                         "notes":  "- Produktkarten, Collections und Neuigkeiten zeigen jetzt einen Screenshot des Plugins bzw. der App statt des großen Symbols; das Symbol bleibt als kleines Abzeichen.\n- Zwei Punkte unten links wechseln zwischen heller und dunkler Ansicht. Zuerst erscheint die, die zum Modus von Faderhaus bzw. Windows passt.\n- Die Screenshots laden im Hintergrund und werden zwischengespeichert; Produkte ohne Screenshot behalten ihr Symbol.",
-                         "notes_en":  "- Product cards, collections and news now show a screenshot of each plugin or app instead of the large symbol; the symbol stays as a small badge.\n- Two dots at the bottom left switch between the light and the dark look. It starts with the one that matches your Faderhaus/Windows mode.\n- Screenshots load in the background and are cached; products without a screenshot keep their symbol.",
+                         "version":  "2.1.4",
+                         "tag":  "v2.1.4",
+                         "date":  "2026-12-09T19:07:54Z",
+                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.1.4",
+                         "notes":  "- Zwei Bereiche: „Alle Produkte“, nach Kategorie gruppiert mit einer Trennlinie je Gruppe, und „Collections“, wo ein Klick die Produkte einer Collection zeigt. „Meine Produkte“ gibt es nicht mehr, alles gehört dir; der Knopf jeder Karte zeigt den Stand: Installieren, Starten oder Update.\n- Alle Seiten nutzen die volle Fensterbreite: mehr Spalten bei breitem Fenster, kein leerer Rand rechts und links.\n- Collections mit einem Klick installieren („Alle installieren“ / „Fehlende installieren“); neue Collection Apps.\n- „Aktualisieren“ für ein einzelnes Plugin funktioniert wieder.\n- Ruhigere Auswahl und Fokus: keine Eck-Markierungen oder Punkte mehr an Pillen und Seitenleiste; ein Fokusring erscheint nur bei Tastaturbedienung.\n- Die Produktseite bleibt bei vielen Produkten auf hochauflösenden Bildschirmen nicht mehr leer.\n- Nach einem Plugin-Update erscheinen sein neuer Screenshot und sein Logo sofort.\n- Letzte Reste von NeuralNote entfernt.\n- Critter Band (früher Hummingbird) ersetzt eine vorhandene Hummingbird-Installation: Sie erscheint als Update, alte Dateien und Verknüpfungen werden übernommen.\n- Neuer Knopf „Spenden“ oben: öffnet die Ko-fi-Seite von Faderhaus. Faderhaus bleibt kostenlos, Spenden ist freiwillig.\n- Höchstens alle zwei Wochen fragt ein kleiner Hinweis unten rechts, ob du das Projekt unterstützen möchtest (nie in der ersten Woche, nie während Installationen, mit einem Klick weg). Abschalten in Einstellungen › Faderhaus.",
+                         "notes_en":  "- Two areas: \"All products\", grouped by category with a divider per group, and \"Collections\", where one click shows a collection\u0027s products. \"My Products\" is gone, everything is yours; each card\u0027s button shows its state: Install, Launch or Update.\n- All pages use the full window width: more columns on wide windows, no empty space left and right.\n- Collections install in one click (\"Install all\" / \"Install missing\"); new collection Apps.\n- \"Update\" on a single plugin works again.\n- Cleaner selection and focus: no more corner marks or dots around pills and sidebar entries; a focus ring only appears when you use the keyboard.\n- The product page no longer stays empty with many products on high-resolution screens.\n- After a plugin update its new screenshot and logo appear right away.\n- Removed the last leftovers of NeuralNote.\n- Critter Band (formerly Hummingbird) replaces an existing Hummingbird install: it shows up as an update, and old files and shortcuts are taken over.\n- New \"Donate\" button at the top: opens the Faderhaus Ko-fi page. Faderhaus stays free; donating is voluntary.\n- Every two weeks at most, a small note at the bottom right asks if you\u0027d like to support the project (never in the first week, never during installs, gone with one click). You can turn it off in Settings › Faderhaus.",
                          "assets":  [
                                         {
                                             "name":  "Faderhaus.exe",
-                                            "size":  12198912,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.1.3/Faderhaus.exe"
+                                            "size":  12261888,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.1.4/Faderhaus.exe"
                                         }
                                     ]
                      },
