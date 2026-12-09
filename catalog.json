@@ -1901,6 +1901,26 @@
           "PB Reverb 4D.vst3"
         ]
       }
+    },
+    {
+      "id": "pb-key-finder",
+      "name": "FH Key Finder",
+      "description": "Erkennt die Tonart eines Songs: mithören oder Audiodatei ablegen, Tonart mit Sicherheit, Camelot und Open Key, Tuning, Tempo und Tonartwechsel. Sendet die Tonart an FH Tune und andere Faderhaus-Plugins.",
+      "description_en": "Finds the key of a song: listen along or drop an audio file; key with confidence, Camelot and Open Key, tuning, tempo and key changes. Sends the key to FH Tune and other Faderhaus plugins.",
+      "repo": "Faderhaus-vst/fh-key-finder",
+      "category": "Werkzeuge & Apps",
+      "collections": [
+        "mixing-essentials"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#52d6a6",
+      "vst3": {
+        "asset": "FHKeyFinder.vst3.zip",
+        "bundle": "FH Key Finder.vst3",
+        "oldBundles": [
+          "PB Key Finder.vst3"
+        ]
+      }
     }
   ]
 }

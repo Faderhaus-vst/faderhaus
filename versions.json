@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-09T16:22:27Z",
+    "generated":  "2026-12-09T18:57:26Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -616,6 +616,23 @@
                                             "name":  "FHHeirloom.vst3.zip",
                                             "size":  5274179,
                                             "url":  "https://github.com/Faderhaus-vst/fh-heirloom/releases/download/v0.1.0/FHHeirloom.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-key-finder",
+                         "repo":  "Faderhaus-vst/fh-key-finder",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-09T18:54:01Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHKeyFinder.vst3.zip",
+                                            "size":  4581195,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.0/FHKeyFinder.vst3.zip"
                                         }
                                     ]
                      },
