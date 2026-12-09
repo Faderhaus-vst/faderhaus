@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-09T14:04:08Z",
+    "generated":  "2026-12-09T16:04:19Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -939,6 +939,23 @@
                                             "name":  "FHReverb2.vst3.zip",
                                             "size":  4576560,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.0/FHReverb2.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-reverb-3d",
+                         "repo":  "Faderhaus-vst/fh-reverb-4d",
+                         "version":  "1.4.0",
+                         "tag":  "v1.4.0",
+                         "date":  "2026-12-09T16:03:49Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/tag/v1.4.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHReverb4D.vst3.zip",
+                                            "size":  4735326,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.4.0/FHReverb4D.vst3.zip"
                                         }
                                     ]
                      },
