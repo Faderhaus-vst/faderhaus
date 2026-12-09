@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-09T16:04:19Z",
+    "generated":  "2026-12-09T16:22:27Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -39,17 +39,17 @@
                      {
                          "id":  "hummingbird",
                          "repo":  "Faderhaus-vst/critter-band",
-                         "version":  "1.0.0",
-                         "tag":  "v1.0.0",
-                         "date":  "2026-12-09T00:35:55Z",
-                         "url":  "https://github.com/Faderhaus-vst/critter-band/releases/tag/v1.0.0",
-                         "notes":  "Erste öffentliche Version: Singen oder Beatboxen ins Mikro spielt deine DAW als MIDI (Hummingbird Melodie, Bee Akkorde, Frog Drums), mit Edit-Modus, Slide-Erkennung und eigenem App-Icon.",
-                         "notes_en":  "- First public release: sing or beatbox into the mic and play your DAW (Hummingbird: melody, Bee: chords, Frog: drums) as MIDI\n- Edit mode with piano roll, slide detection, follow-pitch view, own app icon\n- Built and tested locally",
+                         "version":  "1.1.0",
+                         "tag":  "v1.1.0",
+                         "date":  "2026-12-09T16:21:56Z",
+                         "url":  "https://github.com/Faderhaus-vst/critter-band/releases/tag/v1.1.0",
+                         "notes":  "Dunkelmodus: Darstellung System / Hell / Dunkel in den Einstellungen; dazu ist der fehlende JUCE-Submodul-Eintrag im Repository ergänzt.",
+                         "notes_en":  "## Dark mode\n- **Appearance** in the settings: **System**, **Light** or **Dark**. System follows the Windows app mode; your choice is saved.\n- Dark colours for all three animals, the piano roll, the chord strip, the grid and the drum lanes: an evening sky for Hummingbird, dark honeycomb for Bee and night over the pond for Frog.\n- Contrast checked against WCAG AA in both modes.\n## Fix\n- The JUCE submodule entry was missing in the repository, so `git clone --recursive` now fetches JUCE again.\nDownload `CritterBand-Standalone.zip` and keep all three files together (`Critter Band.exe` with the Windows MIDI Services library).",
                          "assets":  [
                                         {
                                             "name":  "CritterBand-Standalone.zip",
-                                            "size":  6591047,
-                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.0.0/CritterBand-Standalone.zip"
+                                            "size":  6595998,
+                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.1.0/CritterBand-Standalone.zip"
                                         }
                                     ]
                      },
