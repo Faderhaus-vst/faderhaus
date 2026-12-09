@@ -1,15 +1,112 @@
+<p align="center"><img src="Resources/faderhaus-icon-256.png" width="128" alt="Faderhaus logo"></p>
+
 # Faderhaus
 
-**Faderhaus** is a free Windows app that installs, updates and organizes every Faderhaus plugin and app with one click.
+**[Download Faderhaus for Windows](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus.exe)** —
+start it once and it installs itself to `%LOCALAPPDATA%\Programs\Faderhaus` with a Start menu entry
+(no admin rights; "Run without installing" keeps it portable). Uninstall via Windows *Apps & Features*.
 
-- **Download:** [latest Faderhaus.exe](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus.exe), or see [Releases](https://github.com/Faderhaus-vst/faderhaus/releases).
-- **Website:** https://faderhaus-vst.github.io
-- **Plugins:** every Faderhaus plugin is free and open source. Each one has its own repository in the [Faderhaus-vst](https://github.com/Faderhaus-vst) organization, with its source code and license.
-- **Support (voluntary):** https://ko-fi.com/faderhaus. Support unlocks nothing; everything stays free.
-- **Bugs and ideas:** [Issues](https://github.com/Faderhaus-vst/faderhaus/issues)
+The app for every Faderhaus plugin and app: shows the installed and latest version, installs, updates,
+uninstalls, and launches apps and standalone versions. Everything is free and open source.
 
-This repository holds the app's downloads and the data it reads: `catalog.json` (all products), `versions.json` (latest versions), `news.json` and `previews/`. The source code of the Faderhaus app itself is not public.
+Every product has its own repo in the [`Faderhaus-vst`](https://github.com/Faderhaus-vst) organization
+(the FH plugins as `fh-…`, plus `vocal-chain`, `audio-splitter`, `microwave`, `shufflefx`, `critter-band`).
+The app itself lives here, in `Faderhaus-vst/faderhaus`: source code (AGPLv3), releases and the data the app reads
+(`catalog.json`, `versions.json`, `news.json`, `previews/`).
+
+It installs without admin rights wherever possible:
+
+- VST3 plugins to `C:\Program Files\Common Files\VST3\Faderhaus` (scanned by every DAW; the folder can be changed in the settings)
+- Apps/standalones to `%LOCALAPPDATA%\Programs\<Name>\`
+
+Existing installations are detected; the version is read directly from the files.
+
+## Catalog, versions, downloads
+
+The app needs **no token and no account**: it reads `catalog.json`, `versions.json` and `news.json` as
+raw files from `Faderhaus-vst/faderhaus` and downloads release files directly from GitHub. There are no other servers
+and no telemetry. This is controlled by the CMake option `FADERHAUS_PUBLIC_SOURCE` (default `ON`); details in
+[`docs/go-live.md`](docs/go-live.md) (German). After every release: `tools/update-index.ps1`.
+
+## Language
+
+Faderhaus is available in English and German. The default is "Like Windows": German Windows → German, otherwise English.
+Under *Language* in the settings it can be fixed to English or German; the switch takes effect immediately
+(the window content is rebuilt; if an installation is running, afterwards).
+
+- Texts live in the source as `L ("Deutsch", "English")` (`Source/Lang.h`).
+- Catalog: `name_en` / `description_en` next to `name` / `description` (if missing, the German text is used).
+  Products keep referring to categories by their German name or their `key`.
+- *Plugin language* writes `%APPDATA%\Faderhaus\settings.json` with `{"pluginLanguage": "en" | "de"}`;
+  all FH plugins read this file (if it is missing, English applies).
+- Testing without changing the system: `--syslang de|en` (pretends Windows is set that way), `--lang system|en|de`
+  (this launch only), for snapshots `--switchlang en` (switches without restart after 6 s).
+  Self-test: `Faderhaus.exe --langtest <folder>` → `<folder>\langtest.txt`.
+
+## Adding new plugins
+
+The product list is [`catalog.json`](catalog.json) in this repo. The app loads it on every start,
+so a new plugin needs **no new app version**, only an entry in `catalog.json`
+(pushed to `main`). The built-in copy is only a fallback.
+
+For the app to install a plugin, its release must contain these files:
+
+| Part | Release file | Contents |
+|---|---|---|
+| `vst3` | `<Name>.vst3.zip` | the bundle `<Name>.vst3/` |
+| `standalone` | `<Name>-Standalone.zip` | `<Name>.exe` |
+| `app` | `<Name>.exe` or a `.zip` containing the `.exe` | |
+
+## Updates
+
+- Products: the card shows "Update"; at the top there is "Update all" when several are pending.
+  If a plugin is currently loaded in a host, the app stops with a notice instead of installing halfway.
+- The app itself: notice at the top → *Update* → downloads, replaces the .exe and restarts
+  (release asset `Faderhaus.exe`).
+- Checked on start, every 6 hours and via the circular arrow.
+
+## Building
+
+```bash
+git clone --recurse-submodules https://github.com/Faderhaus-vst/faderhaus.git
+```
+
+```bash
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+```
+
+```bash
+cmake --build build --config Release
+```
+
+Installation self-test (offline, installs into a test folder):
+`Faderhaus.exe --selftest --out <folder> --vst3 <X.vst3.zip> --standalone <X-Standalone.zip> --app <App.exe> [--hummingbird <CritterBand-Standalone.zip>]`
+Programs (standalone/app as zip): everything next to the `.exe` in the zip (DLLs, `.pri`) goes into the program folder
+and is removed on uninstall (e.g. Critter Band with `Windows.Devices.Midi2.dll`).
+
+## Support / Unterstützen
+
+Faderhaus is and will stay free and open source. If you like it, you can support it on
+**[Ko-fi](https://ko-fi.com/faderhaus)**. Support is voluntary and unlocks nothing: no features, no early access,
+no priority support; everything stays the same for everyone. In the app: the *Donate* button at the top and
+Settings › Faderhaus › *Support the project*, plain links that open Ko-fi in your browser, with no tracking.
+At most every two weeks a small, dismissible note asks once; it can be turned off in the settings.
+Details: [docs/support.md](docs/support.md).
+
+*Deutsch:* Faderhaus ist und bleibt kostenlos und Open Source. Wer mag, kann es auf
+**[Ko-fi](https://ko-fi.com/faderhaus)** unterstützen. Das ist freiwillig und schaltet nichts frei: keine Funktionen,
+kein früherer Zugang, kein bevorzugter Support. In der App: der Knopf *Spenden* oben und Einstellungen › Faderhaus ›
+*Projekt unterstützen*, einfache Links, die Ko-fi im Browser öffnen, ohne Tracking. Höchstens alle zwei Wochen fragt
+ein kleiner Hinweis einmal nach; er lässt sich in den Einstellungen abschalten.
+
+## License
+
+Own code: GNU AGPLv3. Built with JUCE (AGPLv3) and the VST3 SDK (MIT); font Source Sans 3 (SIL Open Font
+License 1.1). The full list is in the app under Settings › Licenses. VST is a trademark of
+Steinberg Media Technologies GmbH.
 
 ---
 
-**Deutsch:** Faderhaus ist eine kostenlose Windows-App, die alle Faderhaus-Plugins und -Apps mit einem Klick installiert, aktualisiert und ordnet. Download über die [Releases](https://github.com/Faderhaus-vst/faderhaus/releases) oder die Website. Alle Plugins sind kostenlos und Open Source, jedes in seinem eigenen Repository. Dieses Repository enthält nur die Downloads und die Daten der App; der Quellcode der App selbst ist nicht öffentlich.
+**Deutsch:** Faderhaus ist eine kostenlose Open-Source-App für Windows, die alle Faderhaus-Plugins und -Apps mit einem
+Klick installiert, aktualisiert und ordnet. Download über die [Releases](https://github.com/Faderhaus-vst/faderhaus/releases).
+Dieses Repository enthält den Quellcode der App (AGPLv3), die Releases und die Daten, die sie liest.
