@@ -1,0 +1,1084 @@
+{
+ "collections": [
+  {
+   "id": "essentials",
+   "name": "Essentials",
+   "name_en": "Essentials",
+   "k": "ess"
+  },
+  {
+   "id": "advanced",
+   "name": "Advanced",
+   "name_en": "Advanced",
+   "k": "adv"
+  },
+  {
+   "id": "vintage",
+   "name": "Vintage",
+   "name_en": "Vintage",
+   "k": "vin"
+  },
+  {
+   "id": "vocal-essentials",
+   "name": "Vocals",
+   "name_en": "Vocals",
+   "k": "vess"
+  },
+  {
+   "id": "vocal-advanced",
+   "name": "Vocal Advanced",
+   "name_en": "Vocal Advanced",
+   "k": "vadv"
+  },
+  {
+   "id": "mixing-essentials",
+   "name": "Mixing",
+   "name_en": "Mixing",
+   "k": "mix"
+  },
+  {
+   "id": "mastering-essentials",
+   "name": "Mastering",
+   "name_en": "Mastering",
+   "k": "mast"
+  },
+  {
+   "id": "instruments",
+   "name": "Instrumente",
+   "name_en": "Instruments",
+   "k": "inst"
+  },
+  {
+   "id": "more",
+   "name": "Weiteres",
+   "name_en": "More",
+   "k": "more"
+  },
+  {
+   "id": "apps",
+   "name": "Apps",
+   "name_en": "Apps",
+   "k": "apps"
+  },
+  {
+   "id": "visualize",
+   "name": "Visualize",
+   "name_en": "Visualize",
+   "k": "vis"
+  }
+ ],
+ "categories": [
+  {
+   "k": "dyn",
+   "name": "Dynamik",
+   "name_en": "Dynamics",
+   "flFolder": "Dynamics"
+  },
+  {
+   "k": "eq",
+   "name": "Filter & EQ",
+   "name_en": "Filter & EQ",
+   "flFolder": "Filter"
+  },
+  {
+   "k": "dist",
+   "name": "Verzerrung",
+   "name_en": "Distortion",
+   "flFolder": "Distortion"
+  },
+  {
+   "k": "mod",
+   "name": "Modulation",
+   "name_en": "Modulation",
+   "flFolder": "Flanger"
+  },
+  {
+   "k": "time",
+   "name": "Delay & Hall",
+   "name_en": "Delay & Reverb",
+   "flFolder": "Delay reverb"
+  },
+  {
+   "k": "pitch",
+   "name": "Pitch & Effekte",
+   "name_en": "Pitch & Effects",
+   "flFolder": "Misc"
+  },
+  {
+   "k": "util",
+   "name": "Stereo & Utility",
+   "name_en": "Stereo & Utility",
+   "flFolder": "Gain"
+  },
+  {
+   "k": "tool",
+   "name": "Werkzeuge & Apps",
+   "name_en": "Tools & Apps",
+   "flFolder": ""
+  }
+ ],
+ "products": [
+  {
+   "id": "pb-leveler",
+   "name": "FH Leveler",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-compressor",
+   "name": "FH Compressor",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-dynamics",
+   "name": "FH Dynamics",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-gate",
+   "name": "FH Gate",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-limiter",
+   "name": "FH Limiter",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-transient-shaper",
+   "name": "FH Transient Shaper",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-kick-duck",
+   "name": "FH Kick Duck",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-transient-shaper-2",
+   "name": "FH Transient Shaper 2",
+   "status": "test",
+   "collections": [
+    "adv",
+    "mast",
+    "mix"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-compressor-2",
+   "name": "FH Compressor 2",
+   "status": "bau",
+   "collections": [
+    "adv",
+    "mix",
+    "mast"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-limiter-2",
+   "name": "FH Limiter 2",
+   "status": "bau",
+   "collections": [
+    "adv",
+    "mast"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-master",
+   "name": "FH Master",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-maximizer",
+   "name": "FH Maximizer",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-vintage-comp",
+   "name": "FH Vintage Comp",
+   "status": "test",
+   "collections": [
+    "vin"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-vintage-limiter",
+   "name": "FH Vintage Limiter",
+   "status": "test",
+   "collections": [
+    "vin"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-bass-control",
+   "name": "FH Bass Control",
+   "status": "test",
+   "collections": [
+    "vin"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-bass-control-2",
+   "name": "FH Bass Control 2",
+   "status": "test",
+   "collections": [
+    "adv",
+    "mix"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-unlimiter",
+   "name": "FH Unlimiter",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-gate-2",
+   "name": "FH Gate 2",
+   "status": "bau",
+   "collections": [
+    "adv",
+    "mix"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-multiband",
+   "name": "FH Multiband",
+   "status": "bau",
+   "collections": [
+    "adv",
+    "mast"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-spectral",
+   "name": "FH Spectral",
+   "status": "bau",
+   "collections": [
+    "adv",
+    "mast",
+    "mix"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "vocal-compressor",
+   "name": "FH Vocal Compressor",
+   "status": "pub",
+   "collections": [
+    "vess",
+    "vadv"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "noise-gate",
+   "name": "FH Vocal Gate",
+   "status": "pub",
+   "collections": [
+    "vess",
+    "vadv"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "vocal-limiter",
+   "name": "FH Vocal Limiter",
+   "status": "pub",
+   "collections": [
+    "vess",
+    "vadv"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-de-esser",
+   "name": "FH De-Esser",
+   "status": "test",
+   "collections": [
+    "vess",
+    "vadv",
+    "mix"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-eq",
+   "name": "FH EQ",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-filter",
+   "name": "FH Filter",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-comb-filter",
+   "name": "FH Comb Filter",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-ladder-filter",
+   "name": "FH Ladder Filter",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-nonlinear-filter",
+   "name": "FH Nonlinear Filter",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-formant-filter",
+   "name": "FH Formant Filter",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-resonator",
+   "name": "FH Resonator",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-eq-2",
+   "name": "FH EQ 2",
+   "status": "pub",
+   "collections": [
+    "adv",
+    "mix",
+    "mast",
+    "vadv"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-filter-2",
+   "name": "FH Filter 2",
+   "status": "bau",
+   "collections": [
+    "adv"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-filter-table",
+   "name": "FH Filter Table",
+   "status": "idee",
+   "collections": [
+    "ess"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-vintage-eq",
+   "name": "FH Vintage EQ",
+   "status": "test",
+   "collections": [
+    "vin"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-low-end",
+   "name": "FH Low End",
+   "status": "test",
+   "collections": [
+    "vin"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-stabilizer",
+   "name": "FH Stabilizer",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-clarity",
+   "name": "FH Clarity",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-match-eq",
+   "name": "FH Match EQ",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-stem-eq",
+   "name": "FH Stem EQ",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "eq"
+  },
+  {
+   "id": "pb-bitcrush",
+   "name": "FH Bitcrush",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-distortion",
+   "name": "FH Distortion",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-phase-distortion",
+   "name": "FH Phase Distortion",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-shaper",
+   "name": "FH Shaper",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-saturation",
+   "name": "FH Saturation",
+   "status": "test",
+   "collections": [
+    "ess"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-clipper",
+   "name": "FH Clipper",
+   "status": "bau",
+   "collections": [
+    "ess"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-saturation-2",
+   "name": "FH Saturation 2",
+   "status": "test",
+   "collections": [
+    "adv",
+    "mast",
+    "vadv",
+    "mix"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-boom",
+   "name": "FH Boom",
+   "status": "bau",
+   "collections": [
+    "more"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "microwave",
+   "name": "FH Microwave",
+   "status": "pub",
+   "collections": [
+    "more"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-shaper-table",
+   "name": "FH Shaper Table",
+   "status": "idee",
+   "collections": [
+    "ess"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-tape",
+   "name": "FH Tape",
+   "status": "test",
+   "collections": [
+    "vin"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-chorus",
+   "name": "FH Chorus",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-ensemble",
+   "name": "FH Ensemble",
+   "status": "pub",
+   "collections": [
+    "ess",
+    "vadv"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-flanger",
+   "name": "FH Flanger",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-phaser",
+   "name": "FH Phaser",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-ring-mod",
+   "name": "FH Ring Mod",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-frequency-shifter",
+   "name": "FH Frequency Shifter",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-trance-gate",
+   "name": "FH Trance Gate",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-multitap-mod",
+   "name": "FH Multitap Mod",
+   "status": "idee",
+   "collections": [
+    "adv"
+   ],
+   "category": "mod"
+  },
+  {
+   "id": "pb-delay",
+   "name": "FH Delay",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-dual-delay",
+   "name": "FH Dual Delay",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-reverb",
+   "name": "FH Reverb",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-reverser",
+   "name": "FH Reverser",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-delay-2",
+   "name": "FH Delay 2",
+   "status": "pub",
+   "collections": [
+    "adv",
+    "mix",
+    "vadv"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-reverb-2",
+   "name": "FH Reverb 2",
+   "status": "pub",
+   "collections": [
+    "adv",
+    "mix",
+    "vadv"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-reverb-3d",
+   "name": "FH Reverb 4D",
+   "status": "test",
+   "collections": [
+    "adv",
+    "more"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-shimmer",
+   "name": "FH Shimmer",
+   "status": "idee",
+   "collections": [
+    "more"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-plate",
+   "name": "FH Plate",
+   "status": "idee",
+   "collections": [
+    "adv"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-nebula",
+   "name": "FH Nebula",
+   "status": "idee",
+   "collections": [
+    "adv"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-freq-echo",
+   "name": "FH Freq Echo",
+   "status": "idee",
+   "collections": [
+    "more"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-convolver",
+   "name": "FH Convolver",
+   "status": "idee",
+   "collections": [
+    "adv"
+   ],
+   "category": "time"
+  },
+  {
+   "id": "pb-pitch-shifter",
+   "name": "FH Pitch Shifter",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-tune",
+   "name": "FH Tune",
+   "status": "test",
+   "collections": [
+    "mix",
+    "vadv"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-tape-stop",
+   "name": "FH Tape Stop",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-vinyl",
+   "name": "FH Vinyl",
+   "status": "bau",
+   "collections": [
+    "vin",
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-vinyl-2",
+   "name": "FH Vinyl 2",
+   "status": "bau",
+   "collections": [
+    "vin",
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-heirloom",
+   "name": "FH Heirloom",
+   "status": "bau",
+   "collections": [
+    "vin"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "shufflefx",
+   "name": "FH ShuffleFX",
+   "status": "pub",
+   "collections": [
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "vocal-denoise",
+   "name": "FH Vocal Denoise",
+   "status": "pub",
+   "collections": [
+    "vess",
+    "vadv"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "hummingbird",
+   "name": "Critter Band",
+   "status": "pub",
+   "collections": [
+    "inst",
+    "apps"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "pb-gain",
+   "name": "FH Gain",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "pb-stereo",
+   "name": "FH Stereo",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "pb-stereo-2",
+   "name": "FH Stereo 2",
+   "status": "test",
+   "collections": [
+    "adv",
+    "mast",
+    "mix"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "pb-space",
+   "name": "FH Reverb 3D",
+   "status": "test",
+   "collections": [
+    "adv"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "pb-haas",
+   "name": "FH Haas",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "pb-channel-mixer",
+   "name": "FH Channel Mixer",
+   "status": "pub",
+   "collections": [
+    "ess"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "pb-split",
+   "name": "FH Split",
+   "status": "test",
+   "collections": [
+    "more"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "pb-rebalance",
+   "name": "FH Rebalance",
+   "status": "test",
+   "collections": [
+    "mast"
+   ],
+   "category": "util"
+  },
+  {
+   "id": "vocal-chain",
+   "name": "Vocal Chain",
+   "status": "pub",
+   "collections": [
+    "apps"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "audio-splitter",
+   "name": "Audio Splitter",
+   "status": "pub",
+   "collections": [
+    "apps"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "pb-mixer",
+   "name": "FH Mixer",
+   "status": "test",
+   "collections": [
+    "inst"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "pb-transcribe",
+   "name": "FH Transcribe",
+   "status": "bau",
+   "collections": [
+    "adv"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "pb-vocal-strip",
+   "name": "FH Vocal Strip",
+   "status": "test",
+   "collections": [
+    "vadv"
+   ],
+   "category": "dyn"
+  },
+  {
+   "id": "pb-viewer",
+   "name": "FH Viewer",
+   "status": "test",
+   "collections": [
+    "vis"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "pb-hype-fx",
+   "name": "FH Hype FX",
+   "status": "test",
+   "collections": [
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-clipper-2",
+   "name": "FH Clipper 2",
+   "status": "test",
+   "collections": [
+    "mix",
+    "mast"
+   ],
+   "category": "dist"
+  },
+  {
+   "id": "pb-oscilloscope",
+   "name": "FH Oscilloscope",
+   "status": "test",
+   "collections": [
+    "vis"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "pb-key-finder",
+   "name": "FH Key Finder",
+   "status": "test",
+   "collections": [
+    "mix"
+   ],
+   "category": "tool"
+  },
+  {
+   "id": "pb-vocoder",
+   "name": "FH Vocoder",
+   "status": "test",
+   "collections": [
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-talk-box",
+   "name": "FH Talk Box",
+   "status": "test",
+   "collections": [
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-harmonizer",
+   "name": "FH Harmonizer",
+   "status": "test",
+   "collections": [
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-voice-changer",
+   "name": "FH Voice Changer",
+   "status": "test",
+   "collections": [
+    "more"
+   ],
+   "category": "pitch"
+  },
+  {
+   "id": "pb-vocal-chopper",
+   "name": "FH Vocal Chopper",
+   "status": "test",
+   "collections": [
+    "more"
+   ],
+   "category": "pitch"
+  }
+ ]
+}

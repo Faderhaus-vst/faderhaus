@@ -1,0 +1,33 @@
+name: Build
+
+# Nur noch von Hand (Actions sind für das Konto gesperrt; Releases baut release.ps1 lokal).
+# Der Code ist privat: dieser Lauf veröffentlicht NICHTS, er legt die Exe nur als Artefakt ab.
+# Releases erscheinen ausschließlich im Daten-Repo Faderhaus-vst/faderhaus (siehe release.ps1).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: CMake konfigurieren
+        run: cmake -S . -B build -A x64
+
+      - name: Bauen
+        run: cmake --build build --config Release --parallel
+
+      - name: Designsystem testen (WCAG-Kontraste, Schriftskala)
+        run: build/DesignSystemTest_artefacts/Release/DesignSystemTest.exe
+
+      - name: Exe als Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Faderhaus
+          path: build/PluginLauncher_artefacts/Release/Faderhaus.exe

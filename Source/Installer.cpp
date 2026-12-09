@@ -1,0 +1,531 @@
+#include "Installer.h"
+#include "Lang.h"
+#include "Platform.h"
+#include "GitHub.h"
+
+using namespace juce;
+
+namespace Installer
+{
+    namespace
+    {
+        File testRoot, chosenVst3Folder;
+
+        File vst3Binary (const File& bundle)
+        {
+            // Windows-VST3: <Name>.vst3/Contents/x86_64-win/<Name>.vst3 (eine DLL mit Versions-Ressource)
+            return bundle.getChildFile ("Contents").getChildFile ("x86_64-win").getChildFile (bundle.getFileName());
+        }
+
+        File oldSiblingFor (const File& f)
+        {
+            return f.isDirectory() || f.hasFileExtension (".vst3")
+                       ? f.getSiblingFile (f.getFileName() + ".old")
+                       : f.getSiblingFile (f.getFileNameWithoutExtension() + ".old" + f.getFileExtension());
+        }
+
+        File makeTempFolder()
+        {
+            auto dir = File::getSpecialLocation (File::tempDirectory)
+                           .getChildFile ("PluginLauncher-" + Uuid().toDashedString());
+            dir.createDirectory();
+            return dir;
+        }
+
+        /** Ersetzt target durch replacement. Die alte Fassung wird erst beiseitegelegt (geht auch bei
+            laufenden .exe-Dateien) und am Ende gelöscht; klappt das Löschen nicht, räumt cleanUpLeftovers später auf. */
+        Result replaceWith (const File& target, const File& replacement)
+        {
+            target.getParentDirectory().createDirectory();
+            const auto old = oldSiblingFor (target);
+
+            if (old.exists() && ! old.deleteRecursively())
+                return Result::failure (L ("Alte Reste lassen sich nicht entfernen: ", "Cannot remove old leftovers: ") + old.getFullPathName());
+
+            const bool hadOld = target.exists();
+            if (hadOld && ! target.moveFileTo (old))
+                return Result::failure (L ("Kann die installierte Version nicht ersetzen (wird sie gerade benutzt?): ", "Cannot replace the installed version (is it in use?): ")
+                                        + target.getFullPathName());
+
+            bool placed = replacement.moveFileTo (target);
+            if (! placed)
+                placed = replacement.isDirectory() ? replacement.copyDirectoryTo (target) : replacement.copyFileTo (target);
+
+            if (! placed)
+            {
+                if (hadOld)
+                    old.moveFileTo (target); // alte Version wiederherstellen
+                return Result::failure (L ("Neue Version konnte nicht abgelegt werden: ", "Could not store the new version: ") + target.getFullPathName());
+            }
+
+            if (hadOld)
+                old.deleteRecursively(); // scheitert bei laufender .exe -> später
+
+            return Result::success();
+        }
+
+        File findInside (const File& folder, const String& name, bool directory)
+        {
+            const auto direct = folder.getChildFile (name);
+            if (directory ? direct.isDirectory() : direct.existsAsFile())
+                return direct;
+
+            for (const auto& f : folder.findChildFiles (directory ? File::findDirectories : File::findFiles, true, name))
+                return f;
+
+            return {};
+        }
+    }
+
+    void setRootForTesting (const File& root)  { testRoot = root; }
+
+    File getProgramsFolder()
+    {
+        if (testRoot != File())
+            return testRoot;
+
+        return File::getSpecialLocation (File::windowsLocalAppData).getChildFile ("Programs");
+    }
+
+    namespace
+    {
+        File commonVst3()
+        {
+            if (testRoot != File())
+                return testRoot.getChildFile ("Common Files").getChildFile ("VST3");
+            const auto common = SystemStats::getEnvironmentVariable ("CommonProgramFiles", "C:\\Program Files\\Common Files");
+            return File (common).getChildFile ("VST3");
+        }
+    }
+
+    File getDefaultVst3Folder()        { return commonVst3().getChildFile ("Faderhaus"); }
+    File getLegacyVst3Folder()       { return commonVst3().getChildFile ("Patchbay"); }
+
+    File getOldVst3Folder()
+    {
+        return getProgramsFolder().getChildFile ("Common").getChildFile ("VST3");
+    }
+
+    File getVst3Folder()
+    {
+        return chosenVst3Folder != File() ? chosenVst3Folder : getDefaultVst3Folder();
+    }
+
+    void setVst3Folder (const File& folder)  { chosenVst3Folder = folder; }
+
+    std::vector<File> legacyVst3Bundles (const Product& p)
+    {
+        std::vector<File> found;
+        if (! p.vst3.isUsed())
+            return found;
+
+        const auto target = getVst3Folder().getChildFile (p.vst3.bundle);
+        StringArray names (p.vst3.oldBundles);
+        names.addIfNotAlreadyThere (p.vst3.bundle);
+
+        for (auto& folder : { getVst3Folder(), getLegacyVst3Folder(), getOldVst3Folder() })
+            for (auto& name : names)
+                if (const auto f = folder.getChildFile (name); f != target && f.isDirectory())
+                    if (std::find (found.begin(), found.end(), f) == found.end())
+                        found.push_back (f);
+        return found;
+    }
+
+    namespace
+    {
+        /** Alte Bundles entfernen (was gerade geladen ist, bleibt bis zum nächsten Mal); leeren früheren Ordner mit. */
+        StringArray removeLegacyVst3 (const Product& p)
+        {
+            StringArray busy;
+            for (auto& old : legacyVst3Bundles (p))
+            {
+                if (Platform::isFileInUse (vst3Binary (old)))
+                    busy.add (old.getFileName());
+                else
+                    old.deleteRecursively();
+            }
+
+            if (const auto pb = getLegacyVst3Folder(); pb.isDirectory() && pb != getVst3Folder()
+                                                          && pb.getNumberOfChildFiles (File::findFilesAndDirectories) == 0)
+                pb.deleteFile();
+            return busy;
+        }
+    }
+
+    bool canWriteTo (const File& folder)
+    {
+        if (! folder.isDirectory() && ! folder.createDirectory().wasOk())
+            return false;
+
+        const auto probe = folder.getChildFile (".faderhaus-write-test");
+        const bool ok = probe.replaceWithText ("ok");
+        probe.deleteFile();
+        return ok;
+    }
+
+    Result prepareVst3Folder()
+    {
+        const auto folder = getVst3Folder();
+        if (canWriteTo (folder))
+            return Result::success();
+
+        // Einmalig: Faderhaus startet sich selbst mit Admin-Rechten, legt den Ordner an und gibt diesem Benutzer
+        // Schreibrechte darauf - danach installiert und aktualisiert es dort ohne weitere Abfrage.
+        const auto exe = File::getSpecialLocation (File::currentExecutableFile);
+        const auto args = "--prepare-folder \"" + folder.getFullPathName() + "\" --sid " + Platform::currentUserSid();
+
+        if (! Platform::runElevatedAndWait (exe, args, 120000))
+            return Result::failure (L ("Für den VST3-Ordner braucht Faderhaus einmal deine Freigabe (Windows-Abfrage) – ohne kann es dort nicht installieren. Alternativ in den Einstellungen unter Plugin-Ordner einen anderen Ordner wählen.", "Faderhaus needs your permission once for the VST3 folder (Windows prompt) – without it, it cannot install there. Alternatively, choose another folder under Settings › Plugin folders."));
+
+        return canWriteTo (folder) ? Result::success()
+                                   : Result::failure (L ("Der VST3-Ordner ist noch nicht beschreibbar: ", "The VST3 folder is not writable yet: ") + folder.getFullPathName());
+    }
+
+    Result moveFromOldVst3Folder (const std::vector<Product>& products, int& moved)
+    {
+        moved = 0;
+        std::vector<const Product*> toMove;
+        for (auto& p : products)
+            if (p.vst3.isUsed() && getOldVst3Folder().getChildFile (p.vst3.bundle).isDirectory()
+                && getOldVst3Folder() != getVst3Folder())
+                toMove.push_back (&p);
+
+        if (toMove.empty())
+            return Result::success();
+
+        if (auto r = prepareVst3Folder(); ! r.ok)
+            return r;
+
+        StringArray problems;
+        for (auto* p : toMove)
+        {
+            const auto from = getOldVst3Folder().getChildFile (p->vst3.bundle);
+            const auto to = getVst3Folder().getChildFile (p->vst3.bundle);
+
+            if (Platform::isFileInUse (vst3Binary (from)))
+            {
+                problems.add (p->name + L (" ist gerade geladen – bitte DAW/Vocal Chain schließen.", " is currently loaded – please close your DAW/Vocal Chain."));
+                continue;
+            }
+
+            if (to.isDirectory())
+                from.deleteRecursively();   // neue Version liegt schon dort
+            else if (! from.copyDirectoryTo (to) || ! from.deleteRecursively())
+            {
+                problems.add (p->name + L (": Verschieben ging nicht.", ": could not be moved."));
+                continue;
+            }
+            ++moved;
+        }
+
+        return problems.isEmpty() ? Result::success() : Result::failure (problems.joinIntoString ("\n"));
+    }
+
+    const ProductPart& getPart (const Product& p, PartKind kind)
+    {
+        switch (kind)
+        {
+            case PartKind::app:        return p.app;
+            case PartKind::vst3:       return p.vst3;
+            case PartKind::standalone: break;
+        }
+
+        return p.standalone;
+    }
+
+    File getTarget (const Product& p, PartKind kind)
+    {
+        const auto& part = getPart (p, kind);
+
+        if (kind == PartKind::vst3)
+            return getVst3Folder().getChildFile (part.bundle);
+
+        return getProgramsFolder().getChildFile (part.folder).getChildFile (part.exe);
+    }
+
+    std::vector<File> legacyPrograms (const Product& p, PartKind kind)
+    {
+        std::vector<File> found;
+        if (kind == PartKind::vst3)
+            return found;
+
+        const auto target = getTarget (p, kind);
+        for (auto& rel : getPart (p, kind).oldInstalls)
+            if (const auto f = getProgramsFolder().getChildFile (rel.replaceCharacter ('/', File::getSeparatorChar())); f != target && f.existsAsFile())
+                found.push_back (f);
+        return found;
+    }
+
+    namespace
+    {
+        /** Frühere Programm-Orte entfernen (oldInstalls): .exe, mitgelieferte Bibliotheken, leeren Ordner.
+            Verknüpfungen auf die alte .exe zeigen danach auf das neue Ziel (wenn es das gibt). Gibt zurück, was gerade läuft. */
+        StringArray removeLegacyPrograms (const Product& p, PartKind kind)
+        {
+            StringArray busy;
+            const auto target = getTarget (p, kind);
+            for (auto& old : legacyPrograms (p, kind))
+            {
+                if (Platform::isFileInUse (old))
+                {
+                    busy.add (old.getFileName());
+                    continue;
+                }
+
+                if (target.existsAsFile())
+                    Platform::retargetShortcuts (old, target, p.name);
+
+                const auto folder = old.getParentDirectory();
+                old.deleteFile();
+                for (const auto& f : folder.findChildFiles (File::findFiles, false))
+                    if (f.hasFileExtension (".dll;.pri;.pdb") && ! Platform::isFileInUse (f))
+                        f.deleteFile();
+                if (folder.isDirectory() && folder != getProgramsFolder() && folder.getNumberOfChildFiles (File::findFilesAndDirectories) == 0)
+                    folder.deleteRecursively();
+            }
+            return busy;
+        }
+    }
+
+    Installed detect (const Product& p)
+    {
+        Installed result;
+
+        const auto consider = [&result] (const String& version)
+        {
+            if (version.isNotEmpty() && (result.version.isEmpty() || GitHub::compareVersions (version, result.version) > 0))
+                result.version = version;
+        };
+
+        if (p.app.isUsed())
+        {
+            const auto exe = getTarget (p, PartKind::app);
+            if (exe.existsAsFile())
+            {
+                result.app = true;
+                result.launchable = exe;
+                consider (Platform::getFileVersion (exe));
+            }
+            else if (const auto legacy = legacyPrograms (p, PartKind::app); ! legacy.empty())
+            {
+                // früherer Ort/Name (z.B. vor einer Umbenennung): installiert, ein Update ersetzt es
+                result.app = true;
+                result.programLegacy = true;
+                result.launchable = legacy.front();
+                for (auto& f : legacy)
+                    consider (Platform::getFileVersion (f));
+            }
+        }
+
+        if (p.vst3.isUsed())
+        {
+            const auto bundle = getTarget (p, PartKind::vst3);
+            const auto old = getOldVst3Folder().getChildFile (p.vst3.bundle);
+            if (bundle.isDirectory())
+            {
+                result.vst3 = true;
+                consider (Platform::getFileVersion (vst3Binary (bundle)));
+            }
+            else if (old.isDirectory() && old != bundle)
+            {
+                // noch aus Version 2.0.5 und älter: installiert, aber für DAWs unsichtbar
+                result.vst3 = true;
+                result.vst3InOldFolder = true;
+                consider (Platform::getFileVersion (vst3Binary (old)));
+            }
+            else if (const auto legacy = legacyVst3Bundles (p); ! legacy.empty())
+            {
+                // früherer Name ("PB Gain.vst3") oder früherer Ordner (früherer VST3-Unterordner): als installiert zählen,
+                // damit ein Update angeboten wird - das neue Bundle ersetzt dann die alten
+                result.vst3 = true;
+                result.vst3Legacy = true;
+                for (auto& f : legacy)
+                    consider (Platform::getFileVersion (vst3Binary (f)));
+            }
+        }
+
+        if (p.standalone.isUsed())
+        {
+            const auto exe = getTarget (p, PartKind::standalone);
+            if (exe.existsAsFile())
+            {
+                result.standalone = true;
+                if (result.launchable == File())
+                    result.launchable = exe;
+                consider (Platform::getFileVersion (exe));
+            }
+            else if (const auto legacy = legacyPrograms (p, PartKind::standalone); ! legacy.empty())
+            {
+                // früherer Ort/Name, z.B. Hummingbird\Hummingbird.exe vor "Critter Band": installiert, ein Update ersetzt es
+                result.standalone = true;
+                result.programLegacy = true;
+                if (result.launchable == File())
+                    result.launchable = legacy.front();
+                for (auto& f : legacy)
+                    consider (Platform::getFileVersion (f));
+            }
+        }
+
+        if (result.any() && result.version.isEmpty())
+            result.version = "?";
+
+        return result;
+    }
+
+    Result install (const Product& p, PartKind kind, const File& downloaded)
+    {
+        const auto& part = getPart (p, kind);
+        const auto target = getTarget (p, kind);
+
+        if (! downloaded.existsAsFile())
+            return Result::failure (L ("Download fehlt.", "Download missing."));
+
+        // VST3-Ordner beim ersten Mal mit Admin-Freigabe anlegen
+        if (kind == PartKind::vst3)
+            if (auto r = prepareVst3Folder(); ! r.ok)
+                return r;
+
+        // Plugin gerade in einem Host geladen? Dann lieber gar nicht erst anfangen.
+        if (kind == PartKind::vst3 && Platform::isFileInUse (vst3Binary (target)))
+            return Result::failure (p.name + L (" ist gerade in einem Programm geladen (Vocal Chain, FL Studio ...). Bitte dort schließen und erneut versuchen.", " is currently loaded in another program (Vocal Chain, FL Studio ...). Please close it there and try again."));
+
+        // Release-Datei ist direkt die .exe
+        if (! downloaded.hasFileExtension (".zip"))
+        {
+            if (kind == PartKind::vst3)
+                return Result::failure (L ("VST3 muss als .zip veröffentlicht sein.", "VST3 must be published as a .zip."));
+
+            const auto staged = target.getSiblingFile (target.getFileNameWithoutExtension() + ".new.exe");
+            staged.getParentDirectory().createDirectory();
+            staged.deleteFile();
+
+            if (! downloaded.copyFileTo (staged))
+                return Result::failure (L ("Kann nicht schreiben: ", "Cannot write: ") + staged.getFullPathName());
+
+            auto r = replaceWith (target, staged);
+            staged.deleteFile();
+            return r;
+        }
+
+        // .zip entpacken und den passenden Teil herausnehmen
+        const auto temp = makeTempFolder();
+        Result result;
+
+        {
+            ZipFile zip (downloaded);
+            if (zip.getNumEntries() == 0)
+                result = Result::failure (L ("Die Release-Datei ist kein gültiges Zip.", "The release file is not a valid zip."));
+            else if (auto r = zip.uncompressTo (temp, true); r.failed())
+                result = Result::failure (L ("Entpacken fehlgeschlagen: ", "Unpacking failed: ") + r.getErrorMessage());
+        }
+
+        if (result.ok)
+        {
+            const auto source = kind == PartKind::vst3 ? findInside (temp, part.bundle, true)
+                                                       : findInside (temp, part.exe, false);
+
+            if (source == File())
+                result = Result::failure (L ("Im Zip fehlt ", "The zip is missing ") + (kind == PartKind::vst3 ? part.bundle : part.exe) + ".");
+            else
+            {
+                // Programme: alles, was im Zip neben der .exe liegt (DLLs, .pri ...), kommt mit in den Programmordner,
+                // z.B. Hummingbird.exe + Windows.Devices.Midi2.dll
+                if (kind != PartKind::vst3)
+                    for (const auto& extra : source.getParentDirectory().findChildFiles (File::findFiles, false))
+                        if (extra != source && result.ok)
+                            result = replaceWith (target.getSiblingFile (extra.getFileName()), extra);
+
+                if (result.ok)
+                    result = replaceWith (target, source);
+            }
+        }
+
+        // Programm am früheren Ort (oldInstalls) entfernen, Verknüpfungen auf das neue Ziel umstellen
+        if (result.ok && kind != PartKind::vst3)
+            removeLegacyPrograms (p, kind);
+
+        // alte Bundles (frühere Namen, früherer VST3-Unterordner) entfernen, sonst zeigt die DAW das Plugin zweimal
+        if (result.ok && kind == PartKind::vst3)
+            removeLegacyVst3 (p);
+
+        // alte Kopie im früheren Ordner entfernen, sonst gäbe es das Plugin zweimal
+        if (result.ok && kind == PartKind::vst3)
+            if (const auto old = getOldVst3Folder().getChildFile (part.bundle); old != target && old.isDirectory()
+                                                                                && ! Platform::isFileInUse (vst3Binary (old)))
+                old.deleteRecursively();
+
+        temp.deleteRecursively();
+        return result;
+    }
+
+    Result uninstall (const Product& p)
+    {
+        return uninstallParts (p, { PartKind::app, PartKind::vst3, PartKind::standalone });
+    }
+
+    Result uninstallParts (const Product& p, std::vector<PartKind> kinds)
+    {
+        StringArray problems;
+
+        for (auto kind : kinds)
+        {
+            if (! getPart (p, kind).isUsed())
+                continue;
+
+            auto target = getTarget (p, kind);
+            if (kind == PartKind::vst3 && ! target.exists())
+                target = getOldVst3Folder().getChildFile (p.vst3.bundle);   // noch im alten Ordner
+            if (! target.exists())
+                continue;
+
+            const auto inUse = kind == PartKind::vst3 ? Platform::isFileInUse (vst3Binary (target))
+                                                      : Platform::isFileInUse (target);
+            if (inUse)
+            {
+                problems.add (target.getFileName() + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
+                continue;
+            }
+
+            if (! target.deleteRecursively())
+            {
+                problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + target.getFullPathName());
+                continue;
+            }
+
+            // leeren Programmordner mit wegräumen (Einstellungen der App liegen woanders und bleiben)
+            if (kind != PartKind::vst3)
+            {
+                const auto folder = target.getParentDirectory();
+
+                // mitgelieferte Bibliotheken neben der .exe (z.B. Windows.Devices.Midi2.dll) gehören zum Programm
+                for (const auto& f : folder.findChildFiles (File::findFiles, false))
+                    if (f.hasFileExtension (".dll;.pri;.pdb") && ! Platform::isFileInUse (f))
+                        f.deleteFile();
+
+                if (folder.isDirectory() && folder.getNumberOfChildFiles (File::findFilesAndDirectories) == 0)
+                    folder.deleteRecursively();
+            }
+        }
+
+        // Programme am früheren Ort (oldInstalls) gehören dazu
+        for (auto kind : kinds)
+            if (kind != PartKind::vst3 && getPart (p, kind).isUsed())
+                for (auto& busy : removeLegacyPrograms (p, kind))
+                    problems.add (busy + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
+
+        // frühere Bundles (PB-Namen, Ordner früherer VST3-Unterordner) gehören dazu
+        if (p.vst3.isUsed() && std::find (kinds.begin(), kinds.end(), PartKind::vst3) != kinds.end())
+            for (auto& busy : removeLegacyVst3 (p))
+                problems.add (busy + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
+
+        return problems.isEmpty() ? Result::success() : Result::failure (problems.joinIntoString ("\n"));
+    }
+
+    void cleanUpLeftovers (const std::vector<Product>& products)
+    {
+        for (auto& p : products)
+            for (auto kind : { PartKind::app, PartKind::vst3, PartKind::standalone })
+                if (getPart (p, kind).isUsed())
+                    oldSiblingFor (getTarget (p, kind)).deleteRecursively();
+    }
+}
