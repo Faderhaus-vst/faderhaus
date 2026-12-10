@@ -2021,6 +2021,26 @@
           "PB Vocal Chopper.vst3"
         ]
       }
+    },
+    {
+      "id": "pb-viewer",
+      "name": "FH Viewer",
+      "description": "Audio sichtbar machen: Live- und Aufnahme-Wellenform, Video-Looks mit Oszilloskop, Synth-Landschaft und Partikeln, die auf Drums reagieren, und Export als MP4.",
+      "description_en": "See your audio: live and recorded waveform, video looks with oscilloscope, synth terrain and particles that react to drums, and MP4 export.",
+      "repo": "Faderhaus-vst/fh-viewer",
+      "category": "Werkzeuge & Apps",
+      "collections": [
+        "visualize"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#f5a524",
+      "vst3": {
+        "asset": "FHViewer.vst3.zip",
+        "bundle": "FH Viewer.vst3",
+        "oldBundles": [
+          "PB Viewer.vst3"
+        ]
+      }
     }
   ]
 }

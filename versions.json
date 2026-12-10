@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-10T01:46:17Z",
+    "generated":  "2026-12-10T02:27:38Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1347,6 +1347,23 @@
                                             "name":  "FHUnlimiter.vst3.zip",
                                             "size":  4468427,
                                             "url":  "https://github.com/Faderhaus-vst/fh-unlimiter/releases/download/v0.1.0/FHUnlimiter.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-viewer",
+                         "repo":  "Faderhaus-vst/fh-viewer",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T02:27:16Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHViewer.vst3.zip",
+                                            "size":  5706902,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.0/FHViewer.vst3.zip"
                                         }
                                     ]
                      },
