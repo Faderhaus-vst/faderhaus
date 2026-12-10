@@ -245,8 +245,8 @@
     {
       "id": "shufflefx",
       "name": "FH ShuffleFX",
-      "description": "Würfelt per Seed eine maßvolle Effektkette (Time, Shaper, Delay, Reverb, Filter ...) - alles editierbar.",
-      "description_en": "Rolls a tasteful effect chain from a seed (time, shaper, delay, reverb, filter ...) - all editable.",
+      "description": "Würfelt per Seed eine bunte, gut klingende Effektkette (Time, Shaper, Delay, Reverb, Filter, Farbeffekte ...) - Module sperren, alles editierbar.",
+      "description_en": "Rolls a colourful, good-sounding effect chain from a seed (time, shaper, delay, reverb, filter, colour effects ...) - lock modules, everything editable.",
       "repo": "Faderhaus-vst/fh-shufflefx",
       "category": "Pitch & Effekte",
       "collections": [
