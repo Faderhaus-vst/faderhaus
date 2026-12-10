@@ -1921,6 +1921,106 @@
           "PB Key Finder.vst3"
         ]
       }
+    },
+    {
+      "id": "pb-vocoder",
+      "name": "FH Vocoder",
+      "description": "Klassischer Kanal-Vocoder: Deine Stimme formt einen Synth-Träger (per MIDI gespielt) oder ein Instrument über Sidechain, mit Filterbank-Anzeige, Zischlauten und Formant. Ohne Latenz.",
+      "description_en": "Classic channel vocoder: your voice shapes a synth carrier played via MIDI or an instrument on the sidechain, with a filter bank display, sibilance and formant. Zero latency.",
+      "repo": "Faderhaus-vst/fh-vocoder",
+      "category": "Pitch & Effekte",
+      "collections": [
+        "more"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#3fe0c5",
+      "vst3": {
+        "asset": "FHVocoder.vst3.zip",
+        "bundle": "FH Vocoder.vst3",
+        "oldBundles": [
+          "PB Vocoder.vst3"
+        ]
+      }
+    },
+    {
+      "id": "pb-talk-box",
+      "name": "FH Talk Box",
+      "description": "Talk Box: Ein Synth oder Instrument spricht durch deine Mundform, mit Vokal-Erkennung, Glide und Antrieb. Ohne Latenz.",
+      "description_en": "Talk box: a synth or instrument speaks through the shape of your mouth, with vowel detection, glide and drive. Zero latency.",
+      "repo": "Faderhaus-vst/fh-talk-box",
+      "category": "Pitch & Effekte",
+      "collections": [
+        "more"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#ff8a2a",
+      "vst3": {
+        "asset": "FHTalkBox.vst3.zip",
+        "bundle": "FH Talk Box.vst3",
+        "oldBundles": [
+          "PB Talk Box.vst3"
+        ]
+      }
+    },
+    {
+      "id": "pb-harmonizer",
+      "name": "FH Harmonizer",
+      "description": "Bis zu vier zusätzliche Stimmen in der Tonart, folgt FH Key Finder per Sync oder wird per MIDI gespielt, mit Humanize und Formant-Erhalt.",
+      "description_en": "Up to four extra voices in key; follows FH Key Finder via sync or plays from MIDI, with humanize and formant preservation.",
+      "repo": "Faderhaus-vst/fh-harmonizer",
+      "category": "Pitch & Effekte",
+      "collections": [
+        "more"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#9b7bff",
+      "vst3": {
+        "asset": "FHHarmonizer.vst3.zip",
+        "bundle": "FH Harmonizer.vst3",
+        "oldBundles": [
+          "PB Harmonizer.vst3"
+        ]
+      }
+    },
+    {
+      "id": "pb-voice-changer",
+      "name": "FH Voice Changer",
+      "description": "Stimmverzerrer mit Morph-Feld: Tonhöhe und Formant getrennt verschieben, dazu Modi wie Roboter, Chipmunk und Funk.",
+      "description_en": "Voice changer with a morph pad: move pitch and formant separately, plus modes like robot, chipmunk and radio.",
+      "repo": "Faderhaus-vst/fh-voice-changer",
+      "category": "Pitch & Effekte",
+      "collections": [
+        "more"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#b5f23a",
+      "vst3": {
+        "asset": "FHVoiceChanger.vst3.zip",
+        "bundle": "FH Voice Changer.vst3",
+        "oldBundles": [
+          "PB Voice Changer.vst3"
+        ]
+      }
+    },
+    {
+      "id": "pb-vocal-chopper",
+      "name": "FH Vocal Chopper",
+      "description": "Rhythmischer Vocal-Chopper im Host-Takt: 16 Schritte mit Gate, Tonhöhe, Vokalfilter und Stutter, dazu Swing und Vokal-Morph.",
+      "description_en": "Rhythmic vocal chopper locked to the host tempo: 16 steps with gate, pitch, vowel filter and stutter, plus swing and vowel morph.",
+      "repo": "Faderhaus-vst/fh-vocal-chopper",
+      "category": "Pitch & Effekte",
+      "collections": [
+        "more"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#ff4f9a",
+      "vst3": {
+        "asset": "FHVocalChopper.vst3.zip",
+        "bundle": "FH Vocal Chopper.vst3",
+        "oldBundles": [
+          "PB Vocal Chopper.vst3"
+        ]
+      }
     }
   ]
 }

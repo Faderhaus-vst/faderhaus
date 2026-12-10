@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-10T01:19:11Z",
+    "generated":  "2026-12-10T01:46:17Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -603,6 +603,23 @@
                                     ]
                      },
                      {
+                         "id":  "pb-harmonizer",
+                         "repo":  "Faderhaus-vst/fh-harmonizer",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T01:36:45Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-harmonizer/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHHarmonizer.vst3.zip",
+                                            "size":  4516200,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-harmonizer/releases/download/v0.1.0/FHHarmonizer.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
                          "id":  "pb-heirloom",
                          "repo":  "Faderhaus-vst/fh-heirloom",
                          "version":  "0.1.0",
@@ -1181,6 +1198,23 @@
                                     ]
                      },
                      {
+                         "id":  "pb-talk-box",
+                         "repo":  "Faderhaus-vst/fh-talk-box",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T01:31:58Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-talk-box/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHTalkBox.vst3.zip",
+                                            "size":  4514382,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-talk-box/releases/download/v0.1.0/FHTalkBox.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
                          "id":  "pb-tape",
                          "repo":  "Faderhaus-vst/fh-tape",
                          "version":  "0.1.0",
@@ -1402,6 +1436,23 @@
                                     ]
                      },
                      {
+                         "id":  "pb-vocal-chopper",
+                         "repo":  "Faderhaus-vst/fh-vocal-chopper",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T01:45:30Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-chopper/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHVocalChopper.vst3.zip",
+                                            "size":  4512259,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-chopper/releases/download/v0.1.0/FHVocalChopper.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
                          "id":  "pb-vocal-strip",
                          "repo":  "Faderhaus-vst/fh-vocal-strip",
                          "version":  "1.0.0",
@@ -1415,6 +1466,40 @@
                                             "name":  "FHVocalStrip.vst3.zip",
                                             "size":  5097188,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.0/FHVocalStrip.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-vocoder",
+                         "repo":  "Faderhaus-vst/fh-vocoder",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T01:27:39Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-vocoder/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHVocoder.vst3.zip",
+                                            "size":  4513314,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocoder/releases/download/v0.1.0/FHVocoder.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-voice-changer",
+                         "repo":  "Faderhaus-vst/fh-voice-changer",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T01:41:24Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-voice-changer/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHVoiceChanger.vst3.zip",
+                                            "size":  4494412,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-voice-changer/releases/download/v0.1.0/FHVoiceChanger.vst3.zip"
                                         }
                                     ]
                      },
