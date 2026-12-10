@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-09T19:07:57Z",
+    "generated":  "2026-12-10T01:19:11Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -39,17 +39,17 @@
                      {
                          "id":  "hummingbird",
                          "repo":  "Faderhaus-vst/critter-band",
-                         "version":  "1.1.0",
-                         "tag":  "v1.1.0",
-                         "date":  "2026-12-09T16:21:56Z",
-                         "url":  "https://github.com/Faderhaus-vst/critter-band/releases/tag/v1.1.0",
-                         "notes":  "Dunkelmodus: Darstellung System / Hell / Dunkel in den Einstellungen; dazu ist der fehlende JUCE-Submodul-Eintrag im Repository ergänzt.",
-                         "notes_en":  "## Dark mode\n- **Appearance** in the settings: **System**, **Light** or **Dark**. System follows the Windows app mode; your choice is saved.\n- Dark colours for all three animals, the piano roll, the chord strip, the grid and the drum lanes: an evening sky for Hummingbird, dark honeycomb for Bee and night over the pond for Frog.\n- Contrast checked against WCAG AA in both modes.\n## Fix\n- The JUCE submodule entry was missing in the repository, so `git clone --recursive` now fetches JUCE again.\nDownload `CritterBand-Standalone.zip` and keep all three files together (`Critter Band.exe` with the Windows MIDI Services library).",
+                         "version":  "1.2.0",
+                         "tag":  "v1.2.0",
+                         "date":  "2026-12-10T01:18:14Z",
+                         "url":  "https://github.com/Faderhaus-vst/critter-band/releases/tag/v1.2.0",
+                         "notes":  "Eigene Spur je Tier; MIDI-Dateien in jedes Tier ziehen (die Bienen machen Akkorde daraus); beim Ziehen über einem Tier-Reiter verweilen wechselt das Tier; alte Projekte werden beim Laden aufgeteilt.",
+                         "notes_en":  "## Own track per animal\n- **Hummingbird, Bee and Frog each have their own track** with their own notes, recording and undo. What you record or edit in one animal never shows up in another.\n- Projects saved with the earlier shared track are split into separate copies when loaded, so nothing is lost: Hummingbird gets the melody, Bee its own copy of melody and chords, Frog the drums.\n## Drag MIDI in\n- **Drop a `.mid` file onto any animal** (from Explorer, FL Studio or *Drag to DAW*):\n- **Bee** turns simultaneous notes into chords (top note = melody); a plain melody is harmonized.\n- **Hummingbird** takes the top voice as its melody.\n- **Frog** maps the notes to kick, snare and hi-hat.\n- Notes snap to the grid, the import starts where you drop it (or at the beginning) and is one undo step.\n- **While dragging, hold over an animal tab** for a moment to switch to it. Dragging a track from one animal to another copies it.\nDownload `CritterBand-Standalone.zip` and keep all three files together (`Critter Band.exe` with the Windows MIDI Services library).",
                          "assets":  [
                                         {
                                             "name":  "CritterBand-Standalone.zip",
-                                            "size":  6595998,
-                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.1.0/CritterBand-Standalone.zip"
+                                            "size":  6613798,
+                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.0/CritterBand-Standalone.zip"
                                         }
                                     ]
                      },
