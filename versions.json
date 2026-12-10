@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-10T02:27:38Z",
+    "generated":  "2026-12-10T02:30:00Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -854,6 +854,23 @@
                                             "name":  "FHNonlinearFilter.vst3.zip",
                                             "size":  4462937,
                                             "url":  "https://github.com/Faderhaus-vst/fh-nonlinear-filter/releases/download/v1.0.0/FHNonlinearFilter.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-oscilloscope",
+                         "repo":  "Faderhaus-vst/fh-oscilloscope",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T02:29:44Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-oscilloscope/releases/tag/v0.1.0",
+                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
+                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHOscilloscope.vst3.zip",
+                                            "size":  4629890,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oscilloscope/releases/download/v0.1.0/FHOscilloscope.vst3.zip"
                                         }
                                     ]
                      },

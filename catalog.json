@@ -2041,6 +2041,26 @@
           "PB Viewer.vst3"
         ]
       }
+    },
+    {
+      "id": "pb-oscilloscope",
+      "name": "FH Oscilloscope",
+      "description": "Analoges Röhren-Oszilloskop: klare dünne Strahlen mit Glow nach Verweildauer, XY- und Zeitansicht, 3D-Figuren, die sich mit dem Sound bewegen, und 10 Presets. Der Ton bleibt unverändert.",
+      "description_en": "Analog CRT oscilloscope: crisp thin beams with dwell-time glow, XY and time view, 3D figures that move with the sound, and 10 presets. The audio passes through unchanged.",
+      "repo": "Faderhaus-vst/fh-oscilloscope",
+      "category": "Werkzeuge & Apps",
+      "collections": [
+        "visualize"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#4fa8ff",
+      "vst3": {
+        "asset": "FHOscilloscope.vst3.zip",
+        "bundle": "FH Oscilloscope.vst3",
+        "oldBundles": [
+          "PB Oscilloscope.vst3"
+        ]
+      }
     }
   ]
 }
