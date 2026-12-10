@@ -2061,6 +2061,28 @@
           "PB Oscilloscope.vst3"
         ]
       }
+    },
+    {
+      "id": "pb-visuals",
+      "name": "FH Visuals",
+      "description": "Audio-reaktive Visuals für DJs, VJs und Musikvideos: Szenen reagieren getrennt auf Drums, Bass und Melodie, Szenen-Browser mit Download-Katalog, Text-Overlays und Cue-Plätze. Der Ton bleibt unverändert.",
+      "description_en": "Audio-reactive visuals for DJing, VJing and music videos: scenes react separately to drums, bass and melody, scene browser with a download catalog, text overlays and cue slots. The audio passes through unchanged.",
+      "repo": "Faderhaus-vst/fh-visuals",
+      "category": "Werkzeuge & Apps",
+      "collections": [
+        "visualize"
+      ],
+      "logo": "Resources/logo.svg",
+      "colour": "#36e0c8",
+      "vst3": {
+        "asset": "FHVisuals.vst3.zip",
+        "bundle": "FH Visuals.vst3"
+      },
+      "standalone": {
+        "asset": "FHVisuals-Standalone.zip",
+        "folder": "FH Visuals",
+        "exe": "FH Visuals.exe"
+      }
     }
   ]
 }

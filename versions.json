@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-10T02:30:00Z",
+    "generated":  "2026-12-10T15:59:42Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1466,6 +1466,28 @@
                                             "name":  "FHVinyl2.vst3.zip",
                                             "size":  4698951,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vinyl-2/releases/download/v0.1.1/FHVinyl2.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-visuals",
+                         "repo":  "Faderhaus-vst/fh-visuals",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-10T15:02:27Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/tag/v0.1.0",
+                         "notes":  "Erste Version: audio-reaktive Visuals als Plugin und App, Szenen-Browser mit einzeln ladbaren Szenen, Reaktion getrennt nach Drums, Bass und Melodie, Einstellungen und Text je Szene.",
+                         "notes_en":  "- Audio-reactive visuals as VST3 plugin and standalone app (Windows, OpenGL)\n- Scene browser with moving previews and filters; Deep Fold, Lotus Engine and Ink Storm built in, 11 more scenes download one by one from the signed scene catalog (new: Event Horizon, Gyre, Kleinian Bloom)\n- Reacts to the parts of the music: only real drum hits trigger impacts, synth and melody shape the objects and the colour, bass drives size and depth\n- Settings, colour, reaction and text per scene, presets, 8 cue slots, snapshots, MIDI learn\n- Output windows, Spout, MP4 recording, seamless loops\n- Built and tested locally",
+                         "assets":  [
+                                        {
+                                            "name":  "FHVisuals-Standalone.zip",
+                                            "size":  5898123,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.0/FHVisuals-Standalone.zip"
+                                        },
+                                        {
+                                            "name":  "FHVisuals.vst3.zip",
+                                            "size":  6035985,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.0/FHVisuals.vst3.zip"
                                         }
                                     ]
                      },
