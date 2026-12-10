@@ -191,6 +191,10 @@ public:
     /** Alle installierten Produkte entfernen (ohne Rückfrage - die stellt die Seite). */
     void uninstallEverything();
 
+    /** "Faderhaus.exe --remove <id>" (Deinstallieren unter Einstellungen › Apps): Produktseite und dieselbe Rückfrage
+        wie im Menü der Karte. Unbekannte oder nicht installierte Produkte: nur den Eintrag entfernen. */
+    void requestRemove (const juce::String& id);
+
 private:
     void timerCallback() override;
     void handleAsyncUpdate() override;   // Feed + Home + Glocke neu aufbauen

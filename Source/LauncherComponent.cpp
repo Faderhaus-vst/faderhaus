@@ -498,6 +498,33 @@ void LauncherComponent::loadCatalog (const String& json, bool fromNetwork)
 
     entries = std::move (newEntries);
     rebuildCards();
+
+    // Installierte Programme bekommen Startmenü-Verknüpfung und Eintrag unter Einstellungen › Apps (auch nachträglich
+    // für ältere Installationen; Version und Pfad werden nachgezogen). Nicht in Bildschirmfotos/Tests.
+    if (! snapshotMode && catalogOverride == File())
+        Installer::syncProgramEntries (products);
+}
+
+void LauncherComponent::requestRemove (const String& id)
+{
+    for (int i = 0; i < (int) entries.size(); ++i)
+        if (entries[(size_t) i].product.id == id)
+        {
+            auto& e = entries[(size_t) i];
+            e.installed = Installer::detect (e.product);
+            if (! e.installed.any())
+            {
+                Installer::syncProgramEntry (e.product);   // nichts mehr da: nur Eintrag und Verknüpfung weg
+                updateCard (i);
+                return;
+            }
+            productsPage.openProduct (i);
+            showPage (Page::products);
+            uninstall (i);
+            return;
+        }
+
+    Installer::removeProgramEntry (id);   // nicht im Katalog: nur der Eintrag
 }
 
 File LauncherComponent::getLogoCacheFile (const String& id) const

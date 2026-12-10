@@ -70,4 +70,30 @@ namespace Installer
 
     /** Entfernt übrig gebliebene *.old-Dateien früherer Updates (z.B. wenn die alte .exe noch lief). */
     void cleanUpLeftovers (const std::vector<Product>&);
+
+    //==============================================================================
+    /*  Programme (app/standalone) als richtige Windows-Programme: Verknüpfung "<Name>.lnk" im Startmenü (damit die
+        Windows-Suche sie findet) und ein Eintrag unter Einstellungen › Apps (HKCU\...\Uninstall\Faderhaus.<id>, ohne
+        Admin-Rechte). Deinstallieren dort ruft "Faderhaus.exe --remove <id>" auf und entfernt das ganze Produkt.
+        install() und uninstallParts() halten das von selbst aktuell; syncProgramEntries() holt es beim Start nach.
+        Im Test (setRootForTesting): Startmenü = <root>\StartMenu, Registry unter HKCU\Software\Faderhaus-Test\Uninstall. */
+
+    juce::File getStartMenuFolder();
+    juce::String getUninstallKeyRoot();                  // mit abschließendem "\"
+    juce::String getUninstallKey (const juce::String& id); // ...\Faderhaus.<id>\ (mit "\")
+    juce::File getStartMenuShortcut (const Product&);    // <Startmenü>\<Name>.lnk
+
+    /** .exe, auf die Verknüpfung und Eintrag zeigen: installiertes Programm (auch am früheren Ort), sonst leer. */
+    juce::File programForEntry (const Product&);
+
+    /** Eintrag und Verknüpfung anlegen bzw. nachziehen (Version, Pfad, Symbol), oder entfernen, wenn kein Programm
+        (mehr) installiert ist. Produkte ohne app/standalone: nichts. */
+    void syncProgramEntry (const Product&);
+    void syncProgramEntries (const std::vector<Product>&);
+
+    /** Eintrag eines Produkts, das es im Katalog nicht (mehr) gibt: nur Eintrag und eigene Verknüpfung entfernen. */
+    void removeProgramEntry (const juce::String& id);
+
+    /** Welche Faderhaus.exe im Uninstall-Eintrag steht (Standard: die installierte, sonst diese). */
+    void setFaderhausExe (const juce::File&);
 }

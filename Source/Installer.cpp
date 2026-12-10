@@ -372,7 +372,17 @@ namespace Installer
         return result;
     }
 
+    namespace { Result installPart (const Product&, PartKind, const File&); }
+
     Result install (const Product& p, PartKind kind, const File& downloaded)
+    {
+        auto r = installPart (p, kind, downloaded);
+        syncProgramEntry (p);   // Startmenü + Einstellungen › Apps (Version, Pfad); bei VST3 nur, wenn es ein Programm gibt
+        return r;
+    }
+
+    namespace {
+    Result installPart (const Product& p, PartKind kind, const File& downloaded)
     {
         const auto& part = getPart (p, kind);
         const auto target = getTarget (p, kind);
@@ -457,6 +467,7 @@ namespace Installer
         temp.deleteRecursively();
         return result;
     }
+    }   // namespace
 
     Result uninstall (const Product& p)
     {
@@ -518,6 +529,9 @@ namespace Installer
             for (auto& busy : removeLegacyVst3 (p))
                 problems.add (busy + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
 
+        // Startmenü-Verknüpfung und Eintrag unter Einstellungen › Apps entfernen (bzw. auf das verbliebene Programm stellen)
+        syncProgramEntry (p);
+
         return problems.isEmpty() ? Result::success() : Result::failure (problems.joinIntoString ("\n"));
     }
 
@@ -527,5 +541,162 @@ namespace Installer
             for (auto kind : { PartKind::app, PartKind::vst3, PartKind::standalone })
                 if (getPart (p, kind).isUsed())
                     oldSiblingFor (getTarget (p, kind)).deleteRecursively();
+    }
+
+    //==============================================================================
+    // Windows-Einträge für Programme (Startmenü + Einstellungen › Apps)
+
+    namespace
+    {
+        File faderhausExe;
+
+        File uninstallerExe()
+        {
+            if (faderhausExe != File())
+                return faderhausExe;
+            const auto installed = File::getSpecialLocation (File::windowsLocalAppData)
+                                       .getChildFile ("Programs").getChildFile ("Faderhaus").getChildFile ("Faderhaus.exe");
+            return installed.existsAsFile() ? installed : File::getSpecialLocation (File::currentExecutableFile);
+        }
+
+        bool hasProgram (const Product& p) { return p.app.isUsed() || p.standalone.isUsed(); }
+
+        /** Gehört die Verknüpfung uns? Nur dann wird sie ersetzt oder gelöscht: Ziel liegt in unserem Programme-Ordner
+            (auch wenn die Datei dort schon weg ist). Fremde Verknüpfungen gleichen Namens bleiben unberührt. */
+        bool isOurShortcut (const File& lnk)
+        {
+            if (! lnk.existsAsFile())
+                return false;
+            const auto target = Platform::shortcutTarget (lnk);
+            return target != File() && target.isAChildOf (getProgramsFolder());
+        }
+
+        /** Frühere Namen der Verknüpfung: alte .exe-Namen (oldInstalls) und "PB <Name>" vor der Umbenennung in FH. */
+        StringArray oldShortcutNames (const Product& p)
+        {
+            StringArray names;
+            for (auto* part : { &p.app, &p.standalone })
+                for (auto& rel : part->oldInstalls)
+                    names.addIfNotAlreadyThere (File::createLegalFileName (rel.fromLastOccurrenceOf ("/", false, false).upToLastOccurrenceOf (".", false, false)));
+            if (p.name.startsWith ("FH "))
+                names.addIfNotAlreadyThere ("PB " + p.name.substring (3));
+            names.removeString (File::createLegalFileName (p.name));
+            names.removeEmptyStrings();
+            return names;
+        }
+
+        int64 folderSizeKb (const File& folder)
+        {
+            int64 bytes = 0;
+            if (folder.isDirectory())
+                for (const auto& entry : RangedDirectoryIterator (folder, true, "*", File::findFiles))
+                    bytes += entry.getFileSize();
+            return bytes / 1024;
+        }
+
+        void removeEntryAndShortcuts (const String& id, const String& shortcutName, const StringArray& oldNames)
+        {
+            StringArray names (oldNames);
+            names.add (shortcutName);
+            names.removeEmptyStrings();
+            for (auto& name : names)
+                if (const auto lnk = getStartMenuFolder().getChildFile (name + ".lnk"); isOurShortcut (lnk))
+                    lnk.deleteFile();
+
+            const auto key = getUninstallKey (id);
+            if (WindowsRegistry::keyExists (key.dropLastCharacters (1)))
+                WindowsRegistry::deleteKey (key.dropLastCharacters (1));
+        }
+    }
+
+    void setFaderhausExe (const File& exe)   { faderhausExe = exe; }
+
+    File getStartMenuFolder()
+    {
+        if (testRoot != File())
+            return testRoot.getChildFile ("StartMenu");
+        return File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Microsoft\\Windows\\Start Menu\\Programs");
+    }
+
+    String getUninstallKeyRoot()
+    {
+        return testRoot != File() ? "HKEY_CURRENT_USER\\Software\\Faderhaus-Test\\Uninstall\\"
+                                  : "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\";
+    }
+
+    String getUninstallKey (const String& id)   { return getUninstallKeyRoot() + "Faderhaus." + id + "\\"; }
+
+    File getStartMenuShortcut (const Product& p)
+    {
+        return getStartMenuFolder().getChildFile (File::createLegalFileName (p.name) + ".lnk");
+    }
+
+    File programForEntry (const Product& p)
+    {
+        if (! hasProgram (p))
+            return {};
+        const auto d = detect (p);
+        if (! (d.app || d.standalone) || ! d.launchable.existsAsFile() || d.launchable.hasFileExtension (".vst3"))
+            return {};
+        return d.launchable;
+    }
+
+    void syncProgramEntry (const Product& p)
+    {
+        if (! hasProgram (p))
+            return;
+
+        const auto exe = programForEntry (p);
+        if (exe == File())
+        {
+            removeEntryAndShortcuts (p.id, File::createLegalFileName (p.name), oldShortcutNames (p));
+            return;
+        }
+
+        // Startmenü: "<Name>.lnk" -> die .exe (mit ihrem Symbol). Eine fremde Verknüpfung gleichen Namens bleibt.
+        const auto lnk = getStartMenuShortcut (p);
+        if (! lnk.existsAsFile() || isOurShortcut (lnk))
+            if (Platform::shortcutTarget (lnk) != exe)
+                Platform::createShortcut (exe, lnk, p.name);
+
+        // Verknüpfungen unter früheren Namen (Hummingbird, PB ...) wären doppelt in der Suche
+        for (auto& old : oldShortcutNames (p))
+            if (const auto f = getStartMenuFolder().getChildFile (old + ".lnk"); isOurShortcut (f))
+                f.deleteFile();
+
+        // Einstellungen › Apps
+        const auto k = getUninstallKey (p.id);
+        auto version = Platform::getFileVersion (exe);
+        if (version.isEmpty())
+            version = detect (p).version.removeCharacters ("?");
+        const auto uninstaller = uninstallerExe();
+        int64 sizeKb = folderSizeKb (exe.getParentDirectory());
+        if (p.vst3.isUsed())
+            sizeKb += folderSizeKb (getTarget (p, PartKind::vst3));
+
+        WindowsRegistry::setValue (k + "DisplayName", p.name);
+        WindowsRegistry::setValue (k + "DisplayVersion", version);
+        WindowsRegistry::setValue (k + "Publisher", p.publisher.isNotEmpty() ? p.publisher : String ("Faderhaus"));
+        WindowsRegistry::setValue (k + "DisplayIcon", exe.getFullPathName() + ",0");
+        WindowsRegistry::setValue (k + "InstallLocation", exe.getParentDirectory().getFullPathName());
+        WindowsRegistry::setValue (k + "UninstallString", "\"" + uninstaller.getFullPathName() + "\" --remove " + p.id);
+        if (p.repo.isNotEmpty())
+            WindowsRegistry::setValue (k + "URLInfoAbout", "https://github.com/" + p.repo);
+        WindowsRegistry::setValue (k + "NoModify", (uint32) 1);
+        WindowsRegistry::setValue (k + "NoRepair", (uint32) 1);
+        WindowsRegistry::setValue (k + "EstimatedSize", (uint32) jmax ((int64) 1, sizeKb));
+    }
+
+    void syncProgramEntries (const std::vector<Product>& products)
+    {
+        for (auto& p : products)
+            syncProgramEntry (p);
+    }
+
+    void removeProgramEntry (const String& id)
+    {
+        const auto key = getUninstallKey (id);
+        const auto name = WindowsRegistry::getValue (key + "DisplayName");
+        removeEntryAndShortcuts (id, name.isNotEmpty() ? File::createLegalFileName (name) : String(), {});
     }
 }

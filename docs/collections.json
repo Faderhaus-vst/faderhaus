@@ -999,6 +999,15 @@
    "category": "tool"
   },
   {
+   "id": "pb-visuals",
+   "name": "FH Visuals",
+   "status": "test",
+   "collections": [
+    "vis"
+   ],
+   "category": "tool"
+  },
+  {
    "id": "pb-hype-fx",
    "name": "FH Hype FX",
    "status": "test",

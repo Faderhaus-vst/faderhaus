@@ -734,6 +734,9 @@ public:
             return;
         }
 
+        if (handleRemoveRequest (commandLine))
+            return;
+
         if (mainWindow != nullptr && commandLine.contains ("--uninstall"))
         {
             mainWindow->setMinimised (false);
@@ -748,6 +751,23 @@ public:
             mainWindow->toFront (true);
             openRequestedPage (commandLine);
         }
+    }
+
+    /** "--remove <id>": Deinstallieren eines Programms unter Windows-Einstellungen › Apps (Uninstall-Eintrag
+        Faderhaus.<id>). Fenster nach vorn, dann dieselbe Rückfrage wie im Menü der Produktkarte. */
+    bool handleRemoveRequest (const String& commandLine)
+    {
+        const auto args = StringArray::fromTokens (commandLine, true);
+        const int i = args.indexOf ("--remove");
+        if (i < 0 || mainWindow == nullptr)
+            return false;
+
+        const auto id = args[i + 1].unquoted();
+        mainWindow->setMinimised (false);
+        mainWindow->toFront (true);
+        if (id.isNotEmpty())
+            mainWindow->content->requestRemove (id);
+        return true;
     }
 
     /** "--page settings" (z.B. aus Vocal Chain: "In Faderhaus öffnen") springt direkt auf die Seite. */
@@ -851,6 +871,9 @@ private:
                 offerUninstall (false);
                 return;
             }
+
+            if (handleRemoveRequest (commandLine))
+                return;
 
             const auto args = getCommandLineParameterArray();
             const int i = args.indexOf ("--installed-from");
@@ -1626,6 +1649,134 @@ private:
                 check (r.ok && ! Installer::detect (*p).any() && ! exe.getParentDirectory().exists(),
                        "Critter Band: deinstalliert, Ordner samt DLL entfernt " + r.error);
             }
+        }
+
+        // Programme als Windows-Programme: Startmenü-Verknüpfung (Windows-Suche) und Eintrag unter Einstellungen › Apps.
+        // Nur im Testordner (root\StartMenu) und unter HKCU\Software\Faderhaus-Test - nie im echten Startmenü/Uninstall.
+        {
+            const auto testRegRoot = Installer::getUninstallKeyRoot();
+            check (testRegRoot.contains ("Faderhaus-Test") && Installer::getStartMenuFolder().isAChildOf (root),
+                   "Windows-Eintrag: Test nutzt Testordner und Test-Registry (" + testRegRoot + ")");
+            for (auto& p : products)
+                WindowsRegistry::deleteKey (Installer::getUninstallKey (p.id).dropLastCharacters (1));
+
+            Installer::setFaderhausExe (File ("C:\\Test\\Faderhaus\\Faderhaus.exe"));
+            const auto value = [] (const String& id, const String& name) { return WindowsRegistry::getValue (Installer::getUninstallKey (id) + name); };
+            const auto hasEntry = [] (const String& id) { return WindowsRegistry::valueExists (Installer::getUninstallKey (id) + "DisplayName"); };
+            const auto makeZip = [&] (const File& zipFile, const StringArray& paths)
+            {
+                zipFile.deleteFile();
+                const auto dummy = outDir.getChildFile ("entry-dummy.bin");
+                dummy.replaceWithText ("x");
+                ZipFile::Builder zb;
+                for (auto& path : paths)
+                    zb.addFile (dummy, 0, path);
+                FileOutputStream out (zipFile);
+                const bool ok = out.openedOk() && zb.writeToStream (out, nullptr);
+                out.flush();
+                return ok;
+            };
+
+            // Produkt mit Standalone und VST3 (Microwave): Eintrag mit dem Programm, Deinstallieren entfernt alles
+            if (auto* p = find ("microwave"); p != nullptr && p->standalone.isUsed() && p->vst3.isUsed())
+            {
+                const auto sZip = outDir.getChildFile ("mw-standalone.zip"), vZip = outDir.getChildFile ("mw-vst3.zip");
+                check (makeZip (sZip, { p->standalone.folder + "/" + p->standalone.exe })
+                           && makeZip (vZip, { p->vst3.bundle + "/Contents/x86_64-win/" + p->vst3.bundle }), "Windows-Eintrag: Test-Zips");
+                auto r = Installer::install (*p, K::standalone, sZip);
+                const auto exe = Installer::getTarget (*p, K::standalone);
+                const auto lnk = Installer::getStartMenuShortcut (*p);
+                check (r.ok && Platform::shortcutTarget (lnk) == exe, "Microwave: Startmenü " + lnk.getFileName() + " zeigt auf die exe " + r.error);
+                check (hasEntry (p->id) && value (p->id, "DisplayName") == p->name && value (p->id, "Publisher").isNotEmpty()
+                           && value (p->id, "InstallLocation") == exe.getParentDirectory().getFullPathName()
+                           && value (p->id, "DisplayIcon").startsWith (exe.getFullPathName())
+                           && value (p->id, "UninstallString") == "\"C:\\Test\\Faderhaus\\Faderhaus.exe\" --remove " + p->id,
+                       "Microwave: Eintrag unter Apps (Name, Ort, Symbol, Deinstallieren = --remove " + p->id + ")");
+
+                r = Installer::install (*p, K::vst3, vZip);
+                check (r.ok && hasEntry (p->id) && Installer::getTarget (*p, K::vst3).isDirectory(), "Microwave: VST3 dazu, Eintrag bleibt " + r.error);
+
+                r = Installer::uninstallParts (*p, { K::standalone });
+                check (r.ok && ! hasEntry (p->id) && ! lnk.exists() && Installer::getTarget (*p, K::vst3).isDirectory(),
+                       "Microwave: nur Standalone entfernt -> Eintrag und Verknüpfung weg, VST3 bleibt " + r.error);
+
+                r = Installer::install (*p, K::standalone, sZip);
+                check (r.ok && hasEntry (p->id) && lnk.existsAsFile(), "Microwave: Standalone wieder da -> Eintrag wieder da");
+                r = Installer::uninstall (*p);
+                check (r.ok && ! hasEntry (p->id) && ! lnk.exists() && ! Installer::getTarget (*p, K::vst3).exists()
+                           && ! exe.getParentDirectory().exists(),
+                       "Microwave: deinstalliert -> Programm, VST3, Verknüpfung und Eintrag weg " + r.error);
+
+                // Nachholen beim Start: Programm liegt schon da (ältere Faderhaus-Version), Eintrag fehlt
+                exe.getParentDirectory().createDirectory();
+                exe.replaceWithText ("alt installiert");
+                check (! hasEntry (p->id) && ! lnk.exists(), "Nachholen: vorher ohne Eintrag");
+                Installer::syncProgramEntries (products);
+                check (hasEntry (p->id) && Platform::shortcutTarget (lnk) == exe, "Nachholen: Eintrag und Verknüpfung angelegt");
+                exe.getParentDirectory().deleteRecursively();   // von Hand gelöscht
+                Installer::syncProgramEntries (products);
+                check (! hasEntry (p->id) && ! lnk.exists(), "Nachholen: Programm von Hand gelöscht -> Eintrag weg");
+                sZip.deleteFile();
+                vZip.deleteFile();
+            }
+
+            // Umbenennung (Hummingbird -> Critter Band): alte Verknüpfung verschwindet, neue zeigt auf die neue exe;
+            // eine fremde Verknüpfung gleichen Namens bleibt unberührt
+            if (auto* p = find ("hummingbird"); p != nullptr && p->standalone.oldInstalls.size() > 0)
+            {
+                const auto oldExe = Installer::getProgramsFolder().getChildFile ("Hummingbird").getChildFile ("Hummingbird.exe");
+                oldExe.getParentDirectory().createDirectory();
+                oldExe.replaceWithText ("alt");
+                const auto oldLnk = Installer::getStartMenuFolder().getChildFile ("Hummingbird.lnk");
+                Installer::getStartMenuFolder().createDirectory();
+                oldExe.createShortcut ("Hummingbird", oldLnk);
+                const auto lnk = Installer::getStartMenuShortcut (*p);
+
+                Installer::syncProgramEntry (*p);
+                check (hasEntry (p->id) && Platform::shortcutTarget (lnk) == oldExe && ! oldLnk.exists(),
+                       "Critter Band: alte Installation bekommt Eintrag, Hummingbird.lnk wird zu " + lnk.getFileName());
+
+                const auto cbZip = outDir.getChildFile ("cb-entry.zip");
+                makeZip (cbZip, { "Critter Band/" + p->standalone.exe });
+                auto r = Installer::install (*p, K::standalone, cbZip);
+                const auto exe = Installer::getTarget (*p, K::standalone);
+                check (r.ok && Platform::shortcutTarget (lnk) == exe && ! oldLnk.exists() && value (p->id, "InstallLocation") == exe.getParentDirectory().getFullPathName(),
+                       "Critter Band: nach dem Update zeigen Verknüpfung und Eintrag auf den neuen Ort " + r.error);
+
+                // fremde Verknüpfung gleichen Namens (zeigt nicht in den Programme-Ordner): bleibt
+                const auto foreign = outDir.getChildFile ("Fremd.exe");
+                foreign.replaceWithText ("x");
+                foreign.createShortcut ("Fremd", lnk);
+                Installer::syncProgramEntry (*p);
+                check (Platform::shortcutTarget (lnk) == foreign, "fremde Verknüpfung gleichen Namens wird nicht überschrieben");
+                r = Installer::uninstall (*p);
+                check (r.ok && ! hasEntry (p->id) && Platform::shortcutTarget (lnk) == foreign, "fremde Verknüpfung bleibt beim Deinstallieren");
+                lnk.deleteFile();
+                foreign.deleteFile();
+                cbZip.deleteFile();
+            }
+
+            // Eintrag eines Produkts, das es nicht mehr im Katalog gibt
+            {
+                const auto k = Installer::getUninstallKey ("gibt-es-nicht");
+                WindowsRegistry::setValue (k + "DisplayName", "Gibt es nicht");
+                Installer::removeProgramEntry ("gibt-es-nicht");
+                check (! WindowsRegistry::valueExists (k + "DisplayName"), "Eintrag ohne Katalog-Produkt entfernt");
+            }
+
+            // VST3-Produkte (ohne Programm) bekommen keinen Eintrag
+            if (auto* p = find ("vocal-denoise"))
+            {
+                Installer::syncProgramEntry (*p);
+                check (! hasEntry (p->id), "reines VST3 (Vocal Denoise): kein Eintrag unter Apps");
+            }
+
+            // Test-Registry aufräumen
+            for (auto& p : products)
+                WindowsRegistry::deleteKey (Installer::getUninstallKey (p.id).dropLastCharacters (1));
+            WindowsRegistry::deleteKey (testRegRoot.dropLastCharacters (1));
+            WindowsRegistry::deleteKey ("HKEY_CURRENT_USER\\Software\\Faderhaus-Test");
+            Installer::setFaderhausExe ({});
         }
 
         // Spenden-Hinweis: Zeitlogik (14 Tage, 7 Tage Schonfrist, Schalter aus)

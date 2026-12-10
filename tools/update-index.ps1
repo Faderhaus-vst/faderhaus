@@ -167,6 +167,7 @@ if ($Commit -or $Push)
     $env:GIT_COMMITTER_NAME = "Faderhaus"; $env:GIT_COMMITTER_EMAIL = "dev@faderhaus.invalid"
     try
     {
+        $ErrorActionPreference = "Continue"   # Git-Warnungen auf stderr (z.B. LF/CRLF) sind kein Fehler - Erfolg ueber den Exit-Code
         git add versions.json
         git diff --cached --quiet -- versions.json
         if ($LASTEXITCODE -ne 0)
