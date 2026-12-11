@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><!-- Faderhaus-Icon Modern: schwarze Kachel, Symbol in Plugin-Farbe, Strich 14 --><defs><radialGradient id="g" cx="128" cy="110" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7" stop-opacity="0.16"/><stop offset="1" stop-color="#6ee7b7" stop-opacity="0"/></radialGradient></defs><rect x="8" y="8" width="240" height="240" rx="52" fill="#0b0b0c"/><rect x="8" y="8" width="240" height="240" rx="52" fill="url(#g)"/><rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/><g fill="none" stroke="#6ee7b7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 128 C 54 84, 66 84, 78 128 S 102 172, 114 128"/>
+    <line x1="146" y1="92" x2="200" y2="92"/>
+    <line x1="158" y1="128" x2="214" y2="128"/>
+    <line x1="146" y1="164" x2="184" y2="164"/>
+  </g></svg>
