@@ -748,7 +748,7 @@
       "repo": "Faderhaus-vst/fh-bass-control",
       "category": "Dynamik",
       "collections": [
-        "vintage"
+        "essentials"
       ],
       "logo": "Resources/logo.svg",
       "icon": "icons/v2/pb-bass-control.svg",
@@ -769,7 +769,7 @@
       "repo": "Faderhaus-vst/fh-low-end",
       "category": "Filter & EQ",
       "collections": [
-        "vintage"
+        "essentials"
       ],
       "logo": "Resources/logo.svg",
       "icon": "icons/v2/pb-low-end.svg",
