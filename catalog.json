@@ -751,7 +751,7 @@
         "vintage"
       ],
       "logo": "Resources/logo.svg",
-      "icon": "icons/v1/pb-bass-control.svg",
+      "icon": "icons/v2/pb-bass-control.svg",
       "colour": "#ff6a3d",
       "vst3": {
         "asset": "FHBassControl.vst3.zip",
@@ -772,7 +772,7 @@
         "vintage"
       ],
       "logo": "Resources/logo.svg",
-      "icon": "icons/v1/pb-low-end.svg",
+      "icon": "icons/v2/pb-low-end.svg",
       "colour": "#ffb020",
       "vst3": {
         "asset": "FHLowEnd.vst3.zip",
