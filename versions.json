@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-10T17:40:43Z",
+    "generated":  "2026-12-12T11:38:35Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -22,17 +22,17 @@
                      {
                          "id":  "faderhaus",
                          "repo":  "Faderhaus-vst/faderhaus",
-                         "version":  "2.1.5",
-                         "tag":  "v2.1.5",
-                         "date":  "2026-12-10T17:40:38Z",
-                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.1.5",
-                         "notes":  "- Apps, die du über Faderhaus installierst, sind jetzt richtige Windows-Programme: Jede bekommt einen Startmenü-Eintrag mit ihrem Symbol, die Windows-Suche findet sie, und sie erscheint mit Version unter Einstellungen › Apps.\n- Deinstallieren unter Einstellungen › Apps öffnet Faderhaus mit der gewohnten Rückfrage und entfernt alles: das Programm, ein VST3-Plugin desselben Produkts, den Startmenü-Eintrag und den Apps-Eintrag. Deine Einstellungen und Presets bleiben erhalten.\n- Früher installierte Apps bekommen diese Einträge beim nächsten Start von Faderhaus; alte Verknüpfungsnamen (z. B. Hummingbird) werden aufgeräumt.",
-                         "notes_en":  "- Apps installed through Faderhaus are now real Windows programs: each one gets a Start menu entry with its icon, so Windows search finds it, and shows up under Settings › Apps with its version.\n- Uninstalling an app under Settings › Apps opens Faderhaus with the usual confirmation and removes everything: the program, a VST3 plugin of the same product, the Start menu entry and the Apps entry. Your settings and presets are kept.\n- Apps you installed earlier get these entries the next time Faderhaus starts; old shortcut names (e.g. Hummingbird) are cleaned up.",
+                         "version":  "2.1.6",
+                         "tag":  "v2.1.6",
+                         "date":  "2026-12-12T11:38:29Z",
+                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.1.6",
+                         "notes":  "Neue einheitliche Produkt-Icons: Jedes Plugin und jede App zeigt im Launcher sein neues Faderhaus-Icon. Neue Icons erscheinen sofort statt erst nach der wöchentlichen Aktualisierung.",
+                         "notes_en":  "New unified product icons: every plugin and app now shows its new Faderhaus icon in the launcher. New icons appear right away instead of after the weekly cache refresh.",
                          "assets":  [
                                         {
                                             "name":  "Faderhaus.exe",
-                                            "size":  12296192,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.1.5/Faderhaus.exe"
+                                            "size":  12484096,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.1.6/Faderhaus.exe"
                                         }
                                     ]
                      },
