@@ -356,6 +356,8 @@ namespace paint
             if (auto it = previews->find (id); it != previews->end() && it->second.isValid())           s.light = &it->second;
             if (auto it = previews->find (id + "-dark"); it != previews->end() && it->second.isValid())  s.dark = &it->second;
         }
+        if ((s.light == nullptr || s.dark == nullptr) && onPreviewMissing)
+            onPreviewMissing (id);
         return s;
     }
 

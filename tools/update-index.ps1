@@ -1,6 +1,6 @@
 <#
     Versions-Index fuer Faderhaus (oeffentlicher Modus, ohne Token) neu schreiben: versions.json im oeffentlichen
-    Daten-Repo Faderhaus-vst/faderhaus (lokaler Clone, Standard D:\fhpro\faderhaus-pub). Seit 09.12.2026 liegt dort nur
+    Daten-Repo Faderhaus-vst/faderhaus (lokaler Clone, Standard ..\fhpro\faderhaus-pub neben dem Launcher-Ordner). Seit 09.12.2026 liegt dort nur
     noch Download und Daten (README, catalog.json, versions.json, news.json, previews/); der Code bleibt privat.
     Gibt es den Clone nicht, wird wie frueher der Ordner dieses Repos benutzt.
 
@@ -22,7 +22,7 @@
                  englischen Text. Eine Titelzeile mit der Version am Anfang faellt weg (wie GitHub::splitNotes in der App).
       -Commit    versions.json committen (im Daten-Repo als Autor "Faderhaus <dev@faderhaus.invalid>")
       -Push      danach pushen (erst dann sehen es die installierten Faderhauss)
-      -DataRepo  Ordner des Daten-Repos (Standard D:\fhpro\faderhaus-pub)
+      -DataRepo  Ordner des Daten-Repos (Standard ..\fhpro\faderhaus-pub neben dem Launcher-Ordner)
 
     Braucht die GitHub-CLI (gh), angemeldet. Liest nur Releases (gh release view), aendert dort nichts.
 #>
@@ -32,7 +32,7 @@ param(
     [string]$NotesEn = "",
     [switch]$Commit,
     [switch]$Push,
-    [string]$DataRepo = "D:\fhpro\faderhaus-pub"
+    [string]$DataRepo = (Join-Path $PSScriptRoot "..\..\fhpro\faderhaus-pub")
 )
 
 $ErrorActionPreference = "Stop"

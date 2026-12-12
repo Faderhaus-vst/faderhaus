@@ -96,4 +96,38 @@ namespace Installer
 
     /** Welche Faderhaus.exe im Uninstall-Eintrag steht (Standard: die installierte, sonst diese). */
     void setFaderhausExe (const juce::File&);
+
+    //==============================================================================
+    /*  Übernommene Installationen ("Plugin suchen…"): ein Produkt, das schon woanders lag (z.B. von der Website
+        geladen), verwaltet Faderhaus an seinem Ort weiter - es zählt als installiert, Updates ersetzen es dort,
+        Deinstallieren entfernt es dort (in den Papierkorb).
+          VST3: der Ordner, in dem das Bundle liegt (ein Update legt es dort unter dem aktuellen Namen ab).
+          Programme: die .exe selbst. */
+    struct Adopted
+    {
+        juce::File vst3Folder, appExe, standaloneExe;
+        bool empty() const { return vst3Folder == juce::File() && appExe == juce::File() && standaloneExe == juce::File(); }
+    };
+
+    void setAdopted (const juce::String& id, const Adopted&);   // leer = vergessen
+    Adopted getAdopted (const juce::String& id);
+    bool isAdopted (const Product&, PartKind);
+    juce::String adoptedToText();                    // zum Speichern in den Einstellungen
+    void adoptedFromText (const juce::String&);
+    /** Wird gerufen, wenn sich übernommene Orte ändern (z.B. nach dem Deinstallieren) - zum Speichern. Beliebiger Thread. */
+    void setAdoptedChangedCallback (std::function<void()>);
+
+    /** Liegt f dort, wo Faderhaus diesen Teil schon verwaltet (Ziel, frühere Orte und Namen, übernommen)? */
+    bool isManagedLocation (const Product&, PartKind, const juce::File& f);
+
+    /** Gefundenes übernehmen. VST3: moveToStandard = in den VST3-Ordner verschieben (dort findet es jede DAW),
+        sonst an seinem Ort lassen. Programme bleiben an ihrem Ort. Nicht auf dem Message-Thread (der VST3-Ordner kann
+        einmal eine Windows-Abfrage brauchen). */
+    Result adopt (const Product&, PartKind, const juce::File& found, bool moveToStandard);
+
+    /** Doppelte Kopie in den Papierkorb (nie endgültig löschen). */
+    Result moveToRecycleBin (PartKind, const juce::File& found);
+
+    /** Die Datei, deren Version zählt: bei VST3 die DLL im Bundle, sonst die .exe. */
+    juce::File versionFileOf (PartKind, const juce::File& location);
 }

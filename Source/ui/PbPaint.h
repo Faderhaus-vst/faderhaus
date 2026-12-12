@@ -96,6 +96,10 @@ namespace paint
         bool both() const { return light != nullptr && dark != nullptr; }
     };
     Shots shotsFor (const std::map<juce::String, juce::Image>* previews, const juce::String& id);
+    /** Fehlt in shotsFor ein Bild (noch nicht geladen), bekommt diese Funktion die id: Faderhaus lädt es dann im
+        Hintergrund. Gezeichnet wird nur, was sichtbar ist - so kommen nur sichtbare Vorschaubilder in den Speicher. */
+    inline std::function<void (const juce::String&)> onPreviewMissing;
+    inline const void* previewHookOwner = nullptr;
     /** Gewählte Seite für dieses Produkt: true = dunkel. */
     bool showsDarkShot (const Shots&, const juce::String& id);
     const juce::Image* currentShot (const Shots&, const juce::String& id);

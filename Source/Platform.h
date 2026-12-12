@@ -14,6 +14,9 @@ namespace Platform
     /** Prozess-ID der laufenden App. */
     int getProcessId();
 
+    /** Millisekunden seit dem Start dieses Prozesses (Windows-Startzeit des Prozesses, nicht erst ab main). */
+    double msSinceProcessStart();
+
     /** Produktversion aus der Versions-Ressource einer .exe/.dll/.vst3 ("1.2.0"), leer wenn keine. */
     juce::String getFileVersion (const juce::File& file);
 
@@ -75,4 +78,15 @@ namespace Platform
 
     /** Wartet, bis der Prozess mit dieser ID beendet ist (höchstens timeoutMs). */
     void waitForProcessExit (int processId, int timeoutMs);
+}
+
+/** Startzeiten messen: Faderhaus.exe --starttimes <datei> schreibt die Marken nach dem Start in die Datei.
+    Ohne den Schalter landet nur "erstes Bild" im Protokoll. */
+namespace starttime
+{
+    inline juce::StringArray marks;
+    inline void mark (const juce::String& what)
+    {
+        marks.add (juce::String (Platform::msSinceProcessStart(), 0).paddedLeft (' ', 6) + " ms  " + what);
+    }
 }

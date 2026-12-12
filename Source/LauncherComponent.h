@@ -14,6 +14,7 @@
 #include "UiCommon.h"
 #include "FlStudio.h"
 #include "Overlay.h"
+#include "PluginFinder.h"
 
 //==============================================================================
 class ProductCard : public juce::Component
@@ -168,6 +169,7 @@ public:
     static inline juce::File catalogOverride;
     static inline juce::File previewsOverride;              // Test: Vorschaubilder aus diesem Ordner (<id>.png) statt Zwischenspeicher
     static inline juce::File indexOverride, newsOverride;   // Test: versions.json / news.json aus Datei (öffentlicher Modus)
+    int framesPainted = 0;   // Startzeit-Messung (starttime::mark)
     static inline bool testRun = false;
     static inline juce::File flDatabaseOverride;   // Test: FL-Datenbank in einem Testordner
     juce::File getFlDatabase() const { return flDatabaseOverride != juce::File() ? flDatabaseOverride : FlStudio::defaultDatabase(); }
@@ -195,6 +197,11 @@ public:
         wie im Menü der Karte. Unbekannte oder nicht installierte Produkte: nur den Eintrag entfernen. */
     void requestRemove (const juce::String& id);
 
+    /** ⋮ › "Plugin suchen…": Ordner wählen, dort nach schon vorhandenen Faderhaus-Produkten suchen (das angeklickte
+        zuerst) und sie übernehmen statt neu zu installieren; Doppelte in den Papierkorb. */
+    void searchForPlugins (int index);
+    void searchForPluginsIn (const juce::File& folder, const juce::String& clickedId);
+
 private:
     void timerCallback() override;
     void handleAsyncUpdate() override;   // Feed + Home + Glocke neu aufbauen
@@ -202,7 +209,7 @@ private:
     void loadCatalog (const juce::String& json, bool fromNetwork);
     /** Öffentlicher Modus: catalog.json, versions.json, news.json als Rohdateien, ohne Token. */
     void refreshPublic();
-    void applyIndex (const PublicIndex::Index&, bool ok, const juce::String& error);
+    void applyIndex (const PublicIndex::Index&, bool ok, const juce::String& error, bool fromCache = false);
     void rebuildCards();
     void updateCard (int index);
     void updateHeader();
@@ -235,7 +242,8 @@ public:
 private:
 
     // Logos: aus dem Repo geladen, unter <Daten>/logos/<id>.svg zwischengespeichert
-    juce::File getLogoCacheFile (const juce::String& id) const;
+    juce::File getLogoCacheFile (const Product& product) const;
+    juce::File getLogoCacheFile (const juce::String& id) const;   // sucht das Produkt in entries
     void applyLogo (const juce::String& id, const juce::String& svgText, bool saveToCache);
     std::map<juce::String, std::shared_ptr<juce::Drawable>> logos;
 
@@ -243,6 +251,16 @@ private:
     juce::File getPreviewCacheFile (const juce::String& id) const;
     void applyPreview (const juce::String& id, const juce::MemoryBlock& png, bool saveToCache);
     std::map<juce::String, juce::Image> previews;
+
+    // Beim Start nichts davon auf dem UI-Thread: erst wenn eine Karte gezeichnet wird (shotsFor -> onPreviewMissing),
+    // lädt previewPool hell und dunkel aus dem Zwischenspeicher, verkleinert sie und reicht sie zurück
+    void requestPreview (const juce::String& id);
+    void loadPreviewsInBackground (const juce::StringArray& variants);
+    void previewArrived (const juce::String& id, const juce::Image& image);
+    static juce::Image scaledForDisplay (juce::Image image);
+    std::set<juce::String> previewsWanted;   // Produkt-ids, deren Bilder geladen sind oder gerade laden
+    bool previewRepaintPending = false;
+    bool programEntriesPending = false;   // Startmenü/Apps-Einträge abgleichen, kurz nach dem Start
 
     void startSelfUpdate();
     enum class BannerKind { info, update, warning, error, success };
@@ -275,6 +293,7 @@ private:
     int flSortCountdown = 0;
 
     juce::ThreadPool pool { juce::ThreadPoolOptions().withThreadName ("Launcher").withNumberOfThreads (1) };
+    juce::ThreadPool previewPool { juce::ThreadPoolOptions().withThreadName ("Previews").withNumberOfThreads (3) };
     std::shared_ptr<std::atomic<bool>> shuttingDown = std::make_shared<std::atomic<bool>> (false);
 
     std::optional<GitHub::Release> launcherRelease;
@@ -355,6 +374,18 @@ private:
     SamplesPage samplesPage;
     bool samplesLoaded = false;
     std::unique_ptr<juce::FileChooser> sampleRootChooser;
+
+    // Plugin suchen
+    std::unique_ptr<juce::FileChooser> pluginSearchChooser;
+    std::shared_ptr<PluginFinder::Control> pluginSearch;   // läuft gerade (Abbrechen über den Banner)
+    void showPluginSearchProgress (const juce::File& folder);
+    void showFoundPlugins (const juce::File& folder, const juce::String& clickedId, const std::vector<PluginFinder::Found>&);
+    void applyFoundChoices (std::vector<std::tuple<juce::String, Installer::PartKind, juce::File, int>> actions);
+    void rememberSearchFolder (const juce::File& folder);
+    /** Installieren über Karte/Menü: liegt das Produkt schon an einem bekannten Ort (VST3-Ordner, Downloads, früher
+        durchsuchte Ordner), erst fragen, statt es ein zweites Mal zu installieren. */
+    void installChecked (int index);
+    juce::String shortPathOf (const juce::File&) const;
 
     HelpPage helpPage;
     juce::Viewport helpViewport;

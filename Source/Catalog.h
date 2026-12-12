@@ -30,6 +30,7 @@ struct Product
     juce::String id, name, description, repo;
     juce::String privateRepo;   // nur bis zum Go-live: altes privates Repo (altes Konto/...), siehe Distribution.h
     juce::String logo;   // Pfad zum Logo (SVG/PNG) im Repo, z.B. "assets/logo.svg"
+    juce::String icon;   // optional: einheitliches Icon im öffentlichen Daten-Repo, z.B. "icons/v1/<id>.svg"; hat Vorrang vor logo
     juce::String category;              // Kategorie (Name oder Schlüssel aus "categories"), z.B. "Dynamik"
     juce::StringArray collections;      // ids aus "collections", z.B. "essentials"
     juce::String publisher { "Faderhaus" };

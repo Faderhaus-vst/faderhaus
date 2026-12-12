@@ -68,3 +68,44 @@ private:
     juce::TextButton cancelButton, confirmButton;
     juce::ToggleButton checkBox;
 };
+
+//==============================================================================
+/** Ergebnis von "Plugin suchen…": eine Zeile je Fund (Name, Version/Hinweis, Pfad) mit einer Wahl rechts
+    (Übernehmen, Hier übernehmen, Ignorieren, In den Papierkorb …). Das angeklickte Produkt steht oben, darunter
+    "Außerdem gefunden" (der Aufrufer ordnet: angeklickte zuerst; onResult liefert die Wahl je Zeile in dieser
+    Reihenfolge). Viele Funde: die Liste scrollt. */
+class FoundPluginsDialog : public juce::Component
+{
+public:
+    struct Row
+    {
+        juce::String title, detail, path;
+        juce::StringArray choices;
+        int choice = 0;
+        bool warning = false;   // Hinweis in Warnfarbe (doppelt vorhanden)
+        bool clicked = false;   // gehört zum angeklickten Produkt (steht oben)
+    };
+
+    FoundPluginsDialog (juce::String title, juce::String message, std::vector<Row> rows, juce::String confirmText, int maxHeight);
+    ~FoundPluginsDialog() override;
+
+    std::function<void (bool confirmed, std::vector<int> choices)> onResult;
+
+    void paint (juce::Graphics&) override;
+    void resized() override;
+    void parentHierarchyChanged() override;
+
+    static constexpr int width = 640;
+
+private:
+    class ChoicePill;
+    class List;
+
+    juce::String title, message;
+    std::vector<Row> rows;
+    IconButton closeButton { L ("Schließen", "Close"), ds::Icon::close };
+    juce::TextButton cancelButton, confirmButton;
+    std::unique_ptr<List> list;
+    juce::Viewport viewport;
+    int messageH = 0;
+};

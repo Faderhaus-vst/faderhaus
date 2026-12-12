@@ -11,6 +11,21 @@ namespace Installer
     {
         File testRoot, chosenVst3Folder;
 
+        // übernommene Orte je Produkt-id (Plugin suchen…); Installationen laufen auf dem Pool-Thread, daher mit Sperre
+        CriticalSection adoptedLock;
+        std::map<String, Adopted> adoptedMap;
+        std::function<void()> adoptedChanged;
+
+        void notifyAdoptedChanged()
+        {
+            std::function<void()> fn;
+            {
+                const ScopedLock sl (adoptedLock);
+                fn = adoptedChanged;
+            }
+            if (fn) fn();
+        }
+
         File vst3Binary (const File& bundle)
         {
             // Windows-VST3: <Name>.vst3/Contents/x86_64-win/<Name>.vst3 (eine DLL mit Versions-Ressource)
@@ -119,11 +134,13 @@ namespace Installer
         if (! p.vst3.isUsed())
             return found;
 
-        const auto target = getVst3Folder().getChildFile (p.vst3.bundle);
+        const auto target = getTarget (p, PartKind::vst3);
         StringArray names (p.vst3.oldBundles);
         names.addIfNotAlreadyThere (p.vst3.bundle);
 
-        for (auto& folder : { getVst3Folder(), getLegacyVst3Folder(), getOldVst3Folder() })
+        // übernommener Ordner: dort zählen frühere Namen genauso (ein Update legt das Bundle unter neuem Namen daneben)
+        for (auto& folder : { getVst3Folder(), getLegacyVst3Folder(), getOldVst3Folder(), getAdopted (p.id).vst3Folder })
+            if (folder != File())
             for (auto& name : names)
                 if (const auto f = folder.getChildFile (name); f != target && f.isDirectory())
                     if (std::find (found.begin(), found.end(), f) == found.end())
@@ -237,8 +254,13 @@ namespace Installer
     {
         const auto& part = getPart (p, kind);
 
+        const auto adopted = getAdopted (p.id);
+
         if (kind == PartKind::vst3)
-            return getVst3Folder().getChildFile (part.bundle);
+            return (adopted.vst3Folder != File() ? adopted.vst3Folder : getVst3Folder()).getChildFile (part.bundle);
+
+        if (const auto& exe = kind == PartKind::app ? adopted.appExe : adopted.standaloneExe; exe != File())
+            return exe;
 
         return getProgramsFolder().getChildFile (part.folder).getChildFile (part.exe);
     }
@@ -390,8 +412,13 @@ namespace Installer
         if (! downloaded.existsAsFile())
             return Result::failure (L ("Download fehlt.", "Download missing."));
 
-        // VST3-Ordner beim ersten Mal mit Admin-Freigabe anlegen
-        if (kind == PartKind::vst3)
+        // VST3-Ordner beim ersten Mal mit Admin-Freigabe anlegen (übernommen: dort, wo es liegt)
+        if (kind == PartKind::vst3 && isAdopted (p, kind))
+        {
+            if (! canWriteTo (target.getParentDirectory()))
+                return Result::failure (L ("Kann nicht in den Ordner schreiben: ", "Cannot write to the folder: ") + target.getParentDirectory().getFullPathName());
+        }
+        else if (kind == PartKind::vst3)
             if (auto r = prepareVst3Folder(); ! r.ok)
                 return r;
 
@@ -497,6 +524,17 @@ namespace Installer
                 continue;
             }
 
+            // Übernommen (fremder Ordner, z.B. Downloads): in den Papierkorb und nur diese eine Datei - daneben kann
+            // anderes liegen, das nicht zu uns gehört
+            if (isAdopted (p, kind))
+            {
+                if (! target.moveToTrash() && ! target.deleteRecursively())
+                    problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + target.getFullPathName());
+                else if (kind != PartKind::vst3 && target.getParentDirectory().getNumberOfChildFiles (File::findFilesAndDirectories) == 0)
+                    target.getParentDirectory().deleteFile();
+                continue;
+            }
+
             if (! target.deleteRecursively())
             {
                 problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + target.getFullPathName());
@@ -529,8 +567,24 @@ namespace Installer
             for (auto& busy : removeLegacyVst3 (p))
                 problems.add (busy + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
 
-        // Startmenü-Verknüpfung und Eintrag unter Einstellungen › Apps entfernen (bzw. auf das verbliebene Programm stellen)
+        // Startmenü-Verknüpfung und Eintrag unter Einstellungen › Apps entfernen (bzw. auf das verbliebene Programm stellen).
+        // Vor dem Vergessen der übernommenen Orte: so erkennt es die Verknüpfung auf ein übernommenes Programm noch als unsere.
         syncProgramEntry (p);
+
+        // Übernommene Orte der entfernten Teile vergessen (frühere Namen im übernommenen Ordner sind oben schon weg)
+        {
+            auto a = getAdopted (p.id);
+            const auto before = a;
+            for (auto kind : kinds)
+                if (! getTarget (p, kind).exists())
+                {
+                    if (kind == PartKind::vst3)       a.vst3Folder = File();
+                    if (kind == PartKind::app)        a.appExe = File();
+                    if (kind == PartKind::standalone) a.standaloneExe = File();
+                }
+            if (a.vst3Folder != before.vst3Folder || a.appExe != before.appExe || a.standaloneExe != before.standaloneExe)
+                setAdopted (p.id, a);
+        }
 
         return problems.isEmpty() ? Result::success() : Result::failure (problems.joinIntoString ("\n"));
     }
@@ -568,7 +622,17 @@ namespace Installer
             if (! lnk.existsAsFile())
                 return false;
             const auto target = Platform::shortcutTarget (lnk);
-            return target != File() && target.isAChildOf (getProgramsFolder());
+            if (target == File())
+                return false;
+            if (target.isAChildOf (getProgramsFolder()))
+                return true;
+
+            // übernommenes Programm (liegt woanders, z.B. D:\Tools)
+            const ScopedLock sl (adoptedLock);
+            for (auto& [id, a] : adoptedMap)
+                if (target == a.appExe || target == a.standaloneExe)
+                    return true;
+            return false;
         }
 
         /** Frühere Namen der Verknüpfung: alte .exe-Namen (oldInstalls) und "PB <Name>" vor der Umbenennung in FH. */
@@ -670,7 +734,9 @@ namespace Installer
         if (version.isEmpty())
             version = detect (p).version.removeCharacters ("?");
         const auto uninstaller = uninstallerExe();
-        int64 sizeKb = folderSizeKb (exe.getParentDirectory());
+        // übernommen: nur die .exe (der Ordner daneben kann alles Mögliche sein, z.B. Downloads)
+        int64 sizeKb = isAdopted (p, PartKind::app) || isAdopted (p, PartKind::standalone) ? exe.getSize() / 1024
+                                                                                           : folderSizeKb (exe.getParentDirectory());
         if (p.vst3.isUsed())
             sizeKb += folderSizeKb (getTarget (p, PartKind::vst3));
 
@@ -698,5 +764,157 @@ namespace Installer
         const auto key = getUninstallKey (id);
         const auto name = WindowsRegistry::getValue (key + "DisplayName");
         removeEntryAndShortcuts (id, name.isNotEmpty() ? File::createLegalFileName (name) : String(), {});
+    }
+
+    //==============================================================================
+    // Übernommene Installationen
+
+    void setAdopted (const String& id, const Adopted& a)
+    {
+        {
+            const ScopedLock sl (adoptedLock);
+            if (a.empty()) adoptedMap.erase (id);
+            else           adoptedMap[id] = a;
+        }
+        notifyAdoptedChanged();
+    }
+
+    Adopted getAdopted (const String& id)
+    {
+        const ScopedLock sl (adoptedLock);
+        const auto it = adoptedMap.find (id);
+        return it != adoptedMap.end() ? it->second : Adopted();
+    }
+
+    bool isAdopted (const Product& p, PartKind kind)
+    {
+        const auto a = getAdopted (p.id);
+        return kind == PartKind::vst3 ? a.vst3Folder != File()
+             : kind == PartKind::app  ? a.appExe != File()
+                                      : a.standaloneExe != File();
+    }
+
+    String adoptedToText()
+    {
+        const ScopedLock sl (adoptedLock);
+        auto root = std::make_unique<DynamicObject>();
+        for (auto& [id, a] : adoptedMap)
+        {
+            auto o = std::make_unique<DynamicObject>();
+            if (a.vst3Folder != File())    o->setProperty ("vst3", a.vst3Folder.getFullPathName());
+            if (a.appExe != File())        o->setProperty ("app", a.appExe.getFullPathName());
+            if (a.standaloneExe != File()) o->setProperty ("standalone", a.standaloneExe.getFullPathName());
+            root->setProperty (id, var (o.release()));
+        }
+        return JSON::toString (var (root.release()), true);
+    }
+
+    void adoptedFromText (const String& text)
+    {
+        const auto parsed = JSON::parse (text);
+        const ScopedLock sl (adoptedLock);
+        adoptedMap.clear();
+        if (auto* root = parsed.getDynamicObject())
+            for (auto& prop : root->getProperties())
+            {
+                const auto path = [&prop] (const char* key)
+                {
+                    const auto s = prop.value.getProperty (key, {}).toString();
+                    return s.isNotEmpty() && File::isAbsolutePath (s) ? File (s) : File();
+                };
+                Adopted a { path ("vst3"), path ("app"), path ("standalone") };
+                if (! a.empty())
+                    adoptedMap[prop.name.toString()] = a;
+            }
+    }
+
+    void setAdoptedChangedCallback (std::function<void()> fn)
+    {
+        const ScopedLock sl (adoptedLock);
+        adoptedChanged = std::move (fn);
+    }
+
+    File versionFileOf (PartKind kind, const File& location)
+    {
+        return kind == PartKind::vst3 ? vst3Binary (location) : location;
+    }
+
+    bool isManagedLocation (const Product& p, PartKind kind, const File& f)
+    {
+        if (! getPart (p, kind).isUsed())
+            return false;
+        if (f == getTarget (p, kind))
+            return true;
+
+        if (kind == PartKind::vst3)
+        {
+            const auto legacy = legacyVst3Bundles (p);
+            return std::find (legacy.begin(), legacy.end(), f) != legacy.end()
+                || f == getOldVst3Folder().getChildFile (p.vst3.bundle);
+        }
+
+        const auto legacy = legacyPrograms (p, kind);
+        return std::find (legacy.begin(), legacy.end(), f) != legacy.end();
+    }
+
+    Result adopt (const Product& p, PartKind kind, const File& found, bool moveToStandard)
+    {
+        if (! found.exists())
+            return Result::failure (L ("Nicht mehr vorhanden: ", "No longer there: ") + found.getFullPathName());
+
+        auto a = getAdopted (p.id);
+
+        if (kind == PartKind::vst3)
+        {
+            if (moveToStandard)
+            {
+                if (auto r = prepareVst3Folder(); ! r.ok)
+                    return r;
+
+                const auto dest = getVst3Folder().getChildFile (found.getFileName());
+                if (dest != found)
+                {
+                    if (dest.exists())
+                        return Result::failure (L ("Im VST3-Ordner liegt schon ", "The VST3 folder already contains ") + dest.getFileName() + ".");
+                    if (Platform::isFileInUse (vst3Binary (found)))
+                        return Result::failure (p.name + L (" ist gerade in einem Programm geladen. Bitte dort schließen und erneut versuchen.", " is currently loaded in another program. Please close it there and try again."));
+
+                    // gleiches Laufwerk: verschieben; sonst kopieren und das Original in den Papierkorb (nie endgültig weg)
+                    if (! found.moveFileTo (dest))
+                    {
+                        if (! found.copyDirectoryTo (dest))
+                        {
+                            dest.deleteRecursively();
+                            return Result::failure (L ("Verschieben ging nicht: ", "Could not move: ") + found.getFullPathName());
+                        }
+                        found.moveToTrash();
+                    }
+                }
+                a.vst3Folder = File();   // liegt jetzt im VST3-Ordner: nichts zu merken
+            }
+            else
+            {
+                const auto folder = found.getParentDirectory();
+                a.vst3Folder = folder == getVst3Folder() ? File() : folder;
+            }
+        }
+        else if (kind == PartKind::app)
+            a.appExe = found;
+        else
+            a.standaloneExe = found;
+
+        setAdopted (p.id, a);
+        syncProgramEntry (p);   // Programme: Startmenü + Einstellungen › Apps
+        return Result::success();
+    }
+
+    Result moveToRecycleBin (PartKind kind, const File& found)
+    {
+        if (! found.exists())
+            return Result::success();
+        if (Platform::isFileInUse (versionFileOf (kind, found)))
+            return Result::failure (found.getFileName() + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
+        return found.moveToTrash() ? Result::success()
+                                   : Result::failure (L ("Konnte nicht in den Papierkorb legen: ", "Could not move to the Recycle Bin: ") + found.getFullPathName());
     }
 }

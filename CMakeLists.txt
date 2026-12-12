@@ -93,6 +93,7 @@ target_sources(PluginLauncher
         Source/SelfInstall.cpp
         Source/Platform.cpp
         Source/Overlay.cpp
+        Source/PluginFinder.cpp
         Source/ui/PbPaint.cpp
         Source/ui/FhLookAndFeel.cpp)
 

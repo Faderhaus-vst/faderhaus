@@ -65,6 +65,7 @@ namespace Catalog
             p.repo = v["repo"].toString();
             p.privateRepo = v["privateRepo"].toString();
             p.logo = v["logo"].toString();
+            p.icon = v["icon"].toString();
             p.comingSoon = (bool) v.getProperty ("comingSoon", false);
             p.category = v["category"].toString();
             if (auto* cols = v["collections"].getArray())

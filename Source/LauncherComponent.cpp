@@ -215,6 +215,7 @@ void ProductCard::resized()
 LauncherComponent::LauncherComponent (PropertiesFile& p, const File& dataDirectory)
     : props (p), dataDir (dataDirectory)
 {
+    starttime::mark ("Inhalt: Anfang");
     // --- Seitenleiste ---------------------------------------------------------------------------
     appLogo = Drawable::createFromImageData (BinaryData::faderhausmark_svg, BinaryData::faderhausmark_svgSize);
     logoMark = Drawable::createFromImageData (BinaryData::faderhausmark_svg, BinaryData::faderhausmark_svgSize);
@@ -358,6 +359,7 @@ LauncherComponent::LauncherComponent (PropertiesFile& p, const File& dataDirecto
     addChildComponent (settingsViewport);
 
     setPagesBuffered (true);
+    starttime::mark ("Inhalt: Seiten angelegt");
 
     // Hover der Fensterknöpfe: Windows meldet Bewegungen über ihnen als Rahmen-Ereignisse, deshalb nachsehen
     if (customFrame)
@@ -366,18 +368,42 @@ LauncherComponent::LauncherComponent (PropertiesFile& p, const File& dataDirecto
         windowButtonPoll.startTimerHz (30);
     }
 
-    // zwischengespeicherte Vorschaubilder sofort anzeigen (Test-Bilder: aus --previews <ordner>)
-    for (const auto& f : (previewsOverride.isDirectory() ? previewsOverride : getPreviewCacheFile ("x").getParentDirectory())
-                             .findChildFiles (File::findFiles, false, "*.png"))
+    // Vorschaubilder: Test-Bilder (--snapshot) laden alles sofort (aus --previews <ordner>), damit jedes Bild gleich
+    // aussieht. Sonst erst, wenn eine Karte gezeichnet wird, im Hintergrund - das Laden aller ~200 Bilder auf dem
+    // UI-Thread kostete beim Start 3-4 s.
+    if (testRun)
     {
-        MemoryBlock png;
-        if (f.loadFileAsData (png))
-            applyPreview (f.getFileNameWithoutExtension(), png, false);
+        for (const auto& f : (previewsOverride.isDirectory() ? previewsOverride : getPreviewCacheFile ("x").getParentDirectory())
+                                 .findChildFiles (File::findFiles, false, "*.png"))
+        {
+            MemoryBlock png;
+            if (f.loadFileAsData (png))
+                applyPreview (f.getFileNameWithoutExtension(), png, false);
+        }
     }
+    else
+    {
+        pb::paint::onPreviewMissing = [this] (const String& id) { requestPreview (id); };
+        pb::paint::previewHookOwner = this;
+    }
+    starttime::mark ("Inhalt: Vorschaubilder vorbereitet");
 
     // VST3-Installationsordner (leer = Standard: Common Files\VST3\Faderhaus, den jede DAW durchsucht)
     if (const auto vst3 = props.getValue ("vst3Folder"); vst3.isNotEmpty() && File::isAbsolutePath (vst3))
         Installer::setVst3Folder (File (vst3));
+
+    // Übernommene Installationen (Plugin suchen…): vor dem Erkennen laden, Änderungen gleich speichern
+    Installer::adoptedFromText (props.getValue ("adopted"));
+    Installer::setAdoptedChangedCallback ([sp = SafePointer<LauncherComponent> (this)]
+    {
+        MessageManager::callAsync ([sp]
+        {
+            if (sp == nullptr || testRun)
+                return;
+            sp->props.setValue ("adopted", Installer::adoptedToText());
+            sp->props.saveIfNeeded();
+        });
+    });
 
     // Öffentlich gibt es keinen Token mehr: einen alten (verschlüsselt gespeicherten) nicht weiter aufheben
     if (dist::isPublic() && ! testRun && props.containsKey ("githubToken"))
@@ -395,13 +421,26 @@ LauncherComponent::LauncherComponent (PropertiesFile& p, const File& dataDirecto
         json = catalogOverride.loadFileAsString();
     loadCatalog (json, false);
 
+    // Öffentlich: Versionen und News vom letzten Start, bis die frischen da sind (refresh holt sie gleich danach)
+    if (dist::isPublic() && ! testRun)
+    {
+        PublicIndex::Index index;
+        if (const auto v = dataDir.getChildFile ("versions.json"); v.existsAsFile() && PublicIndex::parseVersions (v.loadFileAsString(), index))
+            applyIndex (index, true, {}, true);
+        if (const auto n = dataDir.getChildFile ("news.json"); n.existsAsFile())
+            news = PublicIndex::parseNews (n.loadFileAsString());
+    }
+    starttime::mark ("Inhalt: Katalog geladen");
+
     {
         std::vector<Product> products;
         for (auto& e : entries) products.push_back (e.product);
         Installer::cleanUpLeftovers (products);
     }
+    starttime::mark ("Inhalt: Reste aufgeraeumt");
 
     checkOldVst3Folder();
+    starttime::mark ("Inhalt: alter VST3-Ordner geprueft");
 
     // FL Studio: neue .fst (nach einem Plugin-Scan in FL) gleich beim Start einsortieren
     Timer::callAfterDelay (2500, [sp = SafePointer<LauncherComponent> (this)] { if (sp != nullptr) sp->autoSortFlStudio(); });
@@ -410,6 +449,7 @@ LauncherComponent::LauncherComponent (PropertiesFile& p, const File& dataDirecto
     showPage (Page::home);
     triggerAsyncUpdate();
     startTimer (1000);
+    starttime::mark ("Inhalt: fertig");
 
     Timer::callAfterDelay (300, [sp = SafePointer<LauncherComponent> (this)] { if (sp != nullptr) sp->refresh(); });
 
@@ -423,12 +463,20 @@ LauncherComponent::LauncherComponent (PropertiesFile& p, const File& dataDirecto
 
 LauncherComponent::~LauncherComponent()
 {
+    if (pluginSearch != nullptr)
+        pluginSearch->cancel = true;
     if (pb::overlayHost == this)
         pb::overlayHost = nullptr;
+    if (pb::paint::previewHookOwner == this)
+    {
+        pb::paint::onPreviewMissing = nullptr;
+        pb::paint::previewHookOwner = nullptr;
+    }
     closeOverlay();
     stopTimer();
     cancelPendingUpdate();
     shuttingDown->store (true);
+    previewPool.removeAllJobs (true, 5000);
     pool.removeAllJobs (true, 20000);
     homeViewport.setViewedComponent (nullptr, false);
     helpViewport.setViewedComponent (nullptr, false);
@@ -492,17 +540,32 @@ void LauncherComponent::loadCatalog (const String& json, bool fromNetwork)
 
         // zwischengespeichertes Logo sofort anzeigen
         if (logos.find (prod.id) == logos.end())
-            if (const auto cached = getLogoCacheFile (prod.id); cached.existsAsFile())
+            if (const auto cached = getLogoCacheFile (prod); cached.existsAsFile())
                 applyLogo (prod.id, cached.loadFileAsString(), false);
     }
 
     entries = std::move (newEntries);
     rebuildCards();
+    starttime::mark ("Katalog: " + String ((int) entries.size()) + " Produkte erkannt (detect + Logos)");
 
     // Installierte Programme bekommen Startmenü-Verknüpfung und Eintrag unter Einstellungen › Apps (auch nachträglich
     // für ältere Installationen; Version und Pfad werden nachgezogen). Nicht in Bildschirmfotos/Tests.
-    if (! snapshotMode && catalogOverride == File())
-        Installer::syncProgramEntries (products);
+    // Erst nach dem Start (kostet ~40 ms Registry, Verknüpfungen, Ordnergrößen), mehrere Aufrufe zusammen.
+    if (! snapshotMode && catalogOverride == File() && ! programEntriesPending)
+    {
+        programEntriesPending = true;
+        Timer::callAfterDelay (2000, [sp = SafePointer<LauncherComponent> (this)]
+        {
+            if (sp == nullptr || snapshotMode)
+                return;
+            sp->programEntriesPending = false;
+            std::vector<Product> current;
+            for (auto& e : sp->entries)
+                current.push_back (e.product);
+            Installer::syncProgramEntries (current);
+            starttime::mark ("Windows-Eintraege abgeglichen (nach dem Start)");
+        });
+    }
 }
 
 void LauncherComponent::requestRemove (const String& id)
@@ -527,8 +590,403 @@ void LauncherComponent::requestRemove (const String& id)
     Installer::removeProgramEntry (id);   // nicht im Katalog: nur der Eintrag
 }
 
+//==============================================================================
+// Plugin suchen
+
+namespace
+{
+    enum FoundAction { adoptMove = 0, adoptHere, ignoreIt, recycle };
+}
+
+String LauncherComponent::shortPathOf (const File& f) const
+{
+    auto bits = StringArray::fromTokens (f.getFullPathName(), "\\", {});
+    bits.removeEmptyStrings();
+    if (bits.size() <= 5)
+        return f.getFullPathName();
+    return bits[0] + String::fromUTF8 ("\\…\\") + bits[bits.size() - 3] + "\\" + bits[bits.size() - 2] + "\\" + bits[bits.size() - 1];
+}
+
+void LauncherComponent::searchForPlugins (int index)
+{
+    if (! isPositiveAndBelow (index, (int) entries.size()) || pluginSearch != nullptr)
+        return;
+
+    // Start im VST3-Ordner (dort liegen auch Plugins anderer Hersteller); jeder Ordner geht, z.B. Downloads oder D:\VST
+    auto start = Installer::getDefaultVst3Folder().getParentDirectory();
+    if (! start.isDirectory())
+        start = File::getSpecialLocation (File::userHomeDirectory);
+
+    pluginSearchChooser = std::make_unique<FileChooser> (L ("Ordner wählen, in dem gesucht wird", "Choose a folder to search"), start);
+    pluginSearchChooser->launchAsync (FileBrowserComponent::openMode | FileBrowserComponent::canSelectDirectories,
+                                      [sp = SafePointer<LauncherComponent> (this), id = entries[(size_t) index].product.id] (const FileChooser& fc)
+    {
+        if (sp != nullptr && fc.getResult().isDirectory())
+            sp->searchForPluginsIn (fc.getResult(), id);
+    });
+}
+
+void LauncherComponent::showPluginSearchProgress (const File& folder)
+{
+    if (pluginSearch == nullptr)
+        return;
+
+    setBanner (BannerKind::info, L ("Suche nach Plugins …", "Searching for plugins …"),
+               shortPathOf (folder) + String::fromUTF8 (" · ") + String (pluginSearch->foldersScanned.load())
+                   + L (" Ordner durchsucht", " folders searched"),
+               L ("Abbrechen", "Cancel"), [this] { if (pluginSearch != nullptr) pluginSearch->cancel = true; });
+
+    Timer::callAfterDelay (250, [sp = SafePointer<LauncherComponent> (this), folder] { if (sp != nullptr) sp->showPluginSearchProgress (folder); });
+}
+
+void LauncherComponent::searchForPluginsIn (const File& folder, const String& clickedId)
+{
+    if (pluginSearch != nullptr)
+        return;
+
+    pluginSearch = std::make_shared<PluginFinder::Control>();
+    rememberSearchFolder (folder);
+    showPluginSearchProgress (folder);
+
+    std::vector<Product> products;
+    for (auto& e : entries)
+        products.push_back (e.product);
+
+    Thread::launch ([sp = SafePointer<LauncherComponent> (this), control = pluginSearch, folder, clickedId, products]
+    {
+        auto found = PluginFinder::search (folder, products, *control);
+        MessageManager::callAsync ([sp, control, folder, clickedId, found = std::move (found)]
+        {
+            if (sp == nullptr)
+                return;
+            const bool cancelled = control->cancel.load();
+            sp->pluginSearch.reset();
+            sp->clearBanner();
+            if (! cancelled)
+                sp->showFoundPlugins (folder, clickedId, found);
+        });
+    });
+}
+
+void LauncherComponent::rememberSearchFolder (const File& folder)
+{
+    if (testRun)
+        return;
+    auto folders = StringArray::fromLines (props.getValue ("pluginSearchFolders"));
+    folders.removeEmptyStrings();
+    folders.removeString (folder.getFullPathName(), true);
+    folders.insert (0, folder.getFullPathName());
+    while (folders.size() > 6)
+        folders.remove (folders.size() - 1);
+    props.setValue ("pluginSearchFolders", folders.joinIntoString ("\n"));
+}
+
+void LauncherComponent::showFoundPlugins (const File& folder, const String& clickedId, const std::vector<PluginFinder::Found>& found)
+{
+    using K = Installer::PartKind;
+    const auto kindName = [] (K k) { return k == K::vst3 ? String ("VST3") : k == K::app ? String ("App") : String ("Standalone"); };
+
+    struct Item { PluginFinder::Found f; FoundPluginsDialog::Row row; std::vector<int> actions; };
+    std::vector<Item> items;
+    std::set<String> firstSeen;   // Produkt+Teil, für das schon eine Zeile "übernehmen" vorschlägt
+    String clickedName;
+
+    // je Produkt und Teil die neueste Version zuerst: die wird zum Übernehmen vorgeschlagen, ältere Kopien nicht
+    auto sorted = found;
+    std::stable_sort (sorted.begin(), sorted.end(), [] (const PluginFinder::Found& a, const PluginFinder::Found& b)
+    {
+        if (a.productId != b.productId) return a.productId < b.productId;
+        if (a.kind != b.kind)           return (int) a.kind < (int) b.kind;
+        return GitHub::compareVersions (a.version.isEmpty() ? "0" : a.version, b.version.isEmpty() ? "0" : b.version) > 0;
+    });
+
+    for (auto& f : sorted)
+    {
+        const auto* e = [&]() -> const ProductEntry* { for (auto& x : entries) if (x.product.id == f.productId) return &x; return nullptr; }();
+        if (e == nullptr)
+            continue;
+        if (Installer::isManagedLocation (e->product, f.kind, f.location))
+            continue;   // liegt schon dort, wo Faderhaus es verwaltet
+
+        const bool installedHere = f.kind == K::vst3 ? e->installed.vst3 : f.kind == K::app ? e->installed.app : e->installed.standalone;
+        const auto key = f.productId + "/" + kindName (f.kind);
+        const bool duplicateOfRow = firstSeen.count (key) > 0;
+
+        Item it;
+        it.f = f;
+        auto& row = it.row;
+        row.title = e->product.name;
+        row.path = shortPathOf (f.location);
+        row.clicked = f.productId == clickedId;
+
+        StringArray detail { kindName (f.kind) + (f.version.isNotEmpty() ? " " + f.version : String()) };
+        if (f.oldName)
+            detail.add (L ("früherer Name", "former name"));
+
+        if (installedHere)
+        {
+            // schon installiert (z.B. im VST3-Ordner) und hier noch einmal: doppelt - die DAW zeigt es sonst zweimal
+            row.warning = true;
+            detail.add (L ("doppelt – schon installiert: ", "duplicate – already installed: ") + shortPathOf (Installer::getTarget (e->product, f.kind)));
+            row.choices = { L ("Ignorieren", "Ignore"), L ("In den Papierkorb", "Move to Recycle Bin") };
+            it.actions = { ignoreIt, recycle };
+        }
+        else
+        {
+            if (e->release.has_value() && f.version.isNotEmpty() && GitHub::compareVersions (e->release->version, f.version) > 0)
+                detail.add (L ("Update auf ", "update to ") + e->release->version + L (" verfügbar", " available"));
+            if (duplicateOfRow)
+            {
+                row.warning = true;
+                detail.add (L ("doppelt gefunden", "found twice"));
+            }
+
+            if (f.kind == K::vst3)
+            {
+                row.choices = { L ("In den VST3-Ordner übernehmen", "Adopt into VST3 folder"), L ("Hier übernehmen", "Adopt here"),
+                                L ("Ignorieren", "Ignore"), L ("In den Papierkorb", "Move to Recycle Bin") };
+                it.actions = { adoptMove, adoptHere, ignoreIt, recycle };
+            }
+            else
+            {
+                row.choices = { L ("Übernehmen", "Adopt"), L ("Ignorieren", "Ignore"), L ("In den Papierkorb", "Move to Recycle Bin") };
+                it.actions = { adoptHere, ignoreIt, recycle };
+            }
+            // der erste Fund je Produkt wird übernommen, weitere bleiben (Ignorieren) - doppelt übernehmen geht nicht
+            row.choice = duplicateOfRow ? (f.kind == K::vst3 ? 2 : 1) : 0;
+            firstSeen.insert (key);
+        }
+
+        row.detail = detail.joinIntoString (String::fromUTF8 (" · "));
+        if (row.clicked)
+            clickedName = row.title;
+        items.push_back (std::move (it));
+    }
+
+    // angeklicktes Produkt oben
+    std::stable_partition (items.begin(), items.end(), [] (const Item& i) { return i.row.clicked; });
+
+    String clickedProductName;
+    for (auto& e : entries)
+        if (e.product.id == clickedId)
+            clickedProductName = e.product.name;
+
+    if (items.empty())
+    {
+        ConfirmDialog::Options o;
+        o.title = L ("Nichts gefunden", "Nothing found");
+        o.message = L ("In diesem Ordner liegt kein Faderhaus-Plugin, das nicht schon verwaltet wird.",
+                       "This folder contains no Faderhaus plugin that isn't already managed.");
+        o.paths = { { L ("Ordner", "Folder"), shortPathOf (folder) } };
+        o.cancelText = "OK";
+        o.dangerous = false;
+        confirm (o, nullptr);
+        return;
+    }
+
+    String message;
+    if (clickedName.isEmpty() && clickedProductName.isNotEmpty())
+        message = clickedProductName + L (" liegt dort nicht – aber diese Produkte:", " isn't there – but these products are:");
+    else
+        message = L ("Übernommene Produkte zählen als installiert: kein zweites Mal laden, Updates kommen an ihren Ort.",
+                     "Adopted products count as installed: no second download, updates go to where they are.");
+
+    std::vector<FoundPluginsDialog::Row> rows;
+    for (auto& it : items)
+        rows.push_back (it.row);
+
+    const int maxH = jmax (320, getHeight() - 80);
+    auto dialog = std::make_unique<FoundPluginsDialog> (L ("Gefundene Plugins", "Plugins found"), message, std::move (rows),
+                                                        L ("Ausführen", "Apply"), maxH);
+    SafePointer<LauncherComponent> self (this);
+    dialog->onResult = [self, items] (bool ok, std::vector<int> choices)
+    {
+        MessageManager::callAsync ([self, ok, choices, items]
+        {
+            if (self == nullptr) return;
+            self->closeOverlay();
+            if (! ok) return;
+
+            std::vector<std::tuple<String, Installer::PartKind, File, int>> actions;
+            for (size_t i = 0; i < items.size() && i < choices.size(); ++i)
+                if (const int a = items[i].actions[(size_t) jlimit (0, (int) items[i].actions.size() - 1, choices[i])]; a != ignoreIt)
+                    actions.push_back ({ items[i].f.productId, items[i].f.kind, items[i].f.location, a });
+            self->applyFoundChoices (actions);
+        });
+    };
+    showOverlay (std::move (dialog), true);
+}
+
+void LauncherComponent::applyFoundChoices (std::vector<std::tuple<String, Installer::PartKind, File, int>> actions)
+{
+    if (actions.empty())
+        return;
+
+    std::vector<Product> products;
+    for (auto& e : entries)
+        products.push_back (e.product);
+
+    setBanner (BannerKind::info, L ("Übernehme …", "Adopting …"));
+
+    // im Hintergrund: der VST3-Ordner kann einmal eine Windows-Abfrage brauchen, Verschieben über Laufwerke dauert
+    Thread::launch ([sp = SafePointer<LauncherComponent> (this), actions, products]
+    {
+        StringArray errors;
+        int adopted = 0, recycled = 0;
+        std::set<String> done;   // Produkt+Teil schon übernommen: ein zweites Mal nicht
+
+        for (auto& [id, kind, location, action] : actions)
+        {
+            const auto it = std::find_if (products.begin(), products.end(), [&id = id] (const Product& p) { return p.id == id; });
+            if (it == products.end())
+                continue;
+            const auto key = id + "/" + String ((int) kind);
+
+            if (action == recycle)
+            {
+                if (const auto r = Installer::moveToRecycleBin (kind, location); r.ok) ++recycled;
+                else errors.add (r.error);
+                continue;
+            }
+
+            const auto inst = Installer::detect (*it);
+            const bool have = kind == Installer::PartKind::vst3 ? inst.vst3 : kind == Installer::PartKind::app ? inst.app : inst.standalone;
+            if (done.count (key) > 0 || have)
+            {
+                errors.add (it->name + L (": schon übernommen – die zweite Kopie bleibt, wo sie ist.", ": already adopted – the second copy stays where it is."));
+                continue;
+            }
+
+            if (const auto r = Installer::adopt (*it, kind, location, action == adoptMove); r.ok)
+            {
+                ++adopted;
+                done.insert (key);
+            }
+            else
+                errors.add (it->name + ": " + r.error);
+        }
+
+        MessageManager::callAsync ([sp, errors, adopted, recycled]
+        {
+            if (sp == nullptr)
+                return;
+            for (int i = 0; i < (int) sp->entries.size(); ++i)
+                sp->redetect (i);
+
+            StringArray summary;
+            if (adopted > 0)  summary.add (String (adopted) + L (" übernommen", " adopted"));
+            if (recycled > 0) summary.add (String (recycled) + L (" in den Papierkorb gelegt", " moved to the Recycle Bin"));
+
+            if (! errors.isEmpty())
+                sp->setBanner (BannerKind::error, L ("Nicht alles hat geklappt.", "Not everything worked."), errors.joinIntoString ("  |  "),
+                               {}, nullptr, {}, nullptr, true);
+            else
+                sp->setBanner (BannerKind::success, summary.joinIntoString (", ") + ".", {}, {}, nullptr, {}, nullptr, true);
+            sp->autoSortFlStudio();
+        });
+    });
+}
+
+void LauncherComponent::installChecked (int index)
+{
+    if (! isPositiveAndBelow (index, (int) entries.size()))
+        return;
+    auto& e = entries[(size_t) index];
+    if (e.installed.any() || e.busy || ! e.release.has_value() || testRun)
+    {
+        install (index);
+        return;
+    }
+
+    // Bekannte Orte: VST3-Ordner (auch andere Hersteller-Unterordner), Downloads, früher durchsuchte Ordner
+    std::vector<std::pair<File, int>> roots { { Installer::getDefaultVst3Folder().getParentDirectory(), 3 },
+                                              { Platform::downloadsFolder(), 3 } };
+    for (auto& path : StringArray::fromLines (props.getValue ("pluginSearchFolders")))
+        if (path.isNotEmpty() && File::isAbsolutePath (path) && File (path).isDirectory())
+            roots.push_back ({ File (path), 6 });
+
+    e.message = L ("Sehe nach, ob es schon irgendwo liegt …", "Checking whether it's already somewhere …");
+    updateCard (index);
+
+    Thread::launch ([sp = SafePointer<LauncherComponent> (this), product = e.product, roots]
+    {
+        std::vector<PluginFinder::Found> hits;
+        for (auto& [root, depth] : roots)
+        {
+            PluginFinder::Control control;
+            for (auto& f : PluginFinder::search (root, { product }, control, depth, 20000))
+                if (! Installer::isManagedLocation (product, f.kind, f.location)
+                    && std::none_of (hits.begin(), hits.end(), [&f] (const PluginFinder::Found& h) { return h.location == f.location; }))
+                    hits.push_back (f);
+        }
+
+        MessageManager::callAsync ([sp, product, hits]
+        {
+            if (sp == nullptr)
+                return;
+            int index = -1;
+            for (int i = 0; i < (int) sp->entries.size(); ++i)
+                if (sp->entries[(size_t) i].product.id == product.id)
+                    index = i;
+            if (index < 0)
+                return;
+            sp->entries[(size_t) index].message.clear();
+            sp->updateCard (index);
+
+            if (hits.empty())
+            {
+                sp->install (index);
+                return;
+            }
+
+            const auto& first = hits.front();
+            ConfirmDialog::Options o;
+            o.title = lang::isGerman() ? product.name + " ist schon da" : product.name + " is already here";
+            o.message = L ("Es liegt schon auf diesem PC. Übernehmen statt ein zweites Mal installieren? Updates kommen dann dorthin.",
+                           "It's already on this PC. Adopt it instead of installing it a second time? Updates will then go there.");
+            for (size_t i = 0; i < hits.size() && i < 3; ++i)
+                o.paths.push_back ({ hits[i].kind == Installer::PartKind::vst3 ? String ("VST3") : String ("Programm"),
+                                     sp->shortPathOf (hits[i].location) + (hits[i].version.isNotEmpty() ? "  (" + hits[i].version + ")" : String()) });
+            if (first.kind == Installer::PartKind::vst3)
+            {
+                o.checkText = L ("In den VST3-Ordner verschieben (dort findet es jede DAW)", "Move into the VST3 folder (every DAW finds it there)");
+                o.checked = true;
+            }
+            o.confirmText = L ("Übernehmen", "Adopt");
+            o.cancelText = L ("Trotzdem installieren", "Install anyway");
+            o.dangerous = false;
+            o.focusConfirm = true;
+
+            sp->ask (o, [sp, product, first] (bool adoptIt, bool move)
+            {
+                if (sp == nullptr)
+                    return;
+                if (adoptIt)
+                    sp->applyFoundChoices ({ { product.id, first.kind, first.location,
+                                               first.kind == Installer::PartKind::vst3 && move ? (int) adoptMove : (int) adoptHere } });
+                else
+                    for (int i = 0; i < (int) sp->entries.size(); ++i)
+                        if (sp->entries[(size_t) i].product.id == product.id)
+                            sp->install (i);
+            });
+        });
+    });
+}
+
+File LauncherComponent::getLogoCacheFile (const Product& product) const
+{
+    // Mit "icon" hängt der Pfad (z.B. icons/v1/...) im Dateinamen: neue Icons ersetzen den alten Zwischenspeicher sofort
+    auto name = File::createLegalFileName (product.id);
+    if (product.icon.isNotEmpty())
+        name << "-" << String::toHexString (product.icon.hashCode());
+    return dataDir.getChildFile ("logos").getChildFile (name + ".svg");
+}
+
 File LauncherComponent::getLogoCacheFile (const String& id) const
 {
+    for (auto& e : entries)
+        if (e.product.id == id)
+            return getLogoCacheFile (e.product);
     return dataDir.getChildFile ("logos").getChildFile (File::createLegalFileName (id) + ".svg");
 }
 
@@ -730,6 +1188,7 @@ void LauncherComponent::setBanner (BannerKind kind, const String& title, const S
 
 void LauncherComponent::refresh()
 {
+    starttime::mark ("Aktualisieren: Anfang");
     for (int i = 0; i < (int) entries.size(); ++i)
     {
         entries[(size_t) i].installed = Installer::detect (entries[(size_t) i].product);
@@ -740,6 +1199,7 @@ void LauncherComponent::refresh()
         }
         updateCard (i);
     }
+    starttime::mark ("Aktualisieren: alle Produkte neu erkannt");
 
     if (dist::isPublic())
     {
@@ -803,10 +1263,15 @@ void LauncherComponent::refresh()
             if (launcherNoAccess)
                 sp->noteNoAccess (launcherRepo);
 
-            struct RepoInfo { String id, repo, logo; };
+            struct RepoInfo { String id, repo, logo, logoRepo; };
             std::vector<RepoInfo> repos;
             for (auto& e : sp->entries)
-                repos.push_back ({ e.product.id, dist::repoOf (e.product), e.product.logo });
+            {
+                // einheitliches Icon aus dem öffentlichen Daten-Repo hat Vorrang vor dem Logo im Produkt-Repo
+                const bool hasIcon = e.product.icon.isNotEmpty();
+                repos.push_back ({ e.product.id, dist::repoOf (e.product), hasIcon ? e.product.icon : e.product.logo,
+                                   hasIcon ? String (dist::publicRepo) : dist::repoOf (e.product) });
+            }
 
             sp->pool.addJob ([sp, repos, token, launcherRepo]
             {
@@ -834,7 +1299,7 @@ void LauncherComponent::refresh()
                                        L ("Aktualisieren", "Update"), [sp] { if (sp != nullptr) sp->startSelfUpdate(); }, {}, nullptr, true);
                 });
 
-                for (auto& [id, repo, logoPath] : repos)
+                for (auto& [id, repo, logoPath, logoRepo] : repos)
                 {
                     GitHub::Release rel;
                     const auto res = GitHub::getLatestRelease (repo, token, rel);
@@ -843,7 +1308,7 @@ void LauncherComponent::refresh()
                     if (logoPath.isNotEmpty())
                     {
                         String svg;
-                        if (GitHub::getFileContent (repo, logoPath, token, svg).ok)
+                        if (GitHub::getFileContent (logoRepo, logoPath, token, svg).ok)
                             MessageManager::callAsync ([sp, id = id, svg] { if (sp != nullptr) sp->applyLogo (id, svg, true); });
                     }
 
@@ -959,6 +1424,7 @@ void LauncherComponent::refreshPublic()
             if (sp == nullptr)
                 return;
 
+            starttime::mark ("Netz: Katalog/Versionen/News angekommen");
             if (cr.ok)
                 sp->loadCatalog (catalog, true);
 
@@ -973,9 +1439,17 @@ void LauncherComponent::refreshPublic()
             if (nr.ok)   // fehlt news.json, bleibt der Feed bei den Releases
                 sp->news = PublicIndex::parseNews (newsJson);
 
+            // Stand für den nächsten Start merken: Home zeigt dann sofort Releases und News statt Platzhaltern
+            if (! testRun)
+            {
+                if (ok)    sp->dataDir.getChildFile ("versions.json").replaceWithText (versions);
+                if (nr.ok) sp->dataDir.getChildFile ("news.json").replaceWithText (newsJson);
+            }
+
             sp->online = (cr.ok || vr.ok) ? Online::online : Online::offline;
             sp->repaint (sp->sidebarArea);
             sp->triggerAsyncUpdate();
+            starttime::mark ("Netz: verarbeitet");
 
             // Logos und Vorschaubilder: nur laden, was fehlt, älter als eine Woche ist oder zu einer anderen
             // Produktversion gehört (neues Release -> neues Bild, z.B. FH Kick Duck 0.2.0 mit neuem Aussehen)
@@ -986,8 +1460,13 @@ void LauncherComponent::refreshPublic()
             for (auto& e : sp->entries)
             {
                 const auto version = e.release.has_value() ? e.release->version : String();
-                const auto logoCache = sp->getLogoCacheFile (e.product.id);
-                if (e.product.logo.isNotEmpty() && (stale (logoCache) || cacheVersionOutdated (logoCache, version)))
+                const auto logoCache = sp->getLogoCacheFile (e.product);
+                if (e.product.icon.isNotEmpty())
+                {
+                    if (stale (logoCache) || cacheVersionOutdated (logoCache, version))
+                        fetches.push_back ({ e.product.id, dist::rawUrl (dist::publicRepo, e.product.icon), false, version, logoCache });
+                }
+                else if (e.product.logo.isNotEmpty() && (stale (logoCache) || cacheVersionOutdated (logoCache, version)))
                     fetches.push_back ({ e.product.id, dist::rawUrl (dist::repoOf (e.product), e.product.logo), false, version, logoCache });
                 // Vorschaubild hell und dunkel; fehlt eins (Plugins mit festem Design haben nur eins), merkt sich das
                 // eine leere <id>.none für eine Woche, damit nicht bei jedem Start nachgefragt wird
@@ -1062,7 +1541,7 @@ void LauncherComponent::markCacheVersion (const File& cached, const String& vers
     marker.replaceWithText (version);
 }
 
-void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, const String& error)
+void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, const String& error, bool fromCache)
 {
     for (int i = 0; i < (int) entries.size(); ++i)
     {
@@ -1101,7 +1580,8 @@ void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, co
         return;
     }
 
-    lastCheck = Time::getCurrentTime();
+    if (! fromCache)
+        lastCheck = Time::getCurrentTime();
 
     if (const auto* launcher = index.find (dist::launcherId))
     {
@@ -1139,8 +1619,10 @@ void LauncherComponent::primaryAction (int index)
     if (e.busy)
         return;
 
-    if (e.hasUpdate() || (! e.installed.any() && e.release.has_value()))
+    if (e.hasUpdate())
         install (index);
+    else if (! e.installed.any() && e.release.has_value())
+        installChecked (index);   // liegt es schon woanders? erst fragen
     else if (e.installed.launchable != File())
         launch (index);
 }
@@ -1407,6 +1889,7 @@ void LauncherComponent::showMenu (int index, Component* target)
     }
     menu.addSeparator();
     pb::addMenuItem (menu, 6, L ("Ordner öffnen", "Open folder"), ds::Icon::folder, e.installed.any());
+    pb::addMenuItem (menu, 10, L ("Plugin suchen …", "Find plugin …"), ds::Icon::search, ! e.busy && pluginSearch == nullptr);
     pb::addMenuItem (menu, 5, L ("Auf GitHub ansehen", "View on GitHub"), ds::Icon::external);
     pb::addMenuItem (menu, 4, L ("Was ist neu?", "What's new?"), ds::Icon::info, e.release.has_value() && e.release->localNotes().isNotEmpty());
 
@@ -1420,7 +1903,8 @@ void LauncherComponent::showMenu (int index, Component* target)
                             switch (result)
                             {
                                 case 1: sp->launch (index); break;
-                                case 2: sp->install (index); break;
+                                case 2: if (entry.installed.any()) sp->install (index); else sp->installChecked (index); break;
+                                case 10: sp->searchForPlugins (index); break;
                                 case 3: sp->uninstall (index); break;
                                 case 8: sp->installStandalone (index); break;
                                 case 9: sp->uninstallStandalone (index); break;
@@ -2124,6 +2608,15 @@ void LauncherComponent::paintOverChildren (Graphics& g)
 {
     if (showsWindowButtons())
         drawWindowButtons (g);
+
+    // Startzeit: wann das Fenster zum ersten Mal (und nach dem ersten Neuaufbau) fertig gezeichnet ist
+    if (framesPainted < 4)
+    {
+        ++framesPainted;
+        starttime::mark ("Bild " + String (framesPainted) + " gezeichnet (Neuaufbauten bisher: " + String (asyncRebuilds) + ")");
+        if (framesPainted == 1)
+            Logger::writeToLog ("Start: erstes Bild nach " + String (Platform::msSinceProcessStart(), 0) + " ms");
+    }
 }
 
 void LauncherComponent::resized()
@@ -2464,6 +2957,8 @@ void LauncherComponent::handleAsyncUpdate()
     bellButton.setCount (notificationsEnabled() ? count : 0);
     repaint (sidebarArea);   // Update-Stand unten links
     resized();
+    if (asyncRebuilds <= 3)
+        starttime::mark ("Neuaufbau " + String (asyncRebuilds) + " fertig");
 }
 
 void LauncherComponent::refreshVisiblePage()
@@ -2581,12 +3076,8 @@ File LauncherComponent::getPreviewCacheFile (const String& id) const
     return dataDir.getChildFile ("previews-2").getChildFile (File::createLegalFileName (id) + ".png");
 }
 
-void LauncherComponent::applyPreview (const String& id, const MemoryBlock& png, bool saveToCache)
+Image LauncherComponent::scaledForDisplay (Image image)
 {
-    auto image = ImageFileFormat::loadFrom (png.getData(), png.getSize());
-    if (! image.isValid())
-        return;
-
     // Für die Anzeige verkleinern: reicht für 2× auf der größten Fläche (Produktseite), spart Zeit beim Zeichnen
     constexpr int maxW = 1100, maxH = 800;
     if (image.getWidth() > maxW || image.getHeight() > maxH)
@@ -2595,17 +3086,96 @@ void LauncherComponent::applyPreview (const String& id, const MemoryBlock& png, 
         image = image.rescaled (jmax (1, roundToInt ((float) image.getWidth() * sc)), jmax (1, roundToInt ((float) image.getHeight() * sc)),
                                 Graphics::highResamplingQuality);
     }
+    return image;
+}
 
-    previews[id] = image;
-
-    if (saveToCache)
+void LauncherComponent::applyPreview (const String& id, const MemoryBlock& png, bool saveToCache)
+{
+    if (! saveToCache)
     {
-        const auto file = getPreviewCacheFile (id);
-        file.getParentDirectory().createDirectory();
-        file.replaceWithData (png.getData(), png.getSize());
+        // Test-Bilder: sofort und auf diesem Thread
+        if (auto image = ImageFileFormat::loadFrom (png.getData(), png.getSize()); image.isValid())
+        {
+            previews[id] = scaledForDisplay (image);
+            triggerAsyncUpdate();
+        }
+        return;
     }
 
-    triggerAsyncUpdate();
+    // Neu vom Server: ablegen; gebraucht (schon angezeigt/angefragt) -> im Hintergrund neu laden, sonst erst beim Zeichnen
+    const auto file = getPreviewCacheFile (id);
+    file.getParentDirectory().createDirectory();
+    file.replaceWithData (png.getData(), png.getSize());
+
+    const auto base = id.endsWith ("-dark") ? id.dropLastCharacters (5) : id;
+    if (previewsWanted.count (base) > 0)
+        loadPreviewsInBackground ({ id });
+}
+
+void LauncherComponent::requestPreview (const String& id)
+{
+    if (! previewsWanted.insert (id).second)
+        return;
+
+    StringArray variants;
+    for (auto v : { id, id + "-dark" })
+        if (previews.count (v) == 0)
+            variants.add (v);
+    loadPreviewsInBackground (variants);
+}
+
+void LauncherComponent::loadPreviewsInBackground (const StringArray& variants)
+{
+    Array<File> files;
+    StringArray ids;
+    for (auto& v : variants)
+        if (const auto f = getPreviewCacheFile (v); f.existsAsFile())
+        {
+            files.add (f);
+            ids.add (v);
+        }
+
+    for (int i = 0; i < files.size(); ++i)
+        previewPool.addJob ([sp = SafePointer<LauncherComponent> (this), id = ids[i], file = files[i], stop = shuttingDown]
+        {
+            if (stop->load())
+                return;
+
+            // Entpacken, als Software-Bild (kein Grafikkarten-Objekt auf diesem Thread) verkleinern
+            const auto decoded = ImageFileFormat::loadFrom (file);
+            if (! decoded.isValid())
+                return;
+            const auto image = scaledForDisplay (SoftwareImageType().convert (decoded));
+
+            MessageManager::callAsync ([sp, id, image]
+            {
+                if (sp != nullptr)
+                    sp->previewArrived (id, image);
+            });
+        });
+}
+
+void LauncherComponent::previewArrived (const String& id, const Image& image)
+{
+    previews[id] = NativeImageType().convert (image);
+    if (const auto n = (int) previews.size(); n == 1 || n == 10 || n == 20)
+        starttime::mark ("Vorschaubilder: " + String (n) + " geladen");
+
+    // Mehrere Bilder kurz hintereinander: einmal neu zeichnen. Nur zeichnen, nicht neu aufbauen - die Karten lesen
+    // die Bilder beim Zeichnen.
+    if (previewRepaintPending)
+        return;
+    previewRepaintPending = true;
+    Timer::callAfterDelay (40, [sp = SafePointer<LauncherComponent> (this)]
+    {
+        if (sp == nullptr)
+            return;
+        sp->previewRepaintPending = false;
+        for (auto* c : std::initializer_list<Component*> { &sp->home, &sp->productsPage })
+            c->repaint();
+        if (sp->overlay != nullptr)
+            sp->overlay->repaint();
+    });
 }
 
 //==============================================================================
@@ -2703,6 +3273,8 @@ void LauncherComponent::snapshotOpen (const String& what)
         settingsPage->setInfoOpen (arg, true);
     else if (what.startsWith ("vendor:"))
         studioPage.setVendorFilter (arg);
+    else if (what.startsWith ("findin:"))   // findin:<id>|<ordner> - Suche + Ergebnis-Dialog (Testordner)
+        searchForPluginsIn (File (arg.fromFirstOccurrenceOf ("|", false, false)), arg.upToFirstOccurrenceOf ("|", false, false));
 }
 
 void LauncherComponent::snapshotOpenMenu (const String& what)

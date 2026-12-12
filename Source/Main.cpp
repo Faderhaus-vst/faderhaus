@@ -10,33 +10,108 @@
 using namespace juce;
 
 //==============================================================================
+/** Startbildschirm: steht, sobald das Fenster da ist, und zeigt den Rahmen der App (Leiste mit Logo an derselben
+    Stelle wie danach, Inhaltsfläche) mit einer Ladelinie. Sobald der Inhalt aufgebaut ist, tritt er an seine Stelle -
+    gleicher Rahmen, gleiche Farben, kein Aufblitzen. Hell/Dunkel wie die App (folgt Windows, wenn so eingestellt). */
+class StartScreen final : public Component
+{
+public:
+    StartScreen() { setOpaque (true); }
+
+    void paint (Graphics& g) override
+    {
+        const auto& f = pb::T().fh;
+        pb::paint::plate (g, getLocalBounds());
+
+        const auto pathOf = [] (const char* data, int size)
+        {
+            Path p;
+            if (auto xml = parseXML (String::fromUTF8 (data, size)))
+                if (auto* el = xml->getChildByName ("path"))
+                    p = Drawable::parseSVGPath (el->getStringAttribute ("d"));
+            return p;
+        };
+        const auto fill = [&g, &f] (const Path& p, Rectangle<float> box)
+        {
+            g.setColour (f.textTitle);
+            g.fillPath (p, p.getTransformToScaleToFit (box, true, Justification::centred));
+        };
+
+        // Logo in der Leiste: wie LauncherComponent::paint
+        namespace M = pb::M;
+        const float cx = (float) M::sidebarW * 0.5f;
+        fill (pathOf (BinaryData::faderhausmark_svg, BinaryData::faderhausmark_svgSize),
+              Rectangle<float> (120.0f, (float) M::logoMarkH).withCentre ({ cx, (float) M::logoTop + (float) M::logoMarkH * 0.5f }));
+        const float wordY = (float) (M::logoTop + M::logoMarkH + M::logoWordGap);
+        fill (pathOf (BinaryData::faderhauswortmarke_svg, BinaryData::faderhauswortmarke_svgSize),
+              Rectangle<float> ((float) M::sidebarW - 60.0f, (float) M::logoWordH).withCentre ({ cx, wordY + (float) M::logoWordH * 0.5f }));
+
+        // Ladelinie mitten in der Inhaltsfläche: Spur in Füllfarbe, Anteil in der Hauptfarbe
+        const auto content = getLocalBounds().withTrimmedLeft (M::sidebarW).toFloat();
+        const auto track = Rectangle<float> (180.0f, 3.0f).withCentre (content.getCentre());
+        g.setColour (f.fill);
+        g.fillRoundedRectangle (track, 1.5f);
+        g.setColour (f.primary);
+        g.fillRoundedRectangle (track.withWidth (track.getWidth() * 0.4f), 1.5f);
+    }
+};
+
+//==============================================================================
 class MainWindow final : public DocumentWindow,
                          private ChangeListener
 {
 public:
+    static inline bool showStartScreen = true;   // aus bei Test-Bildern (--snapshot)
+
     MainWindow (const String& name, PropertiesFile& p, const File& dir)
         : DocumentWindow (name, pb::T().alu.plateTop, DocumentWindow::allButtons), props (p), dataDir (dir)
     {
+        starttime::mark ("Fenster: DocumentWindow fertig");
         // Keine Windows-Titelleiste: die saß als eigener Streifen über der Kopfzeile, die Fensterknöpfe wirkten
         // verschoben. Rahmen, Schatten, Andocken und Snap-Layouts bleiben von Windows (findControlAtPoint).
         setUsingNativeTitleBar (false);
         setTitleBarHeight (0);
         LauncherComponent::customFrame = true;
-        content = new LauncherComponent (props, dataDir);
-        content->onLanguageChanged = [this] { rebuildForLanguage(); };
-        setContentOwned (content, true);
         setResizable (true, false);
         setResizeLimits (960, 640, 10000, 10000);   // groß genug für Maximieren auf jedem Bildschirm
 
-        // Gespeicherte Größe nur übernehmen, wenn sie zum neuen Layout passt (ältere Versionen waren schmaler)
+        // Startbildschirm sofort zeigen und einmal zeichnen, dann den Inhalt aufbauen (der braucht ein paar hundert ms)
+        if (showStartScreen)
+        {
+            setContentOwned (new StartScreen(), false);
+            placeWindow();
+            showWindow();
+            if (auto* peer = getPeer())
+                peer->performAnyPendingRepaintsNow();
+            starttime::mark ("Startbildschirm gezeichnet");
+        }
+
+        content = new LauncherComponent (props, dataDir);
+        content->onLanguageChanged = [this] { rebuildForLanguage(); };
+        setContentOwned (content, ! showStartScreen);   // mit Startbildschirm: Fenstergröße bleibt, Inhalt passt sich an
+
+        if (! showStartScreen)
+        {
+            placeWindow();
+            showWindow();
+        }
+        ds::Theme::get().addChangeListener (this);
+        starttime::mark ("Fenster: Inhalt eingesetzt");
+    }
+
+    /** Gespeicherte Größe nur übernehmen, wenn sie zum neuen Layout passt (ältere Versionen waren schmaler). */
+    void placeWindow()
+    {
         const auto state = props.getValue ("windowState");
         if (state.isEmpty() || ! restoreWindowStateFromString (state) || getWidth() < 960)
             centreWithSize (1240, 820);
+    }
 
+    void showWindow()
+    {
         setVisible (true);
         ds::alu::themeWindow (*this);
         updateCaption();
-        ds::Theme::get().addChangeListener (this);
     }
 
     ~MainWindow() override { ds::Theme::get().removeChangeListener (this); }
@@ -171,7 +246,7 @@ public:
     static bool isToolRun (const String& args)
     {
         for (auto* flag : { "--selftest", "--snapshot", "--sampletest", "--sampletidy", "--logosheet", "--prepare-folder",
-                            "--shortcuttest", "--logoexport", "--genrecompare", "--langtest", "--sourcetest", "--installtest" })
+                            "--shortcuttest", "--logoexport", "--genrecompare", "--langtest", "--sourcetest", "--installtest", "--starttimes" })
             if (args.contains (flag))
                 return true;
         return false;
@@ -335,6 +410,7 @@ public:
 
     void initialise (const String& commandLine) override
     {
+        starttime::mark ("initialise");
         // Mit Admin-Rechten gestartet (einmalig, per UAC): VST3-Ordner anlegen und dem Benutzer Schreibrechte geben.
         //   --prepare-folder "<ordner>" --sid <SID des Benutzers>
         if (commandLine.contains ("--prepare-folder"))
@@ -353,10 +429,12 @@ public:
             return;
         }
 
+        starttime::mark ("vor LookAndFeel");
         lookAndFeel = std::make_unique<AppLookAndFeel>();
         LookAndFeel::setDefaultLookAndFeel (lookAndFeel.get());
         pb::paint::initFocusMode();   // Fokusring nur nach Tastaturbedienung
 
+        starttime::mark ("LookAndFeel fertig");
         // Rest eines Selbst-Updates entfernen
         const auto exe = File::getSpecialLocation (File::currentExecutableFile);
         exe.getSiblingFile (exe.getFileNameWithoutExtension() + ".old.exe").deleteFile();
@@ -540,6 +618,50 @@ public:
         options.folderName = "PluginLauncher";
         options.filenameSuffix = ".settings";
         options.storageFormat = PropertiesFile::storeAsXML;
+
+        // Startzeit messen: --starttimes <datei> [--profile <ordner>] - eigener Einstellungsordner (leer = erster Start),
+        // keine Selbstinstallation; schreibt nach 12 s die Marken in <datei> und beendet sich
+        const bool timingRun = commandLine.contains ("--starttimes");
+        if (commandLine.contains ("--nostartscreen"))   // Messung zum Vergleich
+            MainWindow::showStartScreen = false;
+        if (timingRun)
+        {
+            const auto args = getCommandLineParameterArray();
+            const int pi = args.indexOf ("--profile");
+            if (pi >= 0)
+                options.folderName = File (args[pi + 1].unquoted()).getFullPathName();   // absoluter Pfad ersetzt AppData\PluginLauncher
+            const File out (args[args.indexOf ("--starttimes") + 1].unquoted());
+            Timer::callAfterDelay (12000, [this, out]
+            {
+                out.replaceWithText (starttime::marks.joinIntoString ("\r\n") + "\r\n");
+                quit();
+            });
+
+            // --startshots <ordner>: Bilder des echten Ablaufs (Vorschaubilder im Hintergrund): Home nach 4 s,
+            // dann Produkte öffnen und nach 6,5 s noch ein Bild
+            const int si = args.indexOf ("--startshots");
+            if (si >= 0)
+            {
+                const File dir (args[si + 1].unquoted());
+                const auto shoot = [this, dir] (const String& name)
+                {
+                    if (mainWindow == nullptr) return;
+                    auto* c = mainWindow->content;
+                    const auto image = c->createComponentSnapshot (c->getLocalBounds(), true, 1.0f);
+                    const auto f = dir.getChildFile (name);
+                    f.deleteFile();
+                    FileOutputStream os (f);
+                    PNGImageFormat().writeImageToStream (image, os);
+                };
+                Timer::callAfterDelay (4000, [this, shoot]
+                {
+                    shoot ("home.png");
+                    if (mainWindow != nullptr)
+                        mainWindow->content->showPage (LauncherComponent::Page::products);
+                });
+                Timer::callAfterDelay (6500, [shoot] { shoot ("products.png"); });
+            }
+        }
         appProperties.setStorageParameters (options);
 
         auto& props = *appProperties.getUserSettings();
@@ -568,6 +690,7 @@ public:
         logger = std::make_unique<FileLogger> (dataDir.getChildFile ("PluginLauncher.log"),
                                                "Faderhaus " + getApplicationVersion(), 256 * 1024);
         Logger::setCurrentLogger (logger.get());
+        starttime::mark ("Einstellungen und Protokoll bereit");
 
         // Test-Bilder: [--catalog datei.json] (statt vom Server) [--fldb Testordner] (FL-Datenbank-Kopie statt der echten)
         if (commandLine.contains ("--snapshot"))
@@ -575,6 +698,7 @@ public:
             const auto args = getCommandLineParameterArray();
             const auto value = [&args] (const char* key) { const int i = args.indexOf (key); return i >= 0 ? args[i + 1] : String(); };
             LauncherComponent::testRun = true;
+            MainWindow::showStartScreen = false;
             // Sprache der Plugins nie in die echte gemeinsame Datei schreiben
             lang::setSharedSettingsFileOverride (File::getSpecialLocation (File::tempDirectory)
                                                      .getChildFile ("Faderhaus-Snapshot").getChildFile ("settings.json"));
@@ -586,15 +710,16 @@ public:
             pb::paint::previewCover = args.contains ("--previewcover");
         }
 
-        if (! commandLine.contains ("--snapshot") && handleDownloadedCopy (exe, commandLine, props))
+        if (! commandLine.contains ("--snapshot") && ! timingRun && handleDownloadedCopy (exe, commandLine, props))
         {
             quit();
             return;
         }
 
+        starttime::mark ("vor dem Fenster");
         mainWindow = std::make_unique<MainWindow> (getApplicationName(), props, dataDir);
 
-        if (! commandLine.contains ("--snapshot"))
+        if (! commandLine.contains ("--snapshot") && ! timingRun)
         {
             // Eigenen Pfad merken, damit Vocal Chain Faderhaus findet ("In Faderhaus öffnen") - nicht bei Test-Bildern
             props.setValue ("exePath", File::getSpecialLocation (File::currentExecutableFile).getFullPathName());
@@ -691,14 +816,18 @@ public:
                         File (perf).replaceWithText (mainWindow->content->runPerfTest());
                 });
 
-            Timer::callAfterDelay (20000, [this, target, open]
+            Timer::callAfterDelay (20000, [this, target, open, startScreen = pageName == "start"]
             {
                 if (mainWindow != nullptr)
                 {
                     auto* c = mainWindow->content;
                     if (open.contains ("menu"))
                         c->snapshotOpenMenu (open);
-                    auto image = c->createComponentSnapshot (c->getLocalBounds(), true, 2.0f);
+                    // --page start: der Startbildschirm in Fenstergröße
+                    StartScreen start;
+                    start.setSize (c->getWidth(), c->getHeight());
+                    auto image = startScreen ? start.createComponentSnapshot (start.getLocalBounds(), true, 2.0f)
+                                             : c->createComponentSnapshot (c->getLocalBounds(), true, 2.0f);
                     target.deleteFile();
                     FileOutputStream out (target);
                     PNGImageFormat().writeImageToStream (image, out);
@@ -860,9 +989,16 @@ private:
 
         if (SelfInstall::isInstalledCopy (exe, paths))
         {
-            // Version/Pfad unter "Apps & Features" nachziehen (auch nach Selbst-Updates)
-            SelfInstall::writeUninstallEntry (exe, getApplicationVersion());
-            SelfInstall::refreshShortcuts (exe);   // alte Namen/Symbole (Patchbay, Plugin Launcher) -> Faderhaus
+            // Version/Pfad unter "Apps & Features" nachziehen (auch nach Selbst-Updates), alte Namen/Symbole der
+            // Verknüpfungen (Patchbay, Plugin Launcher) -> Faderhaus. Erst nach dem Start: Registry und Verknüpfungen
+            // brauchen Zeit, und das Fenster soll vorher stehen.
+            // (nicht beim Deinstallieren: der Eintrag käme sonst zurück)
+            if (! commandLine.contains ("--uninstall"))
+                Timer::callAfterDelay (2500, [exe, version = getApplicationVersion()]
+                {
+                    SelfInstall::writeUninstallEntry (exe, version);
+                    SelfInstall::refreshShortcuts (exe);
+                });
             if (props.getValue ("portableExe").isNotEmpty())
                 props.removeValue ("portableExe");
 
@@ -1777,6 +1913,157 @@ private:
             WindowsRegistry::deleteKey (testRegRoot.dropLastCharacters (1));
             WindowsRegistry::deleteKey ("HKEY_CURRENT_USER\\Software\\Faderhaus-Test");
             Installer::setFaderhausExe ({});
+        }
+
+        // Plugin suchen + übernehmen: nur unechte Bundles/Programme in <out>\suche, nie echte Plugins.
+        // Verschachtelt, frühere Namen, zu tief, Papierkorb-Ordner, fremdes Bundle, doppelt; Übernehmen (verschieben /
+        // an Ort und Stelle), Update am übernommenen Ort, Deinstallieren dort (Papierkorb, Nachbardateien bleiben).
+        {
+            const auto dir = outDir.getChildFile ("suche");
+            dir.deleteRecursively();
+            Installer::setAdopted ("x", {});   // Speicher-Rückruf hier nicht gesetzt: nichts landet in echten Einstellungen
+
+            const auto makeBundle = [] (const File& bundle, const String& version)
+            {
+                bundle.getChildFile ("Contents").getChildFile ("x86_64-win").createDirectory();
+                bundle.getChildFile ("Contents").getChildFile ("x86_64-win").getChildFile (bundle.getFileName()).replaceWithText ("unecht");
+                bundle.getChildFile ("Contents").getChildFile ("Resources").createDirectory();
+                bundle.getChildFile ("Contents").getChildFile ("Resources").getChildFile ("moduleinfo.json")
+                      .replaceWithText ("{ \"Name\": \"x\", \"Version\": \"" + version + "\" }");
+            };
+
+            Product* pOld = find ("vocal-denoise");   // frühere Namen: Vocal Denoise.vst3, PB Vocal Denoise.vst3
+            Product* pApp = find ("vocal-chain");     // App: Vocal Chain.exe
+            Product* pPlain = nullptr;
+            for (auto& p : products)
+                if (p.vst3.isUsed() && ! p.app.isUsed() && p.id != "vocal-denoise" && p.vst3.oldBundles.isEmpty())
+                {
+                    pPlain = &p;
+                    break;
+                }
+
+            if (pOld != nullptr && pApp != nullptr && pPlain != nullptr && pOld->vst3.oldBundles.size() > 0)
+            {
+                const auto plainSrc = dir.getChildFile ("Downloads").getChildFile ("Plugins").getChildFile ("v1").getChildFile (pPlain->vst3.bundle);
+                makeBundle (plainSrc, "0.9.0");
+                const auto oldSrc = dir.getChildFile ("Alt").getChildFile (pOld->vst3.oldBundles[0]);
+                makeBundle (oldSrc, "0.5.0");
+                const auto appSrc = dir.getChildFile ("Tools").getChildFile ("VC").getChildFile (pApp->app.exe);
+                appSrc.getParentDirectory().createDirectory();
+                appSrc.replaceWithText ("unecht");
+                appSrc.getSiblingFile ("fremd.dll").replaceWithText ("gehoert nicht zu uns");
+                appSrc.getSiblingFile ("andere.txt").replaceWithText ("gehoert nicht zu uns");
+
+                auto deep = dir.getChildFile ("Tief");
+                for (int i = 0; i < 12; ++i) deep = deep.getChildFile ("e" + String (i));
+                makeBundle (deep.getChildFile (pPlain->vst3.bundle), "0.1.0");
+                makeBundle (dir.getChildFile ("$Recycle.Bin").getChildFile (pPlain->vst3.bundle), "0.1.0");
+                makeBundle (dir.getChildFile ("Fremd").getChildFile ("Unbekannt.vst3"), "1.0.0");
+
+                PluginFinder::Control control;
+                const auto found = PluginFinder::search (dir, products, control);
+                const auto count = [&found] (const String& id) { return (int) std::count_if (found.begin(), found.end(), [&id] (const PluginFinder::Found& f) { return f.productId == id; }); };
+                const auto get = [&found] (const String& id) { for (auto& f : found) if (f.productId == id) return f; return PluginFinder::Found(); };
+
+                check (count (pPlain->id) == 1 && get (pPlain->id).location == plainSrc,
+                       "Suche: verschachteltes Bundle gefunden, zu tief und Papierkorb-Ordner nicht (" + String (count (pPlain->id)) + "x)");
+                check (get (pPlain->id).version == "0.9.0", "Suche: Version aus moduleinfo.json: " + get (pPlain->id).version);
+                check (count (pOld->id) == 1 && get (pOld->id).oldName, "Suche: früherer Name " + pOld->vst3.oldBundles[0] + " erkannt");
+                check (count (pApp->id) == 1 && get (pApp->id).kind == K::app && get (pApp->id).location == appSrc, "Suche: Programm (.exe) gefunden");
+                check (found.size() == 3, "Suche: genau 3 Funde, fremdes Bundle nicht: " + String ((int) found.size()));
+                check (! Installer::isManagedLocation (*pPlain, K::vst3, plainSrc), "Suche: Fund liegt nicht dort, wo Faderhaus verwaltet");
+
+                {
+                    PluginFinder::Control cancelled;
+                    cancelled.cancel = true;
+                    check (PluginFinder::search (dir, products, cancelled).empty(), "Suche: Abbrechen beendet sofort");
+                }
+
+                // Übernehmen und in den VST3-Ordner verschieben
+                auto r = Installer::adopt (*pPlain, K::vst3, plainSrc, true);
+                const auto moved = Installer::getVst3Folder().getChildFile (pPlain->vst3.bundle);
+                check (r.ok && moved.isDirectory() && ! plainSrc.exists(), "Übernehmen: in den VST3-Ordner verschoben " + r.error);
+                check (Installer::detect (*pPlain).vst3 && Installer::getAdopted (pPlain->id).empty(), "Übernehmen: zählt als installiert, nichts zu merken");
+
+                // Doppelt: zweite Kopie -> Papierkorb (nie endgültig)
+                const auto dup = dir.getChildFile ("Doppelt").getChildFile (pPlain->vst3.bundle);
+                makeBundle (dup, "0.9.0");
+                {
+                    PluginFinder::Control c2;
+                    const auto again = PluginFinder::search (dir, { *pPlain }, c2);
+                    check (again.size() == 1 && again.front().location == dup && ! Installer::isManagedLocation (*pPlain, K::vst3, dup),
+                           "Doppelt: zweite Kopie gefunden, die verwaltete nicht");
+                }
+                r = Installer::moveToRecycleBin (K::vst3, dup);
+                check (r.ok && ! dup.exists(), "Doppelt: in den Papierkorb gelegt " + r.error);
+                Installer::uninstall (*pPlain);
+
+                // An Ort und Stelle übernehmen (früherer Name), Update legt neuen Namen daneben und räumt den alten weg
+                r = Installer::adopt (*pOld, K::vst3, oldSrc, false);
+                auto d = Installer::detect (*pOld);
+                check (r.ok && d.vst3 && Installer::getAdopted (pOld->id).vst3Folder == oldSrc.getParentDirectory(),
+                       "Hier übernehmen: Ordner gemerkt, als installiert erkannt " + r.error);
+                check (Installer::getTarget (*pOld, K::vst3) == oldSrc.getSiblingFile (pOld->vst3.bundle), "Hier übernehmen: Update-Ziel im selben Ordner, neuer Name");
+                {
+                    const auto stage = outDir.getChildFile ("zipquelle");
+                    stage.deleteRecursively();
+                    makeBundle (stage.getChildFile (pOld->vst3.bundle), "1.0.0");
+                    const auto zipFile = outDir.getChildFile ("update.zip");
+                    zipFile.deleteFile();
+                    ZipFile::Builder builder;
+                    for (const auto& f : stage.findChildFiles (File::findFiles, true))
+                        builder.addFile (f, 0, f.getRelativePathFrom (stage).replaceCharacter ('\\', '/'));
+                    {
+                        FileOutputStream os (zipFile);
+                        builder.writeToStream (os, nullptr);
+                    }
+                    r = Installer::install (*pOld, K::vst3, zipFile);
+                    check (r.ok && oldSrc.getSiblingFile (pOld->vst3.bundle).isDirectory() && ! oldSrc.exists()
+                               && ! Installer::getVst3Folder().getChildFile (pOld->vst3.bundle).exists(),
+                           "Update am übernommenen Ort: neuer Name dort, alter weg, nichts im VST3-Ordner " + r.error);
+                    stage.deleteRecursively();
+                    zipFile.deleteFile();
+                }
+
+                // Programm übernehmen: Startmenü-Eintrag zeigt dorthin
+                r = Installer::adopt (*pApp, K::app, appSrc, false);
+                d = Installer::detect (*pApp);
+                check (r.ok && d.app && d.launchable == appSrc, "Programm übernommen: erkannt, startet von dort " + r.error);
+                check (Platform::shortcutTarget (Installer::getStartMenuShortcut (*pApp)) == appSrc
+                           && WindowsRegistry::keyExists (Installer::getUninstallKey (pApp->id).dropLastCharacters (1)),
+                       "Programm übernommen: Startmenü und Apps-Eintrag");
+
+                // Speichern und Laden
+                {
+                    const auto text = Installer::adoptedToText();
+                    Installer::adoptedFromText ({});
+                    check (Installer::getAdopted (pApp->id).empty(), "Übernommen: leerer Text = nichts übernommen");
+                    Installer::adoptedFromText (text);
+                    check (Installer::getAdopted (pApp->id).appExe == appSrc && Installer::getAdopted (pOld->id).vst3Folder == oldSrc.getParentDirectory(),
+                           "Übernommen: speichern und laden");
+                }
+
+                // Deinstallieren am übernommenen Ort: in den Papierkorb, Nachbardateien bleiben, Orte vergessen
+                r = Installer::uninstall (*pApp);
+                check (r.ok && ! appSrc.exists() && appSrc.getSiblingFile ("fremd.dll").existsAsFile() && appSrc.getSiblingFile ("andere.txt").existsAsFile(),
+                       "Deinstallieren (Programm): nur die .exe, fremde Dateien daneben bleiben " + r.error);
+                check (Installer::getAdopted (pApp->id).empty() && ! Installer::getStartMenuShortcut (*pApp).exists()
+                           && ! WindowsRegistry::keyExists (Installer::getUninstallKey (pApp->id).dropLastCharacters (1)),
+                       "Deinstallieren (Programm): Ort vergessen, Startmenü und Apps-Eintrag weg");
+                r = Installer::uninstall (*pOld);
+                check (r.ok && ! oldSrc.getSiblingFile (pOld->vst3.bundle).exists() && Installer::getAdopted (pOld->id).empty() && ! Installer::detect (*pOld).any(),
+                       "Deinstallieren (VST3): am übernommenen Ort entfernt, Ort vergessen " + r.error);
+
+                for (auto* p : { pOld, pApp, pPlain })
+                {
+                    Installer::setAdopted (p->id, {});
+                    WindowsRegistry::deleteKey (Installer::getUninstallKey (p->id).dropLastCharacters (1));
+                }
+                WindowsRegistry::deleteKey ("HKEY_CURRENT_USER\\Software\\Faderhaus-Test");
+            }
+            else
+                check (false, "Plugin suchen: Testprodukte fehlen im Katalog");
+            dir.deleteRecursively();
         }
 
         // Spenden-Hinweis: Zeitlogik (14 Tage, 7 Tage Schonfrist, Schalter aus)

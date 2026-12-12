@@ -15,7 +15,7 @@
       4. Faderhaus.exe nach dist\v<Version>\ kopieren
       mit -Publish zusaetzlich:
       5. Code und Tag v<Version> nach origin (privat)
-      6. tools\sync-public.ps1: Code als neutralen Commit ins Daten-Repo (Standard D:\fhpro\faderhaus-pub)
+      6. tools\sync-public.ps1: Code als neutralen Commit ins Daten-Repo (Standard ..\fhpro\faderhaus-pub neben diesem Ordner)
       7. im Daten-Repo: Tag v<Version> als "Faderhaus <dev@faderhaus.invalid>", main und Tag pushen,
          Release mit Faderhaus.exe anlegen (gh release create -R Faderhaus-vst/faderhaus)
       8. tools\update-index.ps1 -Id faderhaus -Commit -Push (Versionsliste im Daten-Repo)
@@ -27,7 +27,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Version,
     [Parameter(Mandatory = $true)][string]$NotesFile,
     [switch]$Publish,
-    [string]$DataRepo = "D:\fhpro\faderhaus-pub"
+    [string]$DataRepo = (Join-Path $PSScriptRoot "..\fhpro\faderhaus-pub")
 )
 
 $ErrorActionPreference = "Continue"   # Git schreibt Hinweise auf stderr - Erfolg ueber den Exit-Code

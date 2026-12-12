@@ -47,6 +47,16 @@ namespace Platform
         return result;
     }
 
+    double msSinceProcessStart()
+    {
+        FILETIME created {}, exited {}, kernel {}, user {}, now {};
+        if (! GetProcessTimes (GetCurrentProcess(), &created, &exited, &kernel, &user))
+            return 0.0;
+        GetSystemTimePreciseAsFileTime (&now);
+        const auto toInt = [] (const FILETIME& f) { return ((juce::uint64) f.dwHighDateTime << 32) | f.dwLowDateTime; };
+        return (double) (toInt (now) - toInt (created)) / 10000.0;   // 100-ns-Schritte
+    }
+
     int getProcessId()
     {
         return (int) GetCurrentProcessId();

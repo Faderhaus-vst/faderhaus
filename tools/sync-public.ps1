@@ -16,7 +16,7 @@
     brechen ab.
 #>
 param(
-    [string]$DataRepo = "D:\fhpro\faderhaus-pub",
+    [string]$DataRepo = (Join-Path $PSScriptRoot "..\..\fhpro\faderhaus-pub"),
     [string]$Message = "",
     [switch]$Push
 )
