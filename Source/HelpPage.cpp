@@ -470,7 +470,7 @@ void NotificationsPanel::paint (Graphics& g)
             v.removeFromLeft (8.0f);
             pb::paint::svgIcon (g, pb::icons::arrowRight, v.removeFromLeft (10.0f).withSizeKeepingCentre (10.0f, 10.0f), t.alu.textLabel);
             v.removeFromLeft (10.0f);
-            pb::paint::statusDot (g, { v.getX() + 3.0f, v.getCentreY() }, t.statusUpd);
+            pb::paint::statusDot (g, { v.getX() + 3.0f, v.getCentreY() }, t.brand);
             v.removeFromLeft (10.0f);
             g.drawText (e.newVersion, v, Justification::centredLeft, true);
         }

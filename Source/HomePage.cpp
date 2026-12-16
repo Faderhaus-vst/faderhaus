@@ -170,7 +170,7 @@ public:
         };
         item (t.statusOk, String (installed) + L (" installiert", " installed"));
         if (updates > 0)
-            item (t.statusUpd, String (updates) + (updates == 1 ? L (" Update", " update") : L (" Updates", " updates")));
+            item (t.brand, String (updates) + (updates == 1 ? L (" Update", " update") : L (" Updates", " updates")));
     }
 
     void mouseEnter (const MouseEvent&) override { repaint(); }
