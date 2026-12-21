@@ -282,6 +282,7 @@
         "instruments",
         "apps"
       ],
+      "icon": "icons/v1/critter-band.svg",
       "logo": "Resources/logo.svg",
       "colour": "#16a37a",
       "standalone": {
