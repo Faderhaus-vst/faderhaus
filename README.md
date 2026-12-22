@@ -6,6 +6,8 @@
 start it once and it installs itself to `%LOCALAPPDATA%\Programs\Faderhaus` with a Start menu entry
 (no admin rights; "Run without installing" keeps it portable). Uninstall via Windows *Apps & Features*.
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Z6C22C3YPM)
+
 The app for every Faderhaus plugin and app: shows the installed and latest version, installs, updates,
 uninstalls, and launches apps and standalone versions. Everything is free and open source.
 
