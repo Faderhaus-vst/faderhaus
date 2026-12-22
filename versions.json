@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-22T16:36:15Z",
+    "generated":  "2026-12-22T17:08:43Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -775,17 +775,17 @@
                      {
                          "id":  "pb-master",
                          "repo":  "Faderhaus-vst/fh-master",
-                         "version":  "0.2.0",
-                         "tag":  "v0.2.0",
-                         "date":  "2026-12-09T14:03:05Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.0",
-                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
-                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "version":  "0.2.1",
+                         "tag":  "v0.2.1",
+                         "date":  "2026-12-22T17:07:37Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.1",
+                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
+                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
                                             "name":  "FHMaster.vst3.zip",
-                                            "size":  5706546,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.0/FHMaster.vst3.zip"
+                                            "size":  5706636,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.1/FHMaster.vst3.zip"
                                         }
                                     ]
                      },
@@ -1387,17 +1387,17 @@
                      {
                          "id":  "pb-viewer",
                          "repo":  "Faderhaus-vst/fh-viewer",
-                         "version":  "0.1.0",
-                         "tag":  "v0.1.0",
-                         "date":  "2026-12-10T02:27:16Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/tag/v0.1.0",
-                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
-                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "version":  "0.1.1",
+                         "tag":  "v0.1.1",
+                         "date":  "2026-12-22T17:07:25Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/tag/v0.1.1",
+                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
+                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
                                             "name":  "FHViewer.vst3.zip",
-                                            "size":  5706902,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.0/FHViewer.vst3.zip"
+                                            "size":  5707230,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.1/FHViewer.vst3.zip"
                                         }
                                     ]
                      },
@@ -1528,17 +1528,17 @@
                      {
                          "id":  "pb-vocal-strip",
                          "repo":  "Faderhaus-vst/fh-vocal-strip",
-                         "version":  "1.0.0",
-                         "tag":  "v1.0.0",
-                         "date":  "2026-12-09T00:28:49Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.0",
-                         "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
-                         "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
+                         "version":  "1.0.1",
+                         "tag":  "v1.0.1",
+                         "date":  "2026-12-22T17:07:11Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.1",
+                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
+                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
-                                            "size":  5097188,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.0/FHVocalStrip.vst3.zip"
+                                            "size":  5096596,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.1/FHVocalStrip.vst3.zip"
                                         }
                                     ]
                      },
