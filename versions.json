@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-22T17:08:43Z",
+    "generated":  "2026-12-22T18:47:38Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1013,17 +1013,17 @@
                      {
                          "id":  "pb-reverb-3d",
                          "repo":  "Faderhaus-vst/fh-reverb-4d",
-                         "version":  "1.4.1",
-                         "tag":  "v1.4.1",
-                         "date":  "2026-12-22T13:47:47Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/tag/v1.4.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "1.5.0",
+                         "tag":  "v1.5.0",
+                         "date":  "2026-12-22T18:46:19Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/tag/v1.5.0",
+                         "notes":  "Neue Raumarten: Parkhaus, Auditorium und Orchesterhalle.\n- Diese Räume passen sich ihrer Größe an: Ein größerer Raum bekommt mehr Stellplätze, Sitzreihen und eine größere Bühne, ein kleinerer weniger\n- Neue Szene-Regler: Anzahl der Autos (Parkhaus) und Publikum (Auditorium, Orchesterhalle)\n- Bestehende Projekte behalten ihren Raum. Wer die Raumart automatisiert, stellt diese Automation bitte neu ein",
+                         "notes_en":  "- New room types: Parking Garage, Auditorium and Concert Hall\n- These rooms adapt to their size: a larger room gets more parking spaces, rows of seats and a bigger stage, a smaller one gets fewer\n- New scene controls: number of cars (Parking Garage) and audience (Auditorium, Concert Hall)\n- Existing projects keep their room. If you automate the room type, please set that automation again",
                          "assets":  [
                                         {
                                             "name":  "FHReverb4D.vst3.zip",
-                                            "size":  5062800,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.4.1/FHReverb4D.vst3.zip"
+                                            "size":  5076616,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.5.0/FHReverb4D.vst3.zip"
                                         }
                                     ]
                      },
