@@ -139,7 +139,7 @@ SettingsPage::SettingsPage (LauncherComponent& o) : owner (o)
     // Darstellung
     lightRadio  = std::make_unique<Radio> (L ("Hell", "Light"));
     darkRadio   = std::make_unique<Radio> (L ("Dunkel", "Dark"));
-    systemRadio = std::make_unique<Radio> (L ("Wie Windows", "Like Windows"));
+    systemRadio = std::make_unique<Radio> (Platform::isLinux ? L ("Wie das System", "Like the system") : L ("Wie Windows", "Like Windows"));
     const std::pair<Radio*, ds::ThemeMode> modes[] = { { lightRadio.get(), ds::ThemeMode::light }, { darkRadio.get(), ds::ThemeMode::dark },
                                                        { systemRadio.get(), ds::ThemeMode::system } };
     for (auto [radio, mode] : modes)
@@ -151,7 +151,7 @@ SettingsPage::SettingsPage (LauncherComponent& o) : owner (o)
         };
 
     // Sprache der App: Wie Windows / English / Deutsch (Namen der Sprachen jeweils in der Sprache selbst)
-    langSystemRadio  = std::make_unique<Radio> (L ("Wie Windows", "Like Windows"));
+    langSystemRadio  = std::make_unique<Radio> (Platform::isLinux ? L ("Wie das System", "Like the system") : L ("Wie Windows", "Like Windows"));
     langEnglishRadio = std::make_unique<Radio> ("English");
     langGermanRadio  = std::make_unique<Radio> ("Deutsch");
     const std::pair<Radio*, lang::Mode> langModes[] = { { langSystemRadio.get(), lang::Mode::system }, { langEnglishRadio.get(), lang::Mode::english },
@@ -414,7 +414,7 @@ int SettingsPage::layout (int width)
                  b += 10;
              };
              line ("VST3", Installer::getVst3Folder().getFullPathName(), L ("hier installiert Faderhaus", "Faderhaus installs here"));
-             line ({}, "C:\\Program Files\\Common Files\\VST3", L ("durchsucht jede DAW, auch Unterordner", "every DAW scans it, including subfolders"));
+             line ({}, Platform::isLinux ? "~/.vst3" : "C:\\Program Files\\Common Files\\VST3", L ("durchsucht jede DAW, auch Unterordner", "every DAW scans it, including subfolders"));
              const auto vst2 = owner.getVst2Folder();
              line ("VST2", vst2 != File() ? vst2.getFullPathName() : String (L ("Keine Angabe", "Not set")),
                    vst2 != File() ? String() : L ("gesucht wird in den üblichen VST2-Ordnern und der Liste von Vocal Chain", "searches the usual VST2 folders and Vocal Chain's list"));
@@ -451,7 +451,10 @@ int SettingsPage::layout (int width)
                               top, top + M::toggleH);
          });
 
-    // 4. FL Studio
+    // 4. FL Studio (gibt es nicht für Linux)
+    flSortToggle.setVisible (! Platform::isLinux);
+    flSortNowButton.setVisible (! Platform::isLinux);
+    if (! Platform::isLinux)
     row ("FL Studio", L ("Ordnet installierte Plugins im Plugin-Browser von FL Studio in Gruppen wie Dynamics, Filter oder Delay reverb ein.", "Sorts installed plugins into groups like Dynamics, Filter or Delay reverb in FL Studio's plugin browser."),
          [&] (int top)
          {
@@ -468,11 +471,14 @@ int SettingsPage::layout (int width)
          });
 
     // 5. Darstellung
-    row (L ("Darstellung", "Appearance"), L ("Hell, dunkel oder so, wie es in Windows eingestellt ist.", "Light, dark or whatever Windows is set to."),
+    row (L ("Darstellung", "Appearance"), Platform::isLinux ? L ("Hell, dunkel oder so, wie es im System eingestellt ist.", "Light, dark or whatever your system is set to.")
+                                                             : L ("Hell, dunkel oder so, wie es in Windows eingestellt ist.", "Light, dark or whatever Windows is set to."),
          [&] (int top) { return segments ({ lightRadio.get(), darkRadio.get(), systemRadio.get() }, midX, top); });
 
     // 6. Sprache
     row (L ("Sprache", "Language"),
+         Platform::isLinux ? L ("Sprache dieser App. „Wie das System“ folgt der Systemsprache: Deutsch oder sonst Englisch.",
+                                "Language of this app. “Like the system” follows the system language: German, otherwise English.") :
          L ("Sprache dieser App. „Wie Windows“ folgt der Systemsprache: Deutsch bei deutschem Windows, sonst Englisch.",
             "Language of this app. “Like Windows” follows the system language: German on a German Windows, otherwise English."),
          [&] (int top) { return segments ({ langSystemRadio.get(), langEnglishRadio.get(), langGermanRadio.get() }, midX, top); });
@@ -783,7 +789,8 @@ void SettingsPage::showFolderMenu()
 {
     PopupMenu m;
     pb::addMenuItem (m, 4, L ("VST3-Installationsordner wählen …", "Choose VST3 install folder …"), ds::Icon::folder);
-    pb::addMenuItem (m, 5, L ("VST3-Installationsordner: Standard (Common Files\\VST3\\Faderhaus)", "VST3 install folder: default (Common Files\\VST3\\Faderhaus)"), icons::reinstall, ! owner.usesDefaultVst3Folder());
+    pb::addMenuItem (m, 5, Platform::isLinux ? L ("VST3-Installationsordner: Standard (~/.vst3/Faderhaus)", "VST3 install folder: default (~/.vst3/Faderhaus)")
+                                         : L ("VST3-Installationsordner: Standard (Common Files\\VST3\\Faderhaus)", "VST3 install folder: default (Common Files\\VST3\\Faderhaus)"), icons::reinstall, ! owner.usesDefaultVst3Folder());
     pb::addMenuItem (m, 3, L ("VST3-Installationsordner öffnen", "Open VST3 install folder"), ds::Icon::external);
     m.addSeparator();
     pb::addMenuItem (m, 1, L ("VST2-Ordner wählen …", "Choose VST2 folder …"), ds::Icon::folder);

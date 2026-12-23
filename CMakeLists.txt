@@ -19,16 +19,24 @@ option(FADERHAUS_PUBLIC_SOURCE "Katalog, Versionen und Downloads ohne Token aus 
 add_subdirectory(libs/JUCE)
 include(design/DesignSystem.cmake)
 
+# Linux: HTTPS geht nur über libcurl (unter Windows macht das WinINet). Die Bibliothek wird erst beim Start geladen,
+# damit dieselbe Datei auf allen Distributionen läuft.
+if(UNIX AND NOT APPLE)
+    set(FADERHAUS_LINUX TRUE)
+else()
+    set(FADERHAUS_LINUX FALSE)
+endif()
+
 juce_add_gui_app(PluginLauncher
     PRODUCT_NAME "Faderhaus"
     COMPANY_NAME "Faderhaus"
     ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Resources/faderhaus-icon-256.png"
     ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Resources/faderhaus-icon-256.png"
     NEEDS_WEB_BROWSER FALSE
-    NEEDS_CURL FALSE)
+    NEEDS_CURL ${FADERHAUS_LINUX})
 
 # Eingebauter Katalog (Rückfallebene, wenn catalog.json aus dem Repo nicht geladen werden kann)
-juce_add_binary_data(PluginLauncherData SOURCES catalog.json
+juce_add_binary_data(PluginLauncherData SOURCES catalog.json Resources/faderhaus-icon-256.png
     Resources/faderhaus-logo.svg Resources/faderhaus-mark.svg Resources/faderhaus-wortmarke.svg
     Resources/faderhaus-mark-16.svg Resources/faderhaus-mark-20.svg Resources/faderhaus-mark-24.svg Resources/faderhaus-mark-32.svg
     # Genre-Cover (Sample Packs), Handoff 05.12.
@@ -91,7 +99,7 @@ target_sources(PluginLauncher
         Source/PublicIndex.cpp
         Source/Installer.cpp
         Source/SelfInstall.cpp
-        Source/Platform.cpp
+        $<IF:$<BOOL:${FADERHAUS_LINUX}>,Source/PlatformLinux.cpp,Source/Platform.cpp>
         Source/Overlay.cpp
         Source/PluginFinder.cpp
         Source/ui/PbPaint.cpp
@@ -102,7 +110,8 @@ target_include_directories(PluginLauncher PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/S
 target_compile_definitions(PluginLauncher
     PRIVATE
         JUCE_WEB_BROWSER=0
-        JUCE_USE_CURL=0
+        JUCE_USE_CURL=$<BOOL:${FADERHAUS_LINUX}>
+        JUCE_LOAD_CURL_SYMBOLS_LAZILY=1
         JUCE_USE_MP3AUDIOFORMAT=1
         FADERHAUS_PUBLIC_SOURCE=$<BOOL:${FADERHAUS_PUBLIC_SOURCE}>
         FADERHAUS_PRIVATE_REPO="${FADERHAUS_PRIVATE_REPO}"

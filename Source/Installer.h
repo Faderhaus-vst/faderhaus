@@ -62,7 +62,7 @@ namespace Installer
     Installed detect (const Product&);
 
     /** Installiert einen Teil aus einer heruntergeladenen Release-Datei (.zip oder .exe). Nicht auf dem Message-Thread. */
-    Result install (const Product&, PartKind, const juce::File& downloadedAsset);
+    Result install (const Product&, PartKind, const juce::File& downloadedAsset, const juce::String& version = {});
 
     Result uninstall (const Product&);
     /** Nur einzelne Teile entfernen (z.B. die Standalone-Fassung, das VST3 bleibt). */

@@ -463,3 +463,56 @@ namespace Platform
         return result != juce::File() ? result : juce::File::getSpecialLocation (juce::File::userHomeDirectory).getChildFile ("Downloads");
     }
 }
+
+//==============================================================================
+// Gegenstücke zu PlatformLinux.cpp
+
+namespace Platform
+{
+    namespace
+    {
+        juce::File powershell()
+        {
+            return juce::File::getSpecialLocation (juce::File::windowsSystemDirectory).getChildFile ("WindowsPowerShell\\v1.0\\powershell.exe");
+        }
+
+        juce::String psQuote (const juce::String& s) { return "'" + s.replace ("'", "''") + "'"; }
+
+        juce::String waitForThisProcess()
+        {
+            return "-NoProfile -WindowStyle Hidden -Command \"Wait-Process -Id " + juce::String (getProcessId())
+                 + " -Timeout 30 -ErrorAction SilentlyContinue; ";
+        }
+    }
+
+    juce::String assetName (const juce::String& windowsAsset)  { return windowsAsset; }
+
+    juce::File programsRoot()
+    {
+        return juce::File::getSpecialLocation (juce::File::windowsLocalAppData).getChildFile ("Programs");
+    }
+
+    juce::File startMenuRoot()
+    {
+        return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory).getChildFile ("Microsoft\\Windows\\Start Menu\\Programs");
+    }
+
+    juce::String settingsFolder()  { return "PluginLauncher"; }
+
+    void writeFileVersion (const juce::File&, const juce::String&) {}
+
+    bool startAfterExit (const juce::File& exe, const juce::String& args)
+    {
+        auto cmd = waitForThisProcess() + "Start-Process -FilePath " + psQuote (exe.getFullPathName());
+        if (args.isNotEmpty())
+            cmd << " -ArgumentList " << psQuote (args.replace ("\"", "\\\""));
+        cmd << "\"";
+        return powershell().startAsProcess (cmd);
+    }
+
+    void deleteFolderAfterExit (const juce::File& folder)
+    {
+        powershell().startAsProcess (waitForThisProcess() + "Start-Sleep -Milliseconds 300; Remove-Item -LiteralPath "
+                                     + psQuote (folder.getFullPathName()) + " -Recurse -Force -ErrorAction SilentlyContinue\"");
+    }
+}

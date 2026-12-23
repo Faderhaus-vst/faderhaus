@@ -12,7 +12,7 @@ namespace PluginFinder
             return true;
 
         static const StringArray skipped { "Windows", "System Volume Information", "Recovery", "WindowsApps", "WinSxS",
-                                           "node_modules", "Config.Msi", "PerfLogs" };
+                                           "node_modules", "Config.Msi", "PerfLogs", "proc", "sys", "dev", "run", "snap" };
         return skipped.contains (name, true);
     }
 
@@ -101,7 +101,7 @@ namespace PluginFinder
                     if (depth < maxDepth && ! isSkippedFolder (f))
                         stack.push_back ({ f, depth + 1 });
                 }
-                else if (f.hasFileExtension (".exe"))
+                else if (Platform::isLinux ? f.getFileExtension().isEmpty() && ! f.isSymbolicLink() : f.hasFileExtension (".exe"))
                 {
                     if (const auto it = exes.find (f.getFileName().toLowerCase()); it != exes.end())
                         for (auto& m : it->second)

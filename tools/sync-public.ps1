@@ -27,6 +27,12 @@ Set-Location $repo
 
 $paths = @(".github", ".gitignore", ".gitmodules", "CMakeLists.txt", "LICENSE", "VERSION", "release.ps1",
            "Source", "Resources", "design", "tools",
+           "linux/README.md", "linux/Dockerfile", "linux/portable.txt", "linux/package.sh", "linux/fetch-products.sh",
+           "linux/build-products.sh", "linux/check-products.sh", "linux/package-products.py", "linux/plugin-check",
+           "linux/patches/juce-9.0.5.patch",
+           "linux/README.md", "linux/Dockerfile", "linux/portable.txt", "linux/package.sh", "linux/fetch-products.sh",
+           "linux/build-products.sh", "linux/check-products.sh", "linux/package-products.py", "linux/plugin-check",
+           "linux/patches/juce-9.0.5.patch",
            "docs/collections.json", "docs/go-live.md", "docs/support.md")
 
 if (git status --porcelain -- $paths) { throw "Nicht committete Aenderungen in oeffentlichen Pfaden - erst committen." }

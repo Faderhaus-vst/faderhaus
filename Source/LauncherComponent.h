@@ -73,7 +73,11 @@ public:
 
     // Repo von Faderhaus und GitHub-Seite: dist::launcherRepo(), dist::profileUrl() (Distribution.h).
     // Release-Datei von Faderhaus selbst (Download und Selbst-Update); seit 2.1.2 "Faderhaus.exe"
+   #if JUCE_LINUX
+    static constexpr const char* launcherAsset = "Faderhaus-Linux.tar.gz";
+   #else
     static constexpr const char* launcherAsset = "Faderhaus.exe";
+   #endif
 
     // Token (DPAPI-verschlüsselt in den Einstellungen) - nur im privaten Modus, öffentlich gibt es keinen
     juce::String getToken() const;

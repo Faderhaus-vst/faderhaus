@@ -6,6 +6,9 @@
 #include "GenreCover.h"
 #include "SelfInstall.h"
 #include "BinaryData.h"
+#if JUCE_LINUX
+ #include <unistd.h>
+#endif
 
 using namespace juce;
 
@@ -67,11 +70,16 @@ public:
         : DocumentWindow (name, pb::T().alu.plateTop, DocumentWindow::allButtons), props (p), dataDir (dir)
     {
         starttime::mark ("Fenster: DocumentWindow fertig");
+       #if JUCE_LINUX
+        // Rahmen und Titelleiste kommen von der Desktop-Umgebung (Verschieben, Andocken, Größe ändern je nach Fenstermanager)
+        setUsingNativeTitleBar (true);
+       #else
         // Keine Windows-Titelleiste: die saß als eigener Streifen über der Kopfzeile, die Fensterknöpfe wirkten
         // verschoben. Rahmen, Schatten, Andocken und Snap-Layouts bleiben von Windows (findControlAtPoint).
         setUsingNativeTitleBar (false);
         setTitleBarHeight (0);
         LauncherComponent::customFrame = true;
+       #endif
         setResizable (true, false);
         setResizeLimits (960, 640, 10000, 10000);   // groß genug für Maximieren auf jedem Bildschirm
 
@@ -273,10 +281,10 @@ public:
         Fassung soll sich beenden. Der Einstellungsordner bleibt dabei gleich. */
     static bool moveToFaderhausFolder (const File& exe, const String& commandLine)
     {
-        if (commandLine.contains ("--snapshot") || commandLine.contains ("--selftest"))
-            return false;
+        if (Platform::isLinux || commandLine.contains ("--snapshot") || commandLine.contains ("--selftest"))
+            return false;   // alte Namen gab es nur unter Windows
 
-        const auto programs = File::getSpecialLocation (File::windowsLocalAppData).getChildFile ("Programs");
+        const auto programs = Platform::programsRoot();
         bool isOld = false;
         for (auto& name : oldAppNames())
             isOld = isOld || exe == programs.getChildFile (name).getChildFile (name + ".exe");
@@ -290,9 +298,9 @@ public:
         Platform::retargetShortcuts (exe, newExe, "Faderhaus");
 
         // Startmenü-Eintrag anlegen, falls es keinen gab
-        const auto startMenu = File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Microsoft\\Windows\\Start Menu\\Programs");
+        const auto startMenu = Platform::startMenuRoot();
         if (! startMenu.getChildFile ("Faderhaus.lnk").exists())
-            newExe.createShortcut ("Faderhaus", startMenu.getChildFile ("Faderhaus.lnk"));
+            Platform::createShortcut (newExe, startMenu.getChildFile ("Faderhaus.lnk"), "Faderhaus");
 
         const auto rest = commandLine.removeCharacters ("\r\n").trim();
         return newExe.startAsProcess ("--after-move " + String (Platform::getProcessId()) + (rest.isNotEmpty() ? " " + rest : String()));
@@ -437,7 +445,7 @@ public:
         starttime::mark ("LookAndFeel fertig");
         // Rest eines Selbst-Updates entfernen
         const auto exe = File::getSpecialLocation (File::currentExecutableFile);
-        exe.getSiblingFile (exe.getFileNameWithoutExtension() + ".old.exe").deleteFile();
+        Platform::siblingWithTag (exe, ".old").deleteFile();
 
         // Umzug vom alten Namen: Programs\Plugin Launcher bzw. Programs\Faderhaus -> Programs\Faderhaus\Faderhaus.exe,
         // damit Windows überall "Faderhaus" zeigt (Explorer, Startmenü, Verknüpfungen)
@@ -488,9 +496,9 @@ public:
             oldExe.getParentDirectory().createDirectory();
             exe.copyFileTo (oldExe);
             exe.copyFileTo (newExe.getParentDirectory().getChildFile (newExe.getFileName()));
-            oldExe.createShortcut ("Patchbay", links.getChildFile ("Patchbay.lnk"));
+            Platform::createShortcut (oldExe, links.getChildFile ("Patchbay.lnk"), "Patchbay");
             dir.getChildFile ("Fremd.exe").replaceWithText ("x");
-            dir.getChildFile ("Fremd.exe").createShortcut ("Fremd", links.getChildFile ("Fremd.lnk"));
+            Platform::createShortcut (dir.getChildFile ("Fremd.exe"), links.getChildFile ("Fremd.lnk"), "Fremd");
 
             const int changed = Platform::retargetShortcuts (oldExe, newExe, "Faderhaus", links);
             String report;
@@ -615,7 +623,9 @@ public:
 
         PropertiesFile::Options options;
         options.applicationName = "PluginLauncher";
-        options.folderName = "PluginLauncher";
+        options.folderName = Platform::settingsFolder();
+        if (const auto portable = Platform::portableDataFolder(); portable != File())
+            options.folderName = portable.getFullPathName();
         options.filenameSuffix = ".settings";
         options.storageFormat = PropertiesFile::storeAsXML;
 
@@ -770,7 +780,7 @@ public:
                         pb::paint::chooseShot (open.fromFirstOccurrenceOf (":", false, false).upToLastOccurrenceOf (":", false, false), open.endsWith (":dark"));
                         mainWindow->content->repaint();
                     }
-                    else if (open == "delete-download") offerDeleteDownload (Platform::downloadsFolder().getChildFile ("Faderhaus.exe"), true);
+                    else if (open == "delete-download") offerDeleteDownload (Platform::downloadsFolder().getChildFile (Platform::exeName ("Faderhaus.exe")), true);
                     else mainWindow->content->snapshotOpen (open);
                 });
 
@@ -923,7 +933,7 @@ private:
     bool handleDownloadedCopy (const File& exe, const String& commandLine, PropertiesFile& props)
     {
         const auto paths = SelfInstall::Paths::real();
-        if (SelfInstall::isInstalledCopy (exe, paths))
+        if (SelfInstall::isInstalledCopy (exe, paths) || Platform::portableDataFolder() != File())
             return false;
 
         const auto installed = SelfInstall::installedExe (paths);
@@ -1022,7 +1032,7 @@ private:
             return;
         }
 
-        if (props.getValue ("portableExe") == exe.getFullPathName())
+        if (props.getValue ("portableExe") == exe.getFullPathName() || Platform::portableDataFolder() != File())
             return;
 
         const auto situation = SelfInstall::classify (exe, getApplicationVersion(), paths);
@@ -1038,14 +1048,16 @@ private:
         const auto paths = SelfInstall::Paths::real();
         ConfirmDialog::Options o;
         o.title = L ("Faderhaus installieren", "Install Faderhaus");
-        o.message = L ("Faderhaus bekommt einen festen Platz auf diesem PC und einen Eintrag im Startmenü. Updates kommen danach automatisch dorthin. Admin-Rechte sind nicht nötig.",
+        o.message = Platform::isLinux ? L ("Faderhaus bekommt einen festen Platz auf diesem PC und einen Eintrag im Anwendungsmenü. Updates kommen danach automatisch dorthin. Admin-Rechte sind nicht nötig.",
+                       "Faderhaus gets a permanent place on this PC and an entry in the applications menu. Updates then arrive there automatically. No admin rights needed.")
+                  : L ("Faderhaus bekommt einen festen Platz auf diesem PC und einen Eintrag im Startmenü. Updates kommen danach automatisch dorthin. Admin-Rechte sind nicht nötig.",
                        "Faderhaus gets a permanent place on this PC and a Start menu entry. Updates then arrive there automatically. No admin rights needed.");
         // Pfad ab "AppData" (der volle passt nicht in die Zeile; der Benutzerordner sagt hier nichts)
         const auto folder = SelfInstall::installedExe (paths).getParentDirectory().getFullPathName();
         const int cut = folder.indexOfIgnoreCase ("\\AppData\\");
         o.paths = { { L ("Ziel", "Location"), cut > 0 ? L ("…", "…") + folder.substring (cut) : folder } };
         o.checkText = L ("Verknüpfung auf dem Desktop", "Desktop shortcut");
-        o.checked = true;
+        o.checked = ! Platform::isLinux;   // viele Linux-Desktops zeigen keine Symbole
         o.confirmText = L ("Installieren", "Install");
         o.cancelText = L ("Ohne Installation starten", "Run without installing");
         o.dangerous = false;
@@ -1116,10 +1128,12 @@ private:
     {
         ConfirmDialog::Options o;
         o.title = L ("Faderhaus ist installiert", "Faderhaus is installed");
-        o.message = L ("Du findest Faderhaus jetzt im Startmenü. Die heruntergeladene Datei brauchst du nicht mehr.",
+        o.message = Platform::isLinux ? L ("Du findest Faderhaus jetzt im Anwendungsmenü. Die heruntergeladene Datei brauchst du nicht mehr.",
+                       "You'll find Faderhaus in the applications menu now. You no longer need the downloaded file.")
+                  : L ("Du findest Faderhaus jetzt im Startmenü. Die heruntergeladene Datei brauchst du nicht mehr.",
                        "You'll find Faderhaus in the Start menu now. You no longer need the downloaded file.");
         o.paths = { { L ("Datei", "File"), download.getFileName() } };
-        o.confirmText = L ("In den Papierkorb", "Move to Recycle Bin");
+        o.confirmText = L ("In den Papierkorb", Platform::isLinux ? "Move to Trash" : "Move to Recycle Bin");
         o.cancelText = L ("Behalten", "Keep");
         o.dangerous = false;
         o.focusConfirm = true;
@@ -1374,7 +1388,8 @@ private:
               "assets": [ { "name": "PB.EQ.vst3.zip", "size": 1234, "url": "https://github.com/Faderhaus-vst/pb-eq/releases/download/v1.2.0/PB.EQ.vst3.zip" },
                           { "name": "evil.zip", "url": "https://example.com/evil.zip" } ] },
             { "id": "pb-gain", "version": "1.0.0", "notes": "Nur Deutsch", "assets": [] },
-            { "id": "faderhaus", "version": "9.9.9", "assets": [ { "name": "Faderhaus.exe", "url": "https://github.com/Faderhaus-vst/faderhaus/releases/download/v9.9.9/Faderhaus.exe" } ] },
+            { "id": "faderhaus", "version": "9.9.9", "assets": [ { "name": "Faderhaus.exe", "url": "https://github.com/Faderhaus-vst/faderhaus/releases/download/v9.9.9/Faderhaus.exe" },
+                { "name": "Faderhaus-Linux.tar.gz", "url": "https://github.com/Faderhaus-vst/faderhaus/releases/download/v9.9.9/Faderhaus-Linux.tar.gz" } ] },
             { "id": "", "version": "1.0.0" } ] })";
 
         lang::setMode (lang::Mode::english);
@@ -1450,7 +1465,7 @@ private:
                 check (missing.isEmpty(), p.id + " " + rel->version + (missing.isEmpty() ? String() : ": fehlt " + missing.joinIntoString (", ")));
             }
             const auto* realSelf = real.find (dist::launcherId);
-            check (realSelf != nullptr && realSelf->findAsset (LauncherComponent::launcherAsset) != nullptr, "Faderhaus selbst mit Faderhaus.exe");
+            check (realSelf != nullptr && realSelf->findAsset (LauncherComponent::launcherAsset) != nullptr, "Faderhaus selbst mit " + String (LauncherComponent::launcherAsset));
         }
 
         report << "\n" << (allOk ? "ALLES OK" : "FEHLER") << "\n";
@@ -1593,6 +1608,9 @@ private:
         return allOk;
     }
 
+   #if JUCE_LINUX
+#include "LinuxSelfTest.inc"
+   #else
     /** Entwickler-Test ohne Netz/Token:
         --selftest --out <ordner> --vst3 <X.vst3.zip> --standalone <X-Standalone.zip> --app <App.exe> [--hummingbird <CritterBand-Standalone.zip>]
         Installiert in <ordner>/root statt nach %LOCALAPPDATA%\Programs und schreibt <ordner>/selftest.txt. */
@@ -2096,6 +2114,7 @@ private:
         outDir.getChildFile ("selftest.txt").replaceWithText (report);
         setApplicationReturnValue (allOk ? 0 : 1);
     }
+   #endif
 
     std::unique_ptr<AppLookAndFeel> lookAndFeel;
     std::unique_ptr<FileLogger> logger;

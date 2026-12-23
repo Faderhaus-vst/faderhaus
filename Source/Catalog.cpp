@@ -1,6 +1,7 @@
 #include "Catalog.h"
 #include "BinaryData.h"
 #include "Lang.h"
+#include "Platform.h"
 
 using namespace juce;
 
@@ -34,6 +35,17 @@ namespace Catalog
                 for (auto& o : *old)
                     if (o.toString().containsChar ('/'))
                         p.oldInstalls.addIfNotAlreadyThere (o.toString());
+
+            if (Platform::isLinux)
+            {
+                // Dateinamen nach fester Regel (Platform::assetName); Ausnahmen im Katalog unter "linux": { "asset", "exe" }.
+                // Frühere Namen und Orte gab es unter Linux nie.
+                const auto own = v["linux"];
+                p.asset = own["asset"].toString().isNotEmpty() ? own["asset"].toString() : Platform::assetName (p.asset);
+                p.exe   = own["exe"].toString().isNotEmpty()   ? own["exe"].toString()   : Platform::exeName (p.exe);
+                p.oldBundles.clear();
+                p.oldInstalls.clear();
+            }
             return p;
         }
     }

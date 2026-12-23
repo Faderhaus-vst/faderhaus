@@ -2,9 +2,57 @@
 
 #include <juce_core/juce_core.h>
 
-/** Kleine Windows-Helfer, getrennt vom Rest, damit <windows.h> nur hier eingebunden wird. */
+/** Kleine Systemhelfer, getrennt vom Rest. Windows: Platform.cpp (nur dort <windows.h>), Linux: PlatformLinux.cpp. */
 namespace Platform
 {
+   #if JUCE_LINUX
+    constexpr bool isLinux = true;
+    constexpr const char* shortcutSuffix = ".desktop";
+   #else
+    constexpr bool isLinux = false;
+    constexpr const char* shortcutSuffix = ".lnk";
+   #endif
+
+    /** Programmdatei auf diesem System: "Faderhaus.exe" unter Windows, "Faderhaus" unter Linux. */
+    inline juce::String exeName (const juce::String& windowsName)
+    {
+        return isLinux && windowsName.endsWithIgnoreCase (".exe") ? windowsName.dropLastCharacters (4) : windowsName;
+    }
+
+    /** Release-Datei für dieses System. Linux-Dateien heißen wie die von Windows, mit "-Linux" vor der Endung:
+        "PB.EQ.vst3.zip" -> "PB.EQ-Linux.vst3.zip", "X-Standalone.zip" -> "X-Standalone-Linux.zip", "X.exe" -> "X-Linux.zip". */
+    juce::String assetName (const juce::String& windowsAsset);
+
+    /** Nachbardatei "<Name><tag><Endung>", z.B. Faderhaus.old.exe (Linux: Faderhaus.old). */
+    inline juce::File siblingWithTag (const juce::File& f, const juce::String& tag)
+    {
+        return isLinux ? f.getSiblingFile (f.getFileName() + tag)
+                       : f.getSiblingFile (f.getFileNameWithoutExtension() + tag + f.getFileExtension());
+    }
+
+    /** Wohin Programme ohne Admin-Rechte kommen: %LOCALAPPDATA%\Programs bzw. ~/.local/opt. */
+    juce::File programsRoot();
+    /** Startmenü des Benutzers: ...\Start Menu\Programs bzw. ~/.local/share/applications. */
+    juce::File startMenuRoot();
+    /** Einstellungsordner der App (absolut bzw. wie bisher "PluginLauncher" unter %APPDATA%). */
+    juce::String settingsFolder();
+
+    /** Linux-Programme haben keine Versions-Ressource: die Version steht in einer kleinen Datei daneben.
+        Windows: nichts zu tun. */
+    void writeFileVersion (const juce::File& program, const juce::String& version);
+
+    /** Startet exe (mit args), sobald dieser Prozess beendet ist. */
+    bool startAfterExit (const juce::File& exe, const juce::String& args);
+    /** Löscht den Ordner, sobald dieser Prozess beendet ist. */
+    void deleteFolderAfterExit (const juce::File& folder);
+
+    /** Portable Fassung: liegt "portable.txt" neben dem Programm, bleiben die Einstellungen im Ordner "Data" daneben
+        und Faderhaus fragt nie nach einer Installation. Sonst leer. */
+    inline juce::File portableDataFolder()
+    {
+        const auto exe = juce::File::getSpecialLocation (juce::File::currentExecutableFile);
+        return exe.getSiblingFile ("portable.txt").existsAsFile() ? exe.getSiblingFile ("Data") : juce::File();
+    }
     /** Verschlüsselt Text mit dem Windows-Benutzerkonto (DPAPI). Ergebnis ist Base64, leer bei Fehler. */
     juce::String protectString (const juce::String& plainText);
 

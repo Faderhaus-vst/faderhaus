@@ -113,6 +113,7 @@ namespace
         else if (! e.installed.any())
         {
             if (e.release.has_value())      { b.setButtonText (L ("Installieren", "Install")); ds::makePrimary (b); }
+            else if (e.otherSystemOnly)     { b.setButtonText (L ("Noch nicht für Linux", "Not on Linux yet")); ds::makeSecondary (b); b.setEnabled (false); }
             else if (e.checking)            { b.setButtonText (L ("Prüfe …", "Checking …")); ds::makeSecondary (b); b.setEnabled (false); }
             else if (e.noAccess)            { b.setButtonText (L ("Nicht verfügbar", "Not available")); pb::makeStatus (b, t.statusErr); }
             else                            { b.setButtonText (L ("Kommt bald", "Coming soon")); ds::makeSecondary (b); b.setEnabled (false); }
@@ -765,7 +766,7 @@ public:
     int notesHeight (int width) const
     {
         const auto& e = entry();
-        const auto text = e.release.has_value() ? feed::plainText (e.release->localNotes()) : L ("Noch kein Release veröffentlicht.", "No release published yet.");
+        const auto text = e.release.has_value() ? feed::plainText (e.release->localNotes()) : e.otherSystemOnly ? L ("Für Linux noch nicht veröffentlicht.", "Not published for Linux yet.") : L ("Noch kein Release veröffentlicht.", "No release published yet.");
         float h = 0;
         for (auto& line : StringArray::fromLines (text))
             h += pb::wrappedHeight (line.isEmpty() ? String (" ") : line, sans (14.5f), (float) width - 2.0f * 28.0f - 28.0f, 0, 1.45f) + 6.0f;
@@ -867,7 +868,7 @@ public:
         paint::hair (g, card.getX() + 28.0f, card.getRight() - 28.0f, card.getY() + 62.0f);
 
         auto list = card.reduced (28.0f, 0.0f).withTrimmedTop (62.0f + 18.0f);
-        const auto text = e.release.has_value() ? feed::plainText (e.release->localNotes()) : L ("Noch kein Release veröffentlicht.", "No release published yet.");
+        const auto text = e.release.has_value() ? feed::plainText (e.release->localNotes()) : e.otherSystemOnly ? L ("Für Linux noch nicht veröffentlicht.", "Not published for Linux yet.") : L ("Noch kein Release veröffentlicht.", "No release published yet.");
         for (auto line : StringArray::fromLines (text))
         {
             const bool bullet = line.startsWith (String::fromUTF8 ("\xe2\x80\xa2"));

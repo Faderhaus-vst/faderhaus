@@ -12,7 +12,9 @@
       1. VERSION setzen (nur diese Datei wird committet; nie "git add -A" - libs/JUCE, Bilder ...)
       2. lokal bauen (zwei Prozesse, ohne MSBuild-Knoten-Wiederverwendung - andere Sitzungen bauen parallel)
       3. Quellen-, Selbst-, Sprach- und Installationstest; bei einem FAIL Abbruch
-      4. Faderhaus.exe nach dist\v<Version>\ kopieren
+      4. Faderhaus.exe nach dist\v<Version>\ kopieren, dazu Faderhaus-Windows-Portable.zip (Exe + linux\portable.txt).
+         Die Linux-Pakete (linux\README.md) vorher mit derselben VERSION bauen und dort ablegen:
+         Faderhaus-Linux.tar.gz und Faderhaus-Linux-Portable.tar.gz. Ohne sie bricht -Publish ab.
       mit -Publish zusaetzlich:
       5. Code und Tag v<Version> nach origin (privat)
       6. tools\sync-public.ps1: Code als neutralen Commit ins Daten-Repo (Standard ..\fhpro\faderhaus-pub neben diesem Ordner)
@@ -88,7 +90,20 @@ try
     $dist = Join-Path $PSScriptRoot "dist\$tag"
     New-Item -ItemType Directory -Force $dist | Out-Null
     Copy-Item $exe (Join-Path $dist "Faderhaus.exe") -Force
+    $portable = Join-Path $env:TEMP "Faderhaus-Portable"
+    Remove-Item $portable -Recurse -Force -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force $portable | Out-Null
+    Copy-Item $exe, (Join-Path $PSScriptRoot "linux\portable.txt"), (Join-Path $PSScriptRoot "LICENSE") $portable
+    Compress-Archive -Path $portable -DestinationPath (Join-Path $dist "Faderhaus-Windows-Portable.zip") -Force
     Write-Host "Gebaut und getestet: $dist\Faderhaus.exe"
+
+    $files = @("Faderhaus.exe", "Faderhaus-Windows-Portable.zip", "Faderhaus-Linux.tar.gz", "Faderhaus-Linux-Portable.tar.gz") | ForEach-Object { Join-Path $dist $_ }
+    $missing = @($files | Where-Object { -not (Test-Path $_) })
+    if ($missing.Count -gt 0)
+    {
+        Write-Host "Noch nicht da: $($missing -join ', ')" -ForegroundColor Yellow
+        if ($Publish) { throw "Es fehlen Release-Dateien." }
+    }
 
     if (-not $Publish)
     {
@@ -117,7 +132,7 @@ try
         Invoke-Checked "git tag (Daten-Repo)" { git tag -a $tag -m "Faderhaus $Version" }
         Invoke-Checked "git push main (Daten-Repo)" { git push origin HEAD }
         Invoke-Checked "git push Tag (Daten-Repo)" { git push origin $tag }
-        Invoke-Checked "gh release create" { gh release create $tag (Join-Path $dist "Faderhaus.exe") -R Faderhaus-vst/faderhaus --title "Faderhaus $Version" --notes-file $NotesFile }
+        Invoke-Checked "gh release create" { gh release create $tag @files -R Faderhaus-vst/faderhaus --title "Faderhaus $Version" --notes-file $NotesFile }
     }
     finally { Pop-Location }
 

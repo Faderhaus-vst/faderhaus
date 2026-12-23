@@ -69,6 +69,11 @@ ProductEntry::Action ProductEntry::primaryAction() const
         a.text = L ("Bald verfügbar", "Coming soon");
         a.enabled = false;
     }
+    else if (! installed.any() && otherSystemOnly)
+    {
+        a.text = L ("Noch nicht für Linux", "Not on Linux yet");
+        a.enabled = false;
+    }
     else if (! installed.any())
     {
         a.text = release.has_value() ? String (L ("Installieren", "Install"))
@@ -600,11 +605,13 @@ namespace
 
 String LauncherComponent::shortPathOf (const File& f) const
 {
-    auto bits = StringArray::fromTokens (f.getFullPathName(), "\\", {});
+    const String sep (File::getSeparatorString());
+    auto bits = StringArray::fromTokens (f.getFullPathName(), sep, {});
     bits.removeEmptyStrings();
     if (bits.size() <= 5)
         return f.getFullPathName();
-    return bits[0] + String::fromUTF8 ("\\…\\") + bits[bits.size() - 3] + "\\" + bits[bits.size() - 2] + "\\" + bits[bits.size() - 1];
+    return (Platform::isLinux ? sep : String()) + bits[0] + sep + String::fromUTF8 ("…") + sep
+         + bits[bits.size() - 3] + sep + bits[bits.size() - 2] + sep + bits[bits.size() - 1];
 }
 
 void LauncherComponent::searchForPlugins (int index)
@@ -1560,10 +1567,31 @@ void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, co
         else if (const auto* rel = index.find (e.product.id))
         {
             e.release = *rel;
+            e.otherSystemOnly = false;
+
+            if (Platform::isLinux)
+            {
+                // Dieses Release gibt es (noch) nur für Windows: Teile ohne Linux-Datei zählen nicht
+                const auto kinds = usedParts (e.product);
+                e.otherSystemOnly = std::none_of (kinds.begin(), kinds.end(), [&] (auto kind)
+                {
+                    return rel->findAsset (Installer::getPart (e.product, kind).asset) != nullptr;
+                });
+                if (e.otherSystemOnly)
+                {
+                    e.release.reset();
+                    if (! e.busy)
+                    {
+                        e.message = L ("Für Linux noch nicht veröffentlicht.", "Not published for Linux yet.");
+                        e.isError = false;
+                    }
+                }
+            }
         }
         else
         {
             e.release.reset();
+            e.otherSystemOnly = false;
             if (! e.busy)
             {
                 e.message = L ("Noch kein Release veröffentlicht.", "No release published yet.");
@@ -1586,7 +1614,8 @@ void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, co
     if (const auto* launcher = index.find (dist::launcherId))
     {
         launcherRelease = *launcher;
-        if (! selfUpdating && GitHub::compareVersions (launcher->version, JUCE_APPLICATION_VERSION_STRING) > 0)
+        if (! selfUpdating && GitHub::compareVersions (launcher->version, JUCE_APPLICATION_VERSION_STRING) > 0
+            && (! Platform::isLinux || launcher->findAsset (launcherAsset) != nullptr))
             setBanner (BannerKind::update, L ("Ein Faderhaus-Update ist verfügbar.", "A Faderhaus update is available."),
                        "Version " + launcher->version + L (" – Faderhaus startet danach neu.", " – Faderhaus restarts afterwards."),
                        L ("Aktualisieren", "Update"), [this] { startSelfUpdate(); }, {}, nullptr, true);
@@ -1750,7 +1779,7 @@ void LauncherComponent::installParts (int index, std::vector<Installer::PartKind
 
             post ([] (ProductEntry& e) { e.progress = -1.0f; e.message = L ("Installiere ...", "Installing ..."); });
 
-            const auto ir = Installer::install (product, kind, file);
+            const auto ir = Installer::install (product, kind, file, release.version);
             file.deleteFile();
 
             if (! ir.ok)
@@ -1798,13 +1827,15 @@ void LauncherComponent::uninstall (int index)
     using K = Installer::PartKind;
     const auto shortPath = [] (const File& f)
     {
-        const auto full = f.getFullPathName() + (f.isDirectory() && ! f.getFileName().endsWithIgnoreCase (".vst3") ? "\\" : "");
-        auto bits = StringArray::fromTokens (full, "\\", {});
+        const String sep (File::getSeparatorString());
+        const auto full = f.getFullPathName() + (f.isDirectory() && ! f.getFileName().endsWithIgnoreCase (".vst3") ? sep : String());
+        auto bits = StringArray::fromTokens (full, sep, {});
         bits.removeEmptyStrings();
         if (bits.size() <= 4)
             return full;
-        return bits[0] + String::fromUTF8 ("\\…\\") + bits[bits.size() - 3] + "\\" + bits[bits.size() - 2] + "\\" + bits[bits.size() - 1]
-               + (full.endsWithChar ('\\') ? "\\" : "");
+        return (Platform::isLinux ? sep : String()) + bits[0] + sep + String::fromUTF8 ("…") + sep
+               + bits[bits.size() - 3] + sep + bits[bits.size() - 2] + sep + bits[bits.size() - 1]
+               + (full.endsWith (sep) ? sep : String());
     };
     for (auto [kind, label, used] : { std::tuple<K, const char*, bool> { K::vst3, "VST3", entry.installed.vst3 },
                                       { K::standalone, "Standalone", entry.installed.standalone },
@@ -2051,7 +2082,7 @@ void LauncherComponent::setInstallsFormat (const String& format, bool on)
 String LauncherComponent::getVst3FoldersText() const
 {
     return Installer::getVst3Folder().getFullPathName() + L ("  (hier installiert Faderhaus)\n", "  (Faderhaus installs here)\n")
-         + "C:\\Program Files\\Common Files\\VST3" + L ("  (durchsucht jede DAW, auch Unterordner)", "  (every DAW scans it, including subfolders)");
+         + (Platform::isLinux ? "~/.vst3" : "C:\\Program Files\\Common Files\\VST3") + L ("  (durchsucht jede DAW, auch Unterordner)", "  (every DAW scans it, including subfolders)");
 }
 
 void LauncherComponent::chooseVst3InstallFolder (std::function<void()> done)
@@ -2166,6 +2197,13 @@ Array<File> LauncherComponent::getVst2ScanFolders() const
 
     // übliche Orte für VST2-Plugins
     Array<File> folders;
+   #if JUCE_LINUX
+    const auto home = File::getSpecialLocation (File::userHomeDirectory);
+    for (auto& f : { home.getChildFile (".vst"), File ("/usr/lib/vst"), File ("/usr/local/lib/vst"), File ("/usr/lib/lxvst") })
+        if (f.isDirectory())
+            folders.add (f);
+    return folders;
+   #endif
     for (auto* path : { "C:\\Program Files\\VSTPlugins", "C:\\Program Files\\Steinberg\\VSTPlugins",
                         "C:\\Program Files\\Common Files\\VST2", "C:\\Program Files\\Common Files\\Steinberg\\VST2" })
         if (File (path).isDirectory())
@@ -2175,7 +2213,7 @@ Array<File> LauncherComponent::getVst2ScanFolders() const
 
 void LauncherComponent::chooseVst2Folder (std::function<void()> done)
 {
-    const auto start = getVst2Folder() != File() ? getVst2Folder() : File ("C:\\Program Files");
+    const auto start = getVst2Folder() != File() ? getVst2Folder() : Platform::isLinux ? File::getSpecialLocation (File::userHomeDirectory) : File ("C:\\Program Files");
     vst2Chooser = std::make_unique<FileChooser> (L ("Ordner mit VST2-Plugins wählen", "Choose folder with VST2 plugins"), start);
     vst2Chooser->launchAsync (FileBrowserComponent::openMode | FileBrowserComponent::canSelectDirectories,
                               [sp = SafePointer<LauncherComponent> (this), done] (const FileChooser& fc)
@@ -2386,21 +2424,41 @@ void LauncherComponent::startSelfUpdate()
     selfUpdating = true;
     setBanner (BannerKind::info, L ("Lade Faderhaus-Update …", "Downloading Faderhaus update …"), L ("Faderhaus startet danach neu.", "Faderhaus restarts afterwards."));
 
-    const auto newExe = exe.getSiblingFile (exe.getFileNameWithoutExtension() + ".new.exe");
+    const auto newExe = Platform::siblingWithTag (exe, ".new");
     const auto a = *asset;
     const auto token = dist::isPublic() ? String() : getToken();
     auto stop = shuttingDown;
 
     pool.addJob ([sp = SafePointer<LauncherComponent> (this), a, token, newExe, exe, stop]
     {
+       #if JUCE_LINUX
+        // Release-Datei ist ein Archiv: das Programm herausholen (tar gehört zu jedem Linux)
+        const auto archive = Platform::siblingWithTag (exe, ".download");
+        auto r = GitHub::downloadAsset (a, token, archive, [stop] (float) { return ! stop->load(); });
+        if (r.ok)
+        {
+            const auto unpacked = Platform::siblingWithTag (exe, ".unpacked");
+            unpacked.deleteRecursively();
+            unpacked.createDirectory();
+            ChildProcess tar;
+            const bool ok = tar.start (StringArray { "tar", "-xzf", archive.getFullPathName(), "-C", unpacked.getFullPathName() })
+                         && tar.waitForProcessToFinish (60000) && tar.getExitCode() == 0;
+            newExe.deleteFile();
+            if (! ok || ! unpacked.getChildFile ("Faderhaus/Faderhaus").moveFileTo (newExe) || ! newExe.setExecutePermission (true))
+                r = GitHub::Result::failure (L ("Das Update-Archiv ist nicht lesbar.", "The update archive can't be read."));
+            unpacked.deleteRecursively();
+        }
+        archive.deleteFile();
+       #else
         const auto r = GitHub::downloadAsset (a, token, newExe, [stop] (float) { return ! stop->load(); });
+       #endif
 
         MessageManager::callAsync ([sp, r, newExe, exe]
         {
             if (sp == nullptr)
                 return;
 
-            const auto old = exe.getSiblingFile (exe.getFileNameWithoutExtension() + ".old.exe");
+            const auto old = Platform::siblingWithTag (exe, ".old");
             old.deleteFile();
 
             if (! r.ok || ! exe.moveFileTo (old) || ! newExe.moveFileTo (exe))
@@ -2415,12 +2473,7 @@ void LauncherComponent::startSelfUpdate()
             }
 
             // Neue Version starten, sobald diese hier beendet ist
-            const auto args = "-NoProfile -WindowStyle Hidden -Command \"Wait-Process -Id " + String (Platform::getProcessId())
-                              + " -Timeout 30 -ErrorAction SilentlyContinue; Start-Process -FilePath '"
-                              + exe.getFullPathName().replace ("'", "''") + "'\"";
-
-            File::getSpecialLocation (File::windowsSystemDirectory)
-                .getChildFile ("WindowsPowerShell\\v1.0\\powershell.exe").startAsProcess (args);
+            Platform::startAfterExit (exe, {});
 
             JUCEApplicationBase::quit();
         });
@@ -2639,7 +2692,7 @@ void LauncherComponent::resized()
         // (Symbole rechts bündig mit dem Inhalt); rechts bleibt immer Platz für die Fensterknöpfe
         const int contentW = headerArea.getWidth();
         const int off = PageHolder::pageOffsetFor (contentW);
-        const int rightInset = jmax ((int) M::headerPadRight, contentW - (off + PageHolder::pageWidthFor (contentW) - M::pagePadX));
+        const int rightInset = jmax (customFrame || snapshotMode ? (int) M::headerPadRight : (int) M::pagePadX, contentW - (off + PageHolder::pageWidthFor (contentW) - M::pagePadX));
         auto top = headerArea.withTrimmedLeft (off + M::headerPadLeft).withTrimmedRight (rightInset);
         const auto place = [&top] (Component& c)
         {

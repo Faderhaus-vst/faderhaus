@@ -14,6 +14,7 @@ struct ProductEntry
     juce::String message;            // Status / Fehler
     bool isError = false, busy = false, checking = false;
     bool noAccess = false;           // Token sieht das Repo nicht
+    bool otherSystemOnly = false;    // Release gibt es, aber ohne Datei für dieses System (Linux)
     float progress = -1.0f;          // >= 0 während des Downloads
 
     bool hasUpdate() const;

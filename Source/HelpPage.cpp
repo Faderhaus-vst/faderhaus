@@ -1,5 +1,6 @@
 #include "HelpPage.h"
 #include "Distribution.h"
+#include "Platform.h"
 
 using namespace juce;
 
@@ -76,7 +77,10 @@ HelpPage::HelpPage (Kind k) : kind (k)
           { { L ("Token bearbeiten", "Edit token"), ds::Icon::external, url ("https://github.com/settings/personal-access-tokens") } } },
 
         { L ("Ein Plugin wird in meiner DAW nicht angezeigt", "A plugin doesn't show up in my DAW"),
-          L ("Faderhaus installiert VST3-Plugins nach C:\\Program Files\\Common Files\\VST3\\Faderhaus – diesen Ordner durchsucht jede DAW. Die DAW einmal neu nach Plugins suchen lassen (FL Studio: Options > Manage plugins > „Find more plugins“). Hast du in den Einstellungen einen eigenen Ordner gewählt, muss die DAW ihn kennen.", "Faderhaus installs VST3 plugins to C:\\Program Files\\Common Files\\VST3\\Faderhaus – every DAW scans this folder. Let your DAW rescan its plugins once (FL Studio: Options > Manage plugins > “Find more plugins”). If you chose your own folder in Settings, the DAW needs to know it."), L ("daw fl studio vst3", "daw fl studio vst3 missing"), {} },
+          Platform::isLinux
+              ? L ("Faderhaus installiert VST3-Plugins nach ~/.vst3/Faderhaus – diesen Ordner durchsucht jede DAW. Die DAW einmal neu nach Plugins suchen lassen. Hast du in den Einstellungen einen eigenen Ordner gewählt, muss die DAW ihn kennen.",
+                   "Faderhaus installs VST3 plugins to ~/.vst3/Faderhaus – every DAW scans this folder. Let your DAW rescan its plugins once. If you chose your own folder in Settings, the DAW needs to know it.")
+              : L ("Faderhaus installiert VST3-Plugins nach C:\\Program Files\\Common Files\\VST3\\Faderhaus – diesen Ordner durchsucht jede DAW. Die DAW einmal neu nach Plugins suchen lassen (FL Studio: Options > Manage plugins > „Find more plugins“). Hast du in den Einstellungen einen eigenen Ordner gewählt, muss die DAW ihn kennen.", "Faderhaus installs VST3 plugins to C:\\Program Files\\Common Files\\VST3\\Faderhaus – every DAW scans this folder. Let your DAW rescan its plugins once (FL Studio: Options > Manage plugins > “Find more plugins”). If you chose your own folder in Settings, the DAW needs to know it."), L ("daw fl studio vst3", "daw fl studio vst3 missing"), {} },
 
         { L ("Ein Update bricht ab: „Datei wird verwendet“", "An update stops: “File in use”"),
           L ("Das Plugin ist noch in einer DAW oder in Vocal Chain geladen bzw. die App läuft noch (auch im Hintergrund neben der Uhr). Schließen bzw. über Rechtsklick auf das Symbol beenden und das Update erneut starten.", "The plugin is still loaded in a DAW or in Vocal Chain, or the app is still running (possibly in the background next to the clock). Close it, or quit it by right-clicking its icon, and start the update again."), L ("update datei", "update file in use"), {} },
@@ -91,7 +95,7 @@ HelpPage::HelpPage (Kind k) : kind (k)
           L ("In Discord bzw. OBS als Mikrofon „CABLE Output (VB-Audio Virtual Cable)“ wählen und Vocal Chain laufen lassen (startet auf Wunsch mit Windows und läuft im Hintergrund).", "In Discord or OBS, choose “CABLE Output (VB-Audio Virtual Cable)” as the microphone and keep Vocal Chain running (it can start with Windows and runs in the background)."), "discord obs vb-cable", {} },
 
         { L ("Hell oder Dunkel umstellen", "Switch between light and dark"),
-          L ("Alle Apps folgen dem Windows-App-Modus (Einstellungen > Personalisierung > Farben). In jeder App lässt sich das unter „Darstellung“ auch fest auf Hell oder Dunkel stellen.", "All apps follow the Windows app mode (Settings > Personalization > Colors). In every app you can also set it to light or dark under “Appearance”."), L ("theme hell dunkel", "theme light dark"),
+          Platform::isLinux ? L ("Alle Apps folgen der Einstellung deines Desktops. In jeder App lässt sich das unter „Darstellung“ auch fest auf Hell oder Dunkel stellen.", "All apps follow your desktop's setting. In every app you can also set it to light or dark under “Appearance”.") : L ("Alle Apps folgen dem Windows-App-Modus (Einstellungen > Personalisierung > Farben). In jeder App lässt sich das unter „Darstellung“ auch fest auf Hell oder Dunkel stellen.", "All apps follow the Windows app mode (Settings > Personalization > Colors). In every app you can also set it to light or dark under “Appearance”."), L ("theme hell dunkel", "theme light dark"),
           { { L ("Zu den Einstellungen", "Go to Settings"), ds::Icon::settings, settings } } },
 
         { L ("Lizenzen und Datenschutz", "Licenses and privacy"),

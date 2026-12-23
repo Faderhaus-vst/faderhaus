@@ -2,6 +2,7 @@
 #include "Platform.h"
 #include "GitHub.h"
 #include "Lang.h"
+#include "BinaryData.h"
 
 using namespace juce;
 
@@ -9,14 +10,11 @@ namespace SelfInstall
 {
     namespace
     {
+       #if JUCE_WINDOWS
         const char* const uninstallKey = "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Faderhaus\\";
+       #endif
 
-        File powershell()
-        {
-            return File::getSpecialLocation (File::windowsSystemDirectory).getChildFile ("WindowsPowerShell\\v1.0\\powershell.exe");
-        }
-
-        String psQuote (const String& s) { return "'" + s.replace ("'", "''") + "'"; }
+        String linkName (const String& name) { return name + Platform::shortcutSuffix; }
 
         /** Ohne Datei: notInstalled; ohne lesbare Version: wie älter (ersetzen). */
         Situation compare (const String& ownVersion, bool installedExists, const String& installedVersion)
@@ -33,8 +31,8 @@ namespace SelfInstall
     Paths Paths::real()
     {
         Paths p;
-        p.programs  = File::getSpecialLocation (File::windowsLocalAppData).getChildFile ("Programs");
-        p.startMenu = File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Microsoft\\Windows\\Start Menu\\Programs");
+        p.programs  = Platform::programsRoot();
+        p.startMenu = Platform::startMenuRoot();
         p.desktop   = File::getSpecialLocation (File::userDesktopDirectory);
         return p;
     }
@@ -49,7 +47,7 @@ namespace SelfInstall
         return p;
     }
 
-    File installedExe (const Paths& p) { return p.programs.getChildFile ("Faderhaus").getChildFile ("Faderhaus.exe"); }
+    File installedExe (const Paths& p) { return p.programs.getChildFile ("Faderhaus").getChildFile (Platform::exeName ("Faderhaus.exe")); }
 
     bool isInstalledCopy (const File& exe, const Paths& p) { return exe == installedExe (p); }
 
@@ -68,7 +66,7 @@ namespace SelfInstall
             return L ("Ordner konnte nicht angelegt werden: ", "Could not create the folder: ") + target.getParentDirectory().getFullPathName();
 
         // Ersetzen wie beim Selbst-Update: alte Fassung erst beiseite, damit nichts halb überschrieben ist
-        const auto old = target.getSiblingFile ("Faderhaus.old.exe");
+        const auto old = Platform::siblingWithTag (target, ".old");
         old.deleteFile();
         if (target.existsAsFile() && ! target.moveFileTo (old))
             return L ("Die installierte Fassung läuft noch oder ist gesperrt.", "The installed version is still running or locked.");
@@ -79,6 +77,11 @@ namespace SelfInstall
                 old.moveFileTo (target);
             return L ("Kopieren fehlgeschlagen nach ", "Copying failed to ") + target.getFullPathName();
         }
+       #if JUCE_LINUX
+        target.setExecutePermission (true);
+        Platform::writeFileVersion (target, version);
+        target.getSiblingFile ("Faderhaus.png").replaceWithData (BinaryData::faderhausicon256_png, BinaryData::faderhausicon256_pngSize);
+       #endif
         old.deleteFile();   // klappt nicht, solange sie läuft - dann räumt der nächste Start auf
 
         createShortcut (startMenuShortcut (p), target);
@@ -94,8 +97,8 @@ namespace SelfInstall
         return {};
     }
 
-    File startMenuShortcut (const Paths& p) { return p.startMenu.getChildFile ("Faderhaus.lnk"); }
-    File desktopShortcut (const Paths& p)   { return p.desktop.getChildFile ("Faderhaus.lnk"); }
+    File startMenuShortcut (const Paths& p) { return p.startMenu.getChildFile (linkName ("Faderhaus")); }
+    File desktopShortcut (const Paths& p)   { return p.desktop.getChildFile (linkName ("Faderhaus")); }
 
     bool shortcutPointsTo (const File& lnk, const File& target)
     {
@@ -117,6 +120,11 @@ namespace SelfInstall
         return Platform::refreshShortcuts (installed, "Faderhaus", { "Patchbay", "Plugin Launcher", "PluginLauncher" });
     }
 
+   #if ! JUCE_WINDOWS
+    // Linux kennt keine Uninstall-Liste: Deinstallieren steht im Rechtsklick-Menü des Startmenü-Eintrags
+    void writeUninstallEntry (const File& installed, const String& version)  { Platform::writeFileVersion (installed, version); }
+    bool hasUninstallEntry()                                                 { return false; }
+   #else
     void writeUninstallEntry (const File& installed, const String& version)
     {
         const String k (uninstallKey);
@@ -137,38 +145,33 @@ namespace SelfInstall
     {
         return WindowsRegistry::valueExists (String (uninstallKey) + "DisplayName");
     }
+   #endif
 
     void removeApp (const File& installed, const Paths& p)
     {
         for (auto* folder : { &p.startMenu, &p.desktop })
         {
-            const auto link = folder->getChildFile ("Faderhaus.lnk");
+            const auto link = folder->getChildFile (linkName ("Faderhaus"));
             if (Platform::shortcutTarget (link) == installed)
                 link.deleteFile();
         }
 
+       #if JUCE_WINDOWS
         if (p.registry)
             WindowsRegistry::deleteKey (String (uninstallKey).dropLastCharacters (1));
+       #endif
 
         // Nur den eigenen Ordner "Faderhaus" löschen, nie einen anderen Pfad
         const auto folder = installed.getParentDirectory();
         if (folder.getFileName() != "Faderhaus" || folder.getParentDirectory() != p.programs)
             return;
 
-        const auto cmd = "-NoProfile -WindowStyle Hidden -Command \"Wait-Process -Id " + String (Platform::getProcessId())
-                       + " -Timeout 30 -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 300; Remove-Item -LiteralPath "
-                       + psQuote (folder.getFullPathName()) + " -Recurse -Force -ErrorAction SilentlyContinue\"";
-        powershell().startAsProcess (cmd);
+        Platform::deleteFolderAfterExit (folder);
     }
 
     bool startAfterExit (const File& exe, const String& args)
     {
-        auto cmd = "-NoProfile -WindowStyle Hidden -Command \"Wait-Process -Id " + String (Platform::getProcessId())
-                 + " -Timeout 30 -ErrorAction SilentlyContinue; Start-Process -FilePath " + psQuote (exe.getFullPathName());
-        if (args.isNotEmpty())
-            cmd << " -ArgumentList " << psQuote (args.replace ("\"", "\\\""));
-        cmd << "\"";
-        return powershell().startAsProcess (cmd);
+        return Platform::startAfterExit (exe, args);
     }
 
     bool isInDownloads (const File& f)
@@ -189,7 +192,7 @@ namespace SelfInstall
         dir.deleteRecursively();
         dir.createDirectory();
         const auto p = Paths::forTesting (dir);
-        const auto download = dir.getChildFile ("Downloads").getChildFile ("Faderhaus.exe");
+        const auto download = dir.getChildFile ("Downloads").getChildFile (Platform::exeName ("Faderhaus.exe"));
         download.getParentDirectory().createDirectory();
         exe.copyFileTo (download);
         const auto target = installedExe (p);
@@ -206,20 +209,22 @@ namespace SelfInstall
         check (err.isEmpty(), "installieren: " + (err.isEmpty() ? String ("ok") : err));
         check (target.existsAsFile() && target.getSize() == download.getSize(), "exe am festen Ort");
         check (download.existsAsFile(), "heruntergeladene Datei bleibt");
-        const auto menuLink = p.startMenu.getChildFile ("Faderhaus.lnk");
+        const auto menuLink = p.startMenu.getChildFile (linkName ("Faderhaus"));
         check (Platform::shortcutTarget (menuLink) == target, "Startmenü-Eintrag zeigt auf die installierte exe");
-        check (! p.desktop.getChildFile ("Faderhaus.lnk").exists(), "ohne Häkchen keine Desktop-Verknüpfung");
+        check (! p.desktop.getChildFile (linkName ("Faderhaus")).exists(), "ohne Häkchen keine Desktop-Verknüpfung");
         check (isInstalledCopy (target, p) && classify (target, version, p) == Situation::isInstalled, "installierte Kopie erkannt");
         check (classify (download, version, p) == Situation::sameVersion, "Download gleicher Version -> nur starten");
 
         // Ältere installierte Fassung (ohne Versions-Ressource) wird ersetzt, mit Desktop-Verknüpfung
         target.replaceWithText ("alt");
+        Platform::writeFileVersion (target, {});
         check (classify (download, version, p) == Situation::replaceOlder, "alte Datei am festen Ort -> ersetzen");
         check (install (download, true, version, p).isEmpty() && target.getSize() == download.getSize(), "ersetzt");
-        check (! target.getSiblingFile ("Faderhaus.old.exe").exists(), "keine .old.exe übrig");
-        const auto deskLink = p.desktop.getChildFile ("Faderhaus.lnk");
+        check (! Platform::siblingWithTag (target, ".old").exists(), "keine .old.exe übrig");
+        const auto deskLink = p.desktop.getChildFile (linkName ("Faderhaus"));
         check (Platform::shortcutTarget (deskLink) == target, "Desktop-Verknüpfung mit Häkchen");
 
+       #if JUCE_WINDOWS
         // Alte Verknüpfung (Name Patchbay, ohne eigenes Symbol) wird zu Faderhaus mit Symbol; danach nichts mehr zu tun
         {
             const auto links = dir.getChildFile ("Alt");
@@ -230,6 +235,7 @@ namespace SelfInstall
             check (first == 1 && second == 0 && links.getChildFile ("Faderhaus.lnk").existsAsFile() && ! links.getChildFile ("Patchbay.lnk").exists(),
                    "alte Verknüpfung umbenannt und mit Faderhaus-Symbol (" + String (first) + "/" + String (second) + ")");
         }
+       #endif
 
         // Einstellungen: Desktop-Verknüpfung entfernen und wieder anlegen
         check (removeShortcut (deskLink, target) && ! deskLink.exists(), "Einstellungen: Desktop-Verknüpfung entfernt");
@@ -239,9 +245,9 @@ namespace SelfInstall
         // Fremde Verknüpfung gleichen Namens bleibt beim Entfernen
         const auto other = dir.getChildFile ("Fremd.exe");
         other.replaceWithText ("x");
-        const auto otherLink = p.desktop.getChildFile ("Fremd").getChildFile ("Faderhaus.lnk");
+        const auto otherLink = p.desktop.getChildFile ("Fremd").getChildFile (linkName ("Faderhaus"));
         otherLink.getParentDirectory().createDirectory();
-        other.createShortcut ("Fremd", otherLink);
+        Platform::createShortcut (other, otherLink, "Fremd");
 
         // Entfernen: Verknüpfungen weg (Ordner löscht die PowerShell erst nach Prozessende - hier nicht abwarten)
         Paths noDelete = p;
@@ -252,7 +258,7 @@ namespace SelfInstall
         check (target.existsAsFile(), "Sicherung: fremder Programme-Ordner wird nie gelöscht");
 
         check (! isInDownloads (target), "installierte exe liegt nicht in Downloads");
-        check (isInDownloads (Platform::downloadsFolder().getChildFile ("Faderhaus.exe")), "Downloads erkannt");
+        check (isInDownloads (Platform::downloadsFolder().getChildFile (Platform::exeName ("Faderhaus.exe"))), "Downloads erkannt");
 
         report << (allOk ? "\nALLES OK\n" : "\nFEHLER\n");
         dir.getChildFile ("installtest.txt").replaceWithText (report);

@@ -1,5 +1,6 @@
 #include "StudioPage.h"
 #include "Installer.h"
+#include "Platform.h"
 
 using namespace juce;
 
@@ -129,7 +130,12 @@ void StudioPage::run()
     // 1. VST3-Ordner
     const File folders[] = {
         Installer::getVst3Folder(),                     // wohin Faderhaus installiert (auch ein eigener Ordner)
+       #if JUCE_LINUX
+        Installer::getDefaultVst3Folder().getParentDirectory(),   // ~/.vst3
+        File ("/usr/lib/vst3"), File ("/usr/local/lib/vst3"),
+       #else
         File ("C:\\Program Files\\Common Files\\VST3"), // Standard aller DAWs, inkl. Unterordner
+       #endif
         Installer::getOldVst3Folder(),                  // alte Faderhaus-Installationen
     };
 
@@ -146,7 +152,7 @@ void StudioPage::run()
             const auto f = entry.getFile();
 
             // keine Bundles innerhalb von Bundles (Contents/x86_64-win/...vst3)
-            if (f.getFullPathName().containsIgnoreCase (".vst3\\"))
+            if (f.getFullPathName().containsIgnoreCase (".vst3" + File::getSeparatorString()))
                 continue;
 
             const auto key = f.getFileName().toLowerCase();
@@ -164,7 +170,7 @@ void StudioPage::run()
         if (! folder.isDirectory())
             continue;
 
-        for (const auto& entry : RangedDirectoryIterator (folder, true, "*.dll", File::findFiles))
+        for (const auto& entry : RangedDirectoryIterator (folder, true, Platform::isLinux ? "*.so" : "*.dll", File::findFiles))
         {
             if (threadShouldExit())
                 return;

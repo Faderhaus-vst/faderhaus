@@ -28,6 +28,9 @@ namespace Installer
 
         File vst3Binary (const File& bundle)
         {
+           #if JUCE_LINUX
+            return bundle.getChildFile ("Contents").getChildFile ("x86_64-linux").getChildFile (bundle.getFileNameWithoutExtension() + ".so");
+           #endif
             // Windows-VST3: <Name>.vst3/Contents/x86_64-win/<Name>.vst3 (eine DLL mit Versions-Ressource)
             return bundle.getChildFile ("Contents").getChildFile ("x86_64-win").getChildFile (bundle.getFileName());
         }
@@ -36,7 +39,7 @@ namespace Installer
         {
             return f.isDirectory() || f.hasFileExtension (".vst3")
                        ? f.getSiblingFile (f.getFileName() + ".old")
-                       : f.getSiblingFile (f.getFileNameWithoutExtension() + ".old" + f.getFileExtension());
+                       : Platform::siblingWithTag (f, ".old");
         }
 
         File makeTempFolder()
@@ -99,7 +102,7 @@ namespace Installer
         if (testRoot != File())
             return testRoot;
 
-        return File::getSpecialLocation (File::windowsLocalAppData).getChildFile ("Programs");
+        return Platform::programsRoot();
     }
 
     namespace
@@ -108,6 +111,9 @@ namespace Installer
         {
             if (testRoot != File())
                 return testRoot.getChildFile ("Common Files").getChildFile ("VST3");
+           #if JUCE_LINUX
+            return File::getSpecialLocation (File::userHomeDirectory).getChildFile (".vst3");   // durchsucht jede DAW, gehört dem Benutzer
+           #endif
             const auto common = SystemStats::getEnvironmentVariable ("CommonProgramFiles", "C:\\Program Files\\Common Files");
             return File (common).getChildFile ("VST3");
         }
@@ -396,9 +402,20 @@ namespace Installer
 
     namespace { Result installPart (const Product&, PartKind, const File&); }
 
-    Result install (const Product& p, PartKind kind, const File& downloaded)
+    Result install (const Product& p, PartKind kind, const File& downloaded, const String& version)
     {
         auto r = installPart (p, kind, downloaded);
+       #if JUCE_LINUX
+        if (r.ok)
+        {
+            const auto target = getTarget (p, kind);
+            if (kind != PartKind::vst3)
+                target.setExecutePermission (true);   // steht im Zip nicht
+            Platform::writeFileVersion (versionFileOf (kind, target), version);
+        }
+       #else
+        ignoreUnused (version);
+       #endif
         syncProgramEntry (p);   // Startmenü + Einstellungen › Apps (Version, Pfad); bei VST3 nur, wenn es ein Programm gibt
         return r;
     }
@@ -432,7 +449,7 @@ namespace Installer
             if (kind == PartKind::vst3)
                 return Result::failure (L ("VST3 muss als .zip veröffentlicht sein.", "VST3 must be published as a .zip."));
 
-            const auto staged = target.getSiblingFile (target.getFileNameWithoutExtension() + ".new.exe");
+            const auto staged = Platform::siblingWithTag (target, ".new");
             staged.getParentDirectory().createDirectory();
             staged.deleteFile();
 
@@ -535,6 +552,9 @@ namespace Installer
                 continue;
             }
 
+            if (kind != PartKind::vst3)
+                Platform::writeFileVersion (target, {});
+
             if (! target.deleteRecursively())
             {
                 problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + target.getFullPathName());
@@ -608,8 +628,7 @@ namespace Installer
         {
             if (faderhausExe != File())
                 return faderhausExe;
-            const auto installed = File::getSpecialLocation (File::windowsLocalAppData)
-                                       .getChildFile ("Programs").getChildFile ("Faderhaus").getChildFile ("Faderhaus.exe");
+            const auto installed = Platform::programsRoot().getChildFile ("Faderhaus").getChildFile (Platform::exeName ("Faderhaus.exe"));
             return installed.existsAsFile() ? installed : File::getSpecialLocation (File::currentExecutableFile);
         }
 
@@ -664,12 +683,16 @@ namespace Installer
             names.add (shortcutName);
             names.removeEmptyStrings();
             for (auto& name : names)
-                if (const auto lnk = getStartMenuFolder().getChildFile (name + ".lnk"); isOurShortcut (lnk))
+                if (const auto lnk = getStartMenuFolder().getChildFile (name + Platform::shortcutSuffix); isOurShortcut (lnk))
                     lnk.deleteFile();
 
+           #if JUCE_WINDOWS
             const auto key = getUninstallKey (id);
             if (WindowsRegistry::keyExists (key.dropLastCharacters (1)))
                 WindowsRegistry::deleteKey (key.dropLastCharacters (1));
+           #else
+            ignoreUnused (id);
+           #endif
         }
     }
 
@@ -679,7 +702,7 @@ namespace Installer
     {
         if (testRoot != File())
             return testRoot.getChildFile ("StartMenu");
-        return File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Microsoft\\Windows\\Start Menu\\Programs");
+        return Platform::startMenuRoot();
     }
 
     String getUninstallKeyRoot()
@@ -692,7 +715,7 @@ namespace Installer
 
     File getStartMenuShortcut (const Product& p)
     {
-        return getStartMenuFolder().getChildFile (File::createLegalFileName (p.name) + ".lnk");
+        return getStartMenuFolder().getChildFile (File::createLegalFileName (p.name) + Platform::shortcutSuffix);
     }
 
     File programForEntry (const Product& p)
@@ -725,9 +748,10 @@ namespace Installer
 
         // Verknüpfungen unter früheren Namen (Hummingbird, PB ...) wären doppelt in der Suche
         for (auto& old : oldShortcutNames (p))
-            if (const auto f = getStartMenuFolder().getChildFile (old + ".lnk"); isOurShortcut (f))
+            if (const auto f = getStartMenuFolder().getChildFile (old + Platform::shortcutSuffix); isOurShortcut (f))
                 f.deleteFile();
 
+       #if JUCE_WINDOWS
         // Einstellungen › Apps
         const auto k = getUninstallKey (p.id);
         auto version = Platform::getFileVersion (exe);
@@ -751,6 +775,7 @@ namespace Installer
         WindowsRegistry::setValue (k + "NoModify", (uint32) 1);
         WindowsRegistry::setValue (k + "NoRepair", (uint32) 1);
         WindowsRegistry::setValue (k + "EstimatedSize", (uint32) jmax ((int64) 1, sizeKb));
+       #endif
     }
 
     void syncProgramEntries (const std::vector<Product>& products)
@@ -761,8 +786,11 @@ namespace Installer
 
     void removeProgramEntry (const String& id)
     {
-        const auto key = getUninstallKey (id);
-        const auto name = WindowsRegistry::getValue (key + "DisplayName");
+       #if JUCE_WINDOWS
+        const auto name = WindowsRegistry::getValue (getUninstallKey (id) + "DisplayName");
+       #else
+        const String name;
+       #endif
         removeEntryAndShortcuts (id, name.isNotEmpty() ? File::createLegalFileName (name) : String(), {});
     }
 
