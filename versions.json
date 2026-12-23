@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-22T18:47:38Z",
+    "generated":  "2026-12-23T13:33:15Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -33,6 +33,23 @@
                                             "name":  "Faderhaus.exe",
                                             "size":  12484096,
                                             "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.1.6/Faderhaus.exe"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "fh-hype-fx",
+                         "repo":  "Faderhaus-vst/fh-hype-fx",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-23T13:31:44Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/tag/v0.1.0",
+                         "notes":  "Kreativ-Werkzeugkasten für Vocals und Instrumentals: Riser, Stutter, Tape-Stop, Reverse, Throw, Glitch und Impacts.\n- Letzte Takte einfangen, mit Record on Play aufnehmen (startet, sobald Ton ankommt) oder eine Audiodatei hineinziehen.\n- Nur den Effekt als WAV in die DAW ziehen. Er beginnt im Schlag-Raster und rastet ein.\n- In OUT klicken oder ziehen, um zu wählen, was du hörst; Stutter-Slice und einzelne Glitches von Hand verschieben.\n- Ohne Latenz, Deutsch und Englisch, hell und dunkel.",
+                         "notes_en":  "Creative FX toolbox for vocals and instrumentals: riser, stutter, tape stop, reverse, throw, glitch and impacts.\n- Grab the last bars, record on play (starts as soon as sound comes in) or drop an audio file.\n- Drag only the effect into your DAW as a WAV. It starts on the beat grid, so it snaps into place.\n- Click or drag in OUT to choose what you hear; move the stutter slice and single glitches by hand.\n- Zero latency, English and German, light and dark.",
+                         "assets":  [
+                                        {
+                                            "name":  "FHHypeFX.vst3.zip",
+                                            "size":  4877250,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/download/v0.1.0/FHHypeFX.vst3.zip"
                                         }
                                     ]
                      },
