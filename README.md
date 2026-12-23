@@ -6,6 +6,14 @@
 start it once and it installs itself to `%LOCALAPPDATA%\Programs\Faderhaus` with a Start menu entry
 (no admin rights; "Run without installing" keeps it portable). Uninstall via Windows *Apps & Features*.
 
+**[Download Faderhaus for Linux](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus-Linux.tar.gz)** (64-bit, glibc 2.35 or newer:
+Ubuntu 22.04, Debian 12, Fedora 36 and later) — unpack it and start `Faderhaus`; it installs itself to
+`~/.local/opt/Faderhaus` with a start menu entry, no root needed.
+
+Portable versions keep their settings in the folder next to the program:
+[Windows](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus-Windows-Portable.zip) ·
+[Linux](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus-Linux-Portable.tar.gz)
+
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Z6C22C3YPM)
 
 The app for every Faderhaus plugin and app: shows the installed and latest version, installs, updates,
@@ -20,6 +28,7 @@ It installs without admin rights wherever possible:
 
 - VST3 plugins to `C:\Program Files\Common Files\VST3\Faderhaus` (scanned by every DAW; the folder can be changed in the settings)
 - Apps/standalones to `%LOCALAPPDATA%\Programs\<Name>\`
+- On Linux: plugins to `~/.vst3/Faderhaus`, apps to `~/.local/opt/<Name>`, settings in `~/.config/Faderhaus`
 
 Existing installations are detected; the version is read directly from the files.
 
@@ -59,6 +68,9 @@ For the app to install a plugin, its release must contain these files:
 | `standalone` | `<Name>-Standalone.zip` | `<Name>.exe` |
 | `app` | `<Name>.exe` or a `.zip` containing the `.exe` | |
 
+The Linux files sit in the same release with `-Linux` before the ending: `<Name>-Linux.vst3.zip`,
+`<Name>-Standalone-Linux.zip` and `<Name>-Linux.zip` for apps. Without them the app shows "Not on Linux yet".
+
 ## Updates
 
 - Products: the card shows "Update"; at the top there is "Update all" when several are pending.
@@ -80,6 +92,8 @@ cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 ```bash
 cmake --build build --config Release
 ```
+
+Linux: see [`linux/README.md`](linux/README.md).
 
 Installation self-test (offline, installs into a test folder):
 `Faderhaus.exe --selftest --out <folder> --vst3 <X.vst3.zip> --standalone <X-Standalone.zip> --app <App.exe> [--hummingbird <CritterBand-Standalone.zip>]`
@@ -109,6 +123,6 @@ Steinberg Media Technologies GmbH.
 
 ---
 
-**Deutsch:** Faderhaus ist eine kostenlose Open-Source-App für Windows, die alle Faderhaus-Plugins und -Apps mit einem
+**Deutsch:** Faderhaus ist eine kostenlose Open-Source-App für Windows und Linux, die alle Faderhaus-Plugins und -Apps mit einem
 Klick installiert, aktualisiert und ordnet. Download über die [Releases](https://github.com/Faderhaus-vst/faderhaus/releases).
 Dieses Repository enthält den Quellcode der App (AGPLv3), die Releases und die Daten, die sie liest.
