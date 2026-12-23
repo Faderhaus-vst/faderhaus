@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-23T19:18:53Z",
+    "generated":  "2026-12-23T19:21:04Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -27,17 +27,32 @@
                      {
                          "id":  "faderhaus",
                          "repo":  "Faderhaus-vst/faderhaus",
-                         "version":  "2.1.6",
-                         "tag":  "v2.1.6",
-                         "date":  "2026-12-12T11:38:29Z",
-                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.1.6",
-                         "notes":  "Neue einheitliche Produkt-Icons: Jedes Plugin und jede App zeigt im Launcher sein neues Faderhaus-Icon. Neue Icons erscheinen sofort statt erst nach der wöchentlichen Aktualisierung.",
-                         "notes_en":  "New unified product icons: every plugin and app now shows its new Faderhaus icon in the launcher. New icons appear right away instead of after the weekly cache refresh.",
+                         "version":  "2.2.0",
+                         "tag":  "v2.2.0",
+                         "date":  "2026-12-23T19:20:56Z",
+                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.2.0",
+                         "notes":  "Faderhaus gibt es jetzt für Linux. Alle Plugins, Vocal Chain, Audio Splitter und Critter Band sind dabei; nur der FH FL Updater bleibt bei Windows, weil es FL Studio nur dort gibt.\n- Linux: `Faderhaus-Linux.tar.gz` entpacken und `Faderhaus` starten. Die App installiert sich in deinen Benutzerordner, ganz ohne Root-Rechte. Voraussetzung ist glibc 2.35 oder neuer (Ubuntu 22.04, Debian 12, Fedora 36 und später), 64 Bit.\n- Portable Versionen für Windows und Linux: entpacken, starten, die Einstellungen bleiben im Ordner neben dem Programm.\n- Vocal Chain und Audio Splitter legen ihren virtuellen Ausgang unter Linux selbst an, ein zusätzliches Kabel ist nicht nötig (PipeWire oder PulseAudio).",
+                         "notes_en":  "Faderhaus is now available for Linux. All plugins, Vocal Chain, Audio Splitter and Critter Band come with it; only FH FL Updater stays Windows-only because FL Studio does.\n- Linux: unpack `Faderhaus-Linux.tar.gz` and start `Faderhaus`. It installs itself to your home folder, no root needed. Requires glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later), 64-bit.\n- Portable versions for Windows and Linux: unpack, start, and the settings stay in the folder next to the program.\n- Vocal Chain and Audio Splitter create their virtual output on Linux by themselves, no extra cable needed (PipeWire or PulseAudio).",
                          "assets":  [
                                         {
+                                            "name":  "Faderhaus-Linux-Portable.tar.gz",
+                                            "size":  4812806,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.0/Faderhaus-Linux-Portable.tar.gz"
+                                        },
+                                        {
+                                            "name":  "Faderhaus-Linux.tar.gz",
+                                            "size":  4812535,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.0/Faderhaus-Linux.tar.gz"
+                                        },
+                                        {
+                                            "name":  "Faderhaus-Windows-Portable.zip",
+                                            "size":  5240172,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.0/Faderhaus-Windows-Portable.zip"
+                                        },
+                                        {
                                             "name":  "Faderhaus.exe",
-                                            "size":  12484096,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.1.6/Faderhaus.exe"
+                                            "size":  12504064,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.0/Faderhaus.exe"
                                         }
                                     ]
                      },
