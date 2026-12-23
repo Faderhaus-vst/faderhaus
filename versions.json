@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-23T15:09:45Z",
+    "generated":  "2026-12-23T19:18:53Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -12,6 +12,11 @@
                          "notes":  "- Neues, flaches Aussehen wie die Faderhaus-App; Fensterhöhe ziehbar\n- Zeitleiste 28–52 ms: zeigt den Abstand der Geräte, mit Hinweis, welches Gerät verzögert werden soll\n- Schalter statt Tasten pro Gerät\n- Englisch und Deutsch, gemeinsam mit Vocal Chain",
                          "notes_en":  "First release under Faderhaus.\n- New flat look, same as the Faderhaus app; window height can be resized\n- Timeline 28–52 ms: shows how far apart the devices are, with a hint which device to delay\n- Switches instead of buttons for each device\n- English and German, shared with Vocal Chain",
                          "assets":  [
+                                        {
+                                            "name":  "AudioSplitter-Linux.zip",
+                                            "size":  5753818,
+                                            "url":  "https://github.com/Faderhaus-vst/audio-splitter/releases/download/v1.2.0/AudioSplitter-Linux.zip"
+                                        },
                                         {
                                             "name":  "AudioSplitter.exe",
                                             "size":  10018304,
@@ -47,6 +52,11 @@
                          "notes_en":  "Creative FX toolbox for vocals and instrumentals: riser, stutter, tape stop, reverse, throw, glitch and impacts.\n- Grab the last bars, record on play (starts as soon as sound comes in) or drop an audio file.\n- Drag only the effect into your DAW as a WAV. It starts on the beat grid, so it snaps into place.\n- Click or drag in OUT to choose what you hear; move the stutter slice and single glitches by hand.\n- Zero latency, English and German, light and dark.",
                          "assets":  [
                                         {
+                                            "name":  "FHHypeFX-Linux.vst3.zip",
+                                            "size":  6141086,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/download/v0.1.0/FHHypeFX-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHHypeFX.vst3.zip",
                                             "size":  4877250,
                                             "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/download/v0.1.0/FHHypeFX.vst3.zip"
@@ -81,6 +91,11 @@
                          "notes_en":  "## Own track per animal\n- **Hummingbird, Bee and Frog each have their own track** with their own notes, recording and undo. What you record or edit in one animal never shows up in another.\n- Projects saved with the earlier shared track are split into separate copies when loaded, so nothing is lost: Hummingbird gets the melody, Bee its own copy of melody and chords, Frog the drums.\n## Drag MIDI in\n- **Drop a `.mid` file onto any animal** (from Explorer, FL Studio or *Drag to DAW*):\n- **Bee** turns simultaneous notes into chords (top note = melody); a plain melody is harmonized.\n- **Hummingbird** takes the top voice as its melody.\n- **Frog** maps the notes to kick, snare and hi-hat.\n- Notes snap to the grid, the import starts where you drop it (or at the beginning) and is one undo step.\n- **While dragging, hold over an animal tab** for a moment to switch to it. Dragging a track from one animal to another copies it.\nDownload `CritterBand-Standalone.zip` and keep all three files together (`Critter Band.exe` with the Windows MIDI Services library).",
                          "assets":  [
                                         {
+                                            "name":  "CritterBand-Standalone-Linux.zip",
+                                            "size":  6683934,
+                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.0/CritterBand-Standalone-Linux.zip"
+                                        },
+                                        {
                                             "name":  "CritterBand-Standalone.zip",
                                             "size":  6613798,
                                             "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.0/CritterBand-Standalone.zip"
@@ -97,6 +112,16 @@
                          "notes":  "Faderhaus-Name (FH Microwave, Hersteller Faderhaus; Projekte laden weiter), neue Oberfläche mit einem Mikrowellengerät pro Modus, eigener Bypass-Parameter, Englisch/Deutsch mit Sprachwahl in der Faderhaus-App.",
                          "notes_en":  "- Faderhaus name: shows up in the DAW as \"FH Microwave\" by Faderhaus. Bundle and standalone are now \"FH Microwave.vst3\" and \"FH Microwave.exe\"; plugin codes are unchanged, so existing projects still find the plugin\n- New look: each of the five modes is its own drawn microwave, with a shared oven cavity where the sound file on the turntable glows, burns and turns to ash with the pre-gain\n- Own bypass parameter for the bypass key\n- English by default, German selectable; the language is chosen in the Faderhaus app (an existing setting from the old folder is taken over)\n- Built and tested locally (81 of 81 DSP checks, no missing translation)",
                          "assets":  [
+                                        {
+                                            "name":  "FHMicrowave-Linux.vst3.zip",
+                                            "size":  5373271,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.2.0/FHMicrowave-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHMicrowave-Standalone-Linux.zip",
+                                            "size":  5407496,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.2.0/FHMicrowave-Standalone-Linux.zip"
+                                        },
                                         {
                                             "name":  "FHMicrowave-Standalone.zip",
                                             "size":  4111143,
@@ -120,6 +145,11 @@
                          "notes_en":  "- Your own presets from the old folders are now found and moved over\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVocalGate-Linux.vst3.zip",
+                                            "size":  4953627,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-gate/releases/download/v1.1.1/FHVocalGate-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocalGate.vst3.zip",
                                             "size":  3687167,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-gate/releases/download/v1.1.1/FHVocalGate.vst3.zip"
@@ -136,6 +166,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Holzrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Wooden side panels around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHBassControl-Linux.vst3.zip",
+                                            "size":  6025501,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control/releases/download/v0.1.0/FHBassControl-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHBassControl.vst3.zip",
                                             "size":  4461865,
@@ -154,6 +189,11 @@
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second\n- Fixed: the window redrew everything all the time and stuttered; it now only redraws what moves",
                          "assets":  [
                                         {
+                                            "name":  "FHBassControl2-Linux.vst3.zip",
+                                            "size":  6212810,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.2/FHBassControl2-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHBassControl2.vst3.zip",
                                             "size":  4622002,
                                             "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.2/FHBassControl2.vst3.zip"
@@ -170,6 +210,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHBitcrush-Linux.vst3.zip",
+                                            "size":  6021408,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bitcrush/releases/download/v1.1.0/FHBitcrush-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHBitcrush.vst3.zip",
                                             "size":  4458612,
@@ -188,6 +233,11 @@
                          "notes_en":  "First public release of FH Boom, the drum and 808 enhancer with its own drum-machine look.\n- Faderhaus name: shows up in the DAW as \"FH Boom\" by Faderhaus\n- Faderhaus mark in the glowing badge of the header instead of the old \"PB\"\n- The language setting now lives under Faderhaus; an existing setting from the old folder is taken over\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHBoom-Linux.vst3.zip",
+                                            "size":  6590855,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-boom/releases/download/v0.1.0/FHBoom-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHBoom.vst3.zip",
                                             "size":  5010031,
                                             "url":  "https://github.com/Faderhaus-vst/fh-boom/releases/download/v0.1.0/FHBoom.vst3.zip"
@@ -204,6 +254,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHChannelMixer-Linux.vst3.zip",
+                                            "size":  6010468,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-channel-mixer/releases/download/v1.1.0/FHChannelMixer-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHChannelMixer.vst3.zip",
                                             "size":  4444996,
@@ -222,6 +277,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHChorus-Linux.vst3.zip",
+                                            "size":  6018654,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-chorus/releases/download/v1.1.0/FHChorus-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHChorus.vst3.zip",
                                             "size":  4457153,
                                             "url":  "https://github.com/Faderhaus-vst/fh-chorus/releases/download/v1.1.0/FHChorus.vst3.zip"
@@ -238,6 +298,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHClarity-Linux.vst3.zip",
+                                            "size":  6118466,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/download/v0.1.1/FHClarity-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHClarity.vst3.zip",
                                             "size":  4852831,
@@ -256,6 +321,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHClipper-Linux.vst3.zip",
+                                            "size":  6025176,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper/releases/download/v1.0.0/FHClipper-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHClipper.vst3.zip",
                                             "size":  4470007,
                                             "url":  "https://github.com/Faderhaus-vst/fh-clipper/releases/download/v1.0.0/FHClipper.vst3.zip"
@@ -272,6 +342,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHClipper2-Linux.vst3.zip",
+                                            "size":  6148006,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/download/v0.1.1/FHClipper2-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHClipper2.vst3.zip",
                                             "size":  4884582,
@@ -290,6 +365,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHCombFilter-Linux.vst3.zip",
+                                            "size":  6024081,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-comb-filter/releases/download/v1.1.0/FHCombFilter-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHCombFilter.vst3.zip",
                                             "size":  4461012,
                                             "url":  "https://github.com/Faderhaus-vst/fh-comb-filter/releases/download/v1.1.0/FHCombFilter.vst3.zip"
@@ -306,6 +386,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHCompressor-Linux.vst3.zip",
+                                            "size":  6028999,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor/releases/download/v1.1.0/FHCompressor-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHCompressor.vst3.zip",
                                             "size":  4467967,
@@ -324,6 +409,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHCompressor2-Linux.vst3.zip",
+                                            "size":  6131940,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.1/FHCompressor2-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHCompressor2.vst3.zip",
                                             "size":  4869358,
                                             "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.1/FHCompressor2.vst3.zip"
@@ -340,6 +430,11 @@
                          "notes":  "Weichere Klanganzeige: Der Pegelverlauf ist jetzt eine weiche Kurve, und die Balken im Spektrum bewegen sich flüssig mit bis zu 60 Bildern pro Sekunde.",
                          "notes_en":  "- Smoother display: the level history is now a soft curve, and the spectrum bars move fluidly at up to 60 frames per second",
                          "assets":  [
+                                        {
+                                            "name":  "FHDe-Esser-Linux.vst3.zip",
+                                            "size":  6118627,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/download/v0.1.2/FHDe-Esser-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHDe-Esser.vst3.zip",
                                             "size":  4852392,
@@ -358,6 +453,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHDelay-Linux.vst3.zip",
+                                            "size":  6023987,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-delay/releases/download/v1.1.0/FHDelay-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHDelay.vst3.zip",
                                             "size":  4460997,
                                             "url":  "https://github.com/Faderhaus-vst/fh-delay/releases/download/v1.1.0/FHDelay.vst3.zip"
@@ -374,6 +474,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHDelay2-Linux.vst3.zip",
+                                            "size":  6148847,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/download/v1.1.1/FHDelay2-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHDelay2.vst3.zip",
                                             "size":  4883677,
@@ -392,6 +497,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHDistortion-Linux.vst3.zip",
+                                            "size":  6021002,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-distortion/releases/download/v1.1.0/FHDistortion-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHDistortion.vst3.zip",
                                             "size":  4459622,
                                             "url":  "https://github.com/Faderhaus-vst/fh-distortion/releases/download/v1.1.0/FHDistortion.vst3.zip"
@@ -408,6 +518,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHDualDelay-Linux.vst3.zip",
+                                            "size":  6025536,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-dual-delay/releases/download/v1.1.0/FHDualDelay-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHDualDelay.vst3.zip",
                                             "size":  4462291,
@@ -426,6 +541,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHDynamics-Linux.vst3.zip",
+                                            "size":  6043335,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-dynamics/releases/download/v1.0.0/FHDynamics-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHDynamics.vst3.zip",
                                             "size":  4472716,
                                             "url":  "https://github.com/Faderhaus-vst/fh-dynamics/releases/download/v1.0.0/FHDynamics.vst3.zip"
@@ -442,6 +562,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHEnsemble-Linux.vst3.zip",
+                                            "size":  6025024,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble/releases/download/v1.1.0/FHEnsemble-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHEnsemble.vst3.zip",
                                             "size":  4462337,
@@ -460,6 +585,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHEQ-Linux.vst3.zip",
+                                            "size":  6024675,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-eq/releases/download/v1.1.0/FHEQ-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHEQ.vst3.zip",
                                             "size":  4459389,
                                             "url":  "https://github.com/Faderhaus-vst/fh-eq/releases/download/v1.1.0/FHEQ.vst3.zip"
@@ -476,6 +606,11 @@
                          "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
                          "assets":  [
+                                        {
+                                            "name":  "FHEQ2-Linux.vst3.zip",
+                                            "size":  6173788,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/download/v1.1.2/FHEQ2-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHEQ2.vst3.zip",
                                             "size":  4922230,
@@ -494,6 +629,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHFilter-Linux.vst3.zip",
+                                            "size":  6025133,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-filter/releases/download/v1.1.0/FHFilter-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHFilter.vst3.zip",
                                             "size":  4461788,
                                             "url":  "https://github.com/Faderhaus-vst/fh-filter/releases/download/v1.1.0/FHFilter.vst3.zip"
@@ -510,6 +650,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHFilter2-Linux.vst3.zip",
+                                            "size":  6204366,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/download/v0.1.1/FHFilter2-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHFilter2.vst3.zip",
                                             "size":  4937623,
@@ -528,6 +673,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHFlanger-Linux.vst3.zip",
+                                            "size":  6020679,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-flanger/releases/download/v1.1.0/FHFlanger-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHFlanger.vst3.zip",
                                             "size":  4458400,
                                             "url":  "https://github.com/Faderhaus-vst/fh-flanger/releases/download/v1.1.0/FHFlanger.vst3.zip"
@@ -544,6 +694,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHFormantFilter-Linux.vst3.zip",
+                                            "size":  6027736,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-formant-filter/releases/download/v1.0.0/FHFormantFilter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHFormantFilter.vst3.zip",
                                             "size":  4462468,
@@ -562,6 +717,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHFrequencyShifter-Linux.vst3.zip",
+                                            "size":  6019339,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-frequency-shifter/releases/download/v1.1.0/FHFrequencyShifter-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHFrequencyShifter.vst3.zip",
                                             "size":  4454463,
                                             "url":  "https://github.com/Faderhaus-vst/fh-frequency-shifter/releases/download/v1.1.0/FHFrequencyShifter.vst3.zip"
@@ -578,6 +738,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHGain-Linux.vst3.zip",
+                                            "size":  6007072,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gain/releases/download/v1.2.0/FHGain-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHGain.vst3.zip",
                                             "size":  4443176,
@@ -596,6 +761,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHGate-Linux.vst3.zip",
+                                            "size":  6028547,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gate/releases/download/v1.0.0/FHGate-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHGate.vst3.zip",
                                             "size":  4465179,
                                             "url":  "https://github.com/Faderhaus-vst/fh-gate/releases/download/v1.0.0/FHGate.vst3.zip"
@@ -612,6 +782,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHGate2-Linux.vst3.zip",
+                                            "size":  6129828,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.1/FHGate2-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHGate2.vst3.zip",
                                             "size":  4864237,
@@ -630,6 +805,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHHaas-Linux.vst3.zip",
+                                            "size":  6010531,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-haas/releases/download/v1.1.0/FHHaas-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHHaas.vst3.zip",
                                             "size":  4445092,
                                             "url":  "https://github.com/Faderhaus-vst/fh-haas/releases/download/v1.1.0/FHHaas.vst3.zip"
@@ -646,6 +826,11 @@
                          "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
                          "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHHarmonizer-Linux.vst3.zip",
+                                            "size":  6080719,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-harmonizer/releases/download/v0.1.0/FHHarmonizer-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHHarmonizer.vst3.zip",
                                             "size":  4516200,
@@ -664,6 +849,11 @@
                          "notes_en":  "First public release of FH Heirloom, the lo-fi / vintage processor in a sixties radio and tape machine look.\n- Faderhaus name: shows up in the DAW as \"FH Heirloom\" by Faderhaus\n- Faderhaus mark engraved on the brass plaque in the header\n- The language setting now lives under Faderhaus; an existing setting from the old folder is taken over\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHHeirloom-Linux.vst3.zip",
+                                            "size":  6846966,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-heirloom/releases/download/v0.1.0/FHHeirloom-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHHeirloom.vst3.zip",
                                             "size":  5274179,
                                             "url":  "https://github.com/Faderhaus-vst/fh-heirloom/releases/download/v0.1.0/FHHeirloom.vst3.zip"
@@ -680,6 +870,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHKeyFinder-Linux.vst3.zip",
+                                            "size":  6166564,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.1/FHKeyFinder-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHKeyFinder.vst3.zip",
                                             "size":  4581119,
@@ -698,6 +893,11 @@
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
                          "assets":  [
                                         {
+                                            "name":  "FHKickDuck-Linux.vst3.zip",
+                                            "size":  6172524,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.2/FHKickDuck-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHKickDuck.vst3.zip",
                                             "size":  4903891,
                                             "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.2/FHKickDuck.vst3.zip"
@@ -714,6 +914,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHLadderFilter-Linux.vst3.zip",
+                                            "size":  6025476,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ladder-filter/releases/download/v1.1.0/FHLadderFilter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHLadderFilter.vst3.zip",
                                             "size":  4464915,
@@ -732,6 +937,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHLeveler-Linux.vst3.zip",
+                                            "size":  6025975,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-leveler/releases/download/v1.1.0/FHLeveler-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHLeveler.vst3.zip",
                                             "size":  4462389,
                                             "url":  "https://github.com/Faderhaus-vst/fh-leveler/releases/download/v1.1.0/FHLeveler.vst3.zip"
@@ -748,6 +958,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHLimiter-Linux.vst3.zip",
+                                            "size":  6033237,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter/releases/download/v1.0.0/FHLimiter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHLimiter.vst3.zip",
                                             "size":  4470755,
@@ -766,6 +981,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHLimiter2-Linux.vst3.zip",
+                                            "size":  6145127,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.1/FHLimiter2-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHLimiter2.vst3.zip",
                                             "size":  4876216,
                                             "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.1/FHLimiter2.vst3.zip"
@@ -782,6 +1002,11 @@
                          "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
                          "assets":  [
+                                        {
+                                            "name":  "FHLowEnd-Linux.vst3.zip",
+                                            "size":  6030917,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-low-end/releases/download/v0.1.1/FHLowEnd-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHLowEnd.vst3.zip",
                                             "size":  4790529,
@@ -800,6 +1025,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHMaster-Linux.vst3.zip",
+                                            "size":  7523251,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.1/FHMaster-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHMaster.vst3.zip",
                                             "size":  5706636,
                                             "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.1/FHMaster.vst3.zip"
@@ -816,6 +1046,11 @@
                          "notes":  "Weichere Klanganzeige: Spektren und Korrektur werden jetzt als weiche Kurven gezeichnet.",
                          "notes_en":  "- Smoother display: spectra and correction are now drawn as soft curves",
                          "assets":  [
+                                        {
+                                            "name":  "FHMatchEQ-Linux.vst3.zip",
+                                            "size":  6132618,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/download/v0.1.2/FHMatchEQ-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHMatchEQ.vst3.zip",
                                             "size":  4867036,
@@ -834,6 +1069,11 @@
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second\n- The gain reduction history is drawn as a soft curve too",
                          "assets":  [
                                         {
+                                            "name":  "FHMaximizer-Linux.vst3.zip",
+                                            "size":  6170835,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.2/FHMaximizer-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHMaximizer.vst3.zip",
                                             "size":  4899391,
                                             "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.2/FHMaximizer.vst3.zip"
@@ -850,6 +1090,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHMixer-Linux.vst3.zip",
+                                            "size":  6846567,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-mixer/releases/download/v0.2.1/FHMixer-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHMixer.vst3.zip",
                                             "size":  5162235,
@@ -868,6 +1113,11 @@
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
                          "assets":  [
                                         {
+                                            "name":  "FHMultiband-Linux.vst3.zip",
+                                            "size":  6181526,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.2/FHMultiband-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHMultiband.vst3.zip",
                                             "size":  4915660,
                                             "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.2/FHMultiband.vst3.zip"
@@ -884,6 +1134,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHNonlinearFilter-Linux.vst3.zip",
+                                            "size":  6024465,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-nonlinear-filter/releases/download/v1.0.0/FHNonlinearFilter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHNonlinearFilter.vst3.zip",
                                             "size":  4462937,
@@ -902,6 +1157,11 @@
                          "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHOscilloscope-Linux.vst3.zip",
+                                            "size":  6272818,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oscilloscope/releases/download/v0.1.0/FHOscilloscope-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHOscilloscope.vst3.zip",
                                             "size":  4629890,
                                             "url":  "https://github.com/Faderhaus-vst/fh-oscilloscope/releases/download/v0.1.0/FHOscilloscope.vst3.zip"
@@ -918,6 +1178,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHPhaseDistortion-Linux.vst3.zip",
+                                            "size":  6017971,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-phase-distortion/releases/download/v1.0.0/FHPhaseDistortion-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHPhaseDistortion.vst3.zip",
                                             "size":  4455004,
@@ -936,6 +1201,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHPhaser-Linux.vst3.zip",
+                                            "size":  6019614,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-phaser/releases/download/v1.1.0/FHPhaser-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHPhaser.vst3.zip",
                                             "size":  4464150,
                                             "url":  "https://github.com/Faderhaus-vst/fh-phaser/releases/download/v1.1.0/FHPhaser.vst3.zip"
@@ -952,6 +1222,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHPitchShifter-Linux.vst3.zip",
+                                            "size":  6033302,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-pitch-shifter/releases/download/v1.3.0/FHPitchShifter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHPitchShifter.vst3.zip",
                                             "size":  4463553,
@@ -970,6 +1245,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHRebalance-Linux.vst3.zip",
+                                            "size":  6120681,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.1/FHRebalance-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHRebalance.vst3.zip",
                                             "size":  4853185,
                                             "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.1/FHRebalance.vst3.zip"
@@ -986,6 +1266,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHResonator-Linux.vst3.zip",
+                                            "size":  6026947,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-resonator/releases/download/v1.0.0/FHResonator-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHResonator.vst3.zip",
                                             "size":  4462033,
@@ -1004,6 +1289,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHReverb-Linux.vst3.zip",
+                                            "size":  6026492,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb/releases/download/v1.1.0/FHReverb-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHReverb.vst3.zip",
                                             "size":  4462486,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb/releases/download/v1.1.0/FHReverb.vst3.zip"
@@ -1020,6 +1310,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHReverb2-Linux.vst3.zip",
+                                            "size":  6156708,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.1/FHReverb2-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHReverb2.vst3.zip",
                                             "size":  4889574,
@@ -1038,6 +1333,11 @@
                          "notes_en":  "- New room types: Parking Garage, Auditorium and Concert Hall\n- These rooms adapt to their size: a larger room gets more parking spaces, rows of seats and a bigger stage, a smaller one gets fewer\n- New scene controls: number of cars (Parking Garage) and audience (Auditorium, Concert Hall)\n- Existing projects keep their room. If you automate the room type, please set that automation again",
                          "assets":  [
                                         {
+                                            "name":  "FHReverb4D-Linux.vst3.zip",
+                                            "size":  6373370,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.5.0/FHReverb4D-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHReverb4D.vst3.zip",
                                             "size":  5076616,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.5.0/FHReverb4D.vst3.zip"
@@ -1054,6 +1354,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHReverser-Linux.vst3.zip",
+                                            "size":  6013379,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverser/releases/download/v1.1.0/FHReverser-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHReverser.vst3.zip",
                                             "size":  4448568,
@@ -1072,6 +1377,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHRingMod-Linux.vst3.zip",
+                                            "size":  6018651,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ring-mod/releases/download/v1.1.0/FHRingMod-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHRingMod.vst3.zip",
                                             "size":  4458384,
                                             "url":  "https://github.com/Faderhaus-vst/fh-ring-mod/releases/download/v1.1.0/FHRingMod.vst3.zip"
@@ -1088,6 +1398,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHSaturation-Linux.vst3.zip",
+                                            "size":  6019204,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation/releases/download/v1.0.0/FHSaturation-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHSaturation.vst3.zip",
                                             "size":  4458721,
@@ -1106,6 +1421,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHSaturation2-Linux.vst3.zip",
+                                            "size":  6139414,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.1/FHSaturation2-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHSaturation2.vst3.zip",
                                             "size":  4872447,
                                             "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.1/FHSaturation2.vst3.zip"
@@ -1122,6 +1442,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHShaper-Linux.vst3.zip",
+                                            "size":  6026205,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shaper/releases/download/v1.0.0/FHShaper-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHShaper.vst3.zip",
                                             "size":  4460343,
@@ -1140,6 +1465,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHReverb3D-Linux.vst3.zip",
+                                            "size":  6138681,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.1/FHReverb3D-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHReverb3D.vst3.zip",
                                             "size":  4874239,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.1/FHReverb3D.vst3.zip"
@@ -1156,6 +1486,11 @@
                          "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
                          "assets":  [
+                                        {
+                                            "name":  "FHSpectral-Linux.vst3.zip",
+                                            "size":  6145316,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/download/v0.1.2/FHSpectral-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHSpectral.vst3.zip",
                                             "size":  4879327,
@@ -1174,6 +1509,11 @@
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
                          "assets":  [
                                         {
+                                            "name":  "FHSplit-Linux.vst3.zip",
+                                            "size":  6514178,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-split/releases/download/v0.1.1/FHSplit-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHSplit.vst3.zip",
                                             "size":  5261189,
                                             "url":  "https://github.com/Faderhaus-vst/fh-split/releases/download/v0.1.1/FHSplit.vst3.zip"
@@ -1190,6 +1530,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHStabilizer-Linux.vst3.zip",
+                                            "size":  6138135,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/download/v0.1.1/FHStabilizer-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHStabilizer.vst3.zip",
                                             "size":  4873062,
@@ -1208,6 +1553,11 @@
                          "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
                          "assets":  [
                                         {
+                                            "name":  "FHStemEQ-Linux.vst3.zip",
+                                            "size":  6146737,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.2/FHStemEQ-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHStemEQ.vst3.zip",
                                             "size":  4881582,
                                             "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.2/FHStemEQ.vst3.zip"
@@ -1224,6 +1574,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHStereo-Linux.vst3.zip",
+                                            "size":  6016316,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo/releases/download/v1.1.0/FHStereo-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHStereo.vst3.zip",
                                             "size":  4448216,
@@ -1242,6 +1597,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHStereo2-Linux.vst3.zip",
+                                            "size":  6131588,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.1/FHStereo2-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHStereo2.vst3.zip",
                                             "size":  4862982,
                                             "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.1/FHStereo2.vst3.zip"
@@ -1258,6 +1618,11 @@
                          "notes":  "Neuer Look: Editor der FH Profi-Linie (skalierbar, hell und dunkel, Presets, A/B, Rückgängig).",
                          "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHTalkBox-Linux.vst3.zip",
+                                            "size":  6082408,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-talk-box/releases/download/v0.1.0/FHTalkBox-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHTalkBox.vst3.zip",
                                             "size":  4514382,
@@ -1276,6 +1641,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Wooden side panels around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHTape-Linux.vst3.zip",
+                                            "size":  6028997,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tape/releases/download/v0.1.0/FHTape-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTape.vst3.zip",
                                             "size":  4467916,
                                             "url":  "https://github.com/Faderhaus-vst/fh-tape/releases/download/v0.1.0/FHTape.vst3.zip"
@@ -1292,6 +1662,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHTapeStop-Linux.vst3.zip",
+                                            "size":  6018324,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tape-stop/releases/download/v1.1.0/FHTapeStop-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHTapeStop.vst3.zip",
                                             "size":  4454536,
@@ -1310,6 +1685,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHTranceGate-Linux.vst3.zip",
+                                            "size":  6029061,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-trance-gate/releases/download/v1.1.0/FHTranceGate-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTranceGate.vst3.zip",
                                             "size":  4465401,
                                             "url":  "https://github.com/Faderhaus-vst/fh-trance-gate/releases/download/v1.1.0/FHTranceGate.vst3.zip"
@@ -1326,6 +1706,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHTranscribe-Linux.vst3.zip",
+                                            "size":  6318331,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transcribe/releases/download/v0.1.1/FHTranscribe-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHTranscribe.vst3.zip",
                                             "size":  5060814,
@@ -1344,6 +1729,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHTransientShaper-Linux.vst3.zip",
+                                            "size":  6028254,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper/releases/download/v1.0.0/FHTransientShaper-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTransientShaper.vst3.zip",
                                             "size":  4465436,
                                             "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper/releases/download/v1.0.0/FHTransientShaper.vst3.zip"
@@ -1360,6 +1750,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHTransientShaper2-Linux.vst3.zip",
+                                            "size":  6128579,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/download/v0.1.1/FHTransientShaper2-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHTransientShaper2.vst3.zip",
                                             "size":  4864711,
@@ -1378,6 +1773,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHTune-Linux.vst3.zip",
+                                            "size":  6124378,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.1/FHTune-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTune.vst3.zip",
                                             "size":  4858130,
                                             "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.1/FHTune.vst3.zip"
@@ -1394,6 +1794,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Metallrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Brushed metal frame around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHUnlimiter-Linux.vst3.zip",
+                                            "size":  6027526,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-unlimiter/releases/download/v0.1.0/FHUnlimiter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHUnlimiter.vst3.zip",
                                             "size":  4468427,
@@ -1412,6 +1817,11 @@
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
                                         {
+                                            "name":  "FHViewer-Linux.vst3.zip",
+                                            "size":  7410172,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.1/FHViewer-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHViewer.vst3.zip",
                                             "size":  5707230,
                                             "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.1/FHViewer.vst3.zip"
@@ -1428,6 +1838,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Holzrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Wooden side panels around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHVintageComp-Linux.vst3.zip",
+                                            "size":  6046745,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vintage-comp/releases/download/v0.1.0/FHVintageComp-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHVintageComp.vst3.zip",
                                             "size":  4480664,
@@ -1446,6 +1861,11 @@
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Wooden side panels around the editor\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVintageEQ-Linux.vst3.zip",
+                                            "size":  6051073,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vintage-eq/releases/download/v0.1.0/FHVintageEQ-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVintageEQ.vst3.zip",
                                             "size":  4480908,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vintage-eq/releases/download/v0.1.0/FHVintageEQ.vst3.zip"
@@ -1462,6 +1882,11 @@
                          "notes":  "Faderhaus-Name und -Marke im Plugin-Kopf, Holzrahmen um den Editor.",
                          "notes_en":  "- Faderhaus name and Faderhaus logo in the plugin header\n- Wooden side panels around the editor\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHVintageLimiter-Linux.vst3.zip",
+                                            "size":  6039027,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vintage-limiter/releases/download/v0.1.0/FHVintageLimiter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHVintageLimiter.vst3.zip",
                                             "size":  4475564,
@@ -1480,6 +1905,11 @@
                          "notes_en":  "- Shared panel code updated (longer labels fit their space); no visible change\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVinyl-Linux.vst3.zip",
+                                            "size":  6268433,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vinyl/releases/download/v0.1.1/FHVinyl-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVinyl.vst3.zip",
                                             "size":  4689086,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vinyl/releases/download/v0.1.1/FHVinyl.vst3.zip"
@@ -1497,6 +1927,11 @@
                          "notes_en":  "- Flutter and Warp Model labels no longer overlap\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVinyl2-Linux.vst3.zip",
+                                            "size":  6279401,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vinyl-2/releases/download/v0.1.1/FHVinyl2-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVinyl2.vst3.zip",
                                             "size":  4698951,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vinyl-2/releases/download/v0.1.1/FHVinyl2.vst3.zip"
@@ -1513,6 +1948,16 @@
                          "notes":  "Hell-Modus: die Oberfläche folgt dem Windows-App-Modus (hell/dunkel), der dunkle Look bleibt unverändert.",
                          "notes_en":  "- Light mode: the interface follows the Windows app mode (light/dark); the dark look is unchanged\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHVisuals-Linux.vst3.zip",
+                                            "size":  7746017,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.1/FHVisuals-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVisuals-Standalone-Linux.zip",
+                                            "size":  7540573,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.1/FHVisuals-Standalone-Linux.zip"
+                                        },
                                         {
                                             "name":  "FHVisuals-Standalone.zip",
                                             "size":  5910861,
@@ -1536,6 +1981,11 @@
                          "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVocalChopper-Linux.vst3.zip",
+                                            "size":  6078244,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-chopper/releases/download/v0.1.0/FHVocalChopper-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocalChopper.vst3.zip",
                                             "size":  4512259,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-chopper/releases/download/v0.1.0/FHVocalChopper.vst3.zip"
@@ -1552,6 +2002,11 @@
                          "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
                          "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
                          "assets":  [
+                                        {
+                                            "name":  "FHVocalStrip-Linux.vst3.zip",
+                                            "size":  6818447,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.1/FHVocalStrip-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
                                             "size":  5096596,
@@ -1570,6 +2025,11 @@
                          "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVocoder-Linux.vst3.zip",
+                                            "size":  6081269,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocoder/releases/download/v0.1.0/FHVocoder-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocoder.vst3.zip",
                                             "size":  4513314,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocoder/releases/download/v0.1.0/FHVocoder.vst3.zip"
@@ -1587,6 +2047,11 @@
                          "notes_en":  "- New look: FH Profi-Linie editor (scalable, light and dark, presets, A/B, undo)\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVoiceChanger-Linux.vst3.zip",
+                                            "size":  6058159,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-voice-changer/releases/download/v0.1.0/FHVoiceChanger-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVoiceChanger.vst3.zip",
                                             "size":  4494412,
                                             "url":  "https://github.com/Faderhaus-vst/fh-voice-changer/releases/download/v0.1.0/FHVoiceChanger.vst3.zip"
@@ -1603,6 +2068,16 @@
                          "notes":  "Farbmodule (Grain, Tone, Lo-Fi, Motion) als normale Module in der Kette; jedes Shuffle klingt gut dank Ketten-Rezepten, Sweet Spots und Klang-Check mit Neuwürfeln bei gleicher Lautstärke; Entfernen gilt bis zum nächsten Shuffle; gesperrte Module bleiben verschieb- und editierbar. Projekte älterer Versionen laden nicht kompatibel.",
                          "notes_en":  "- Colour modules in the chain: Grain, Tone, Lo-Fi and Motion are regular modules now - movable, removable, lockable and editable like every other module, with a type switch (24 colouring effects)\n- Every shuffle sounds good: each style draws from chain recipes (something that shapes, something that colours, movement, a room at the end) with sweet-spot ranges per style\n- Listening check on every shuffle: each candidate is rendered offline over a short drum and chord loop; chains that clip, run away, ring on, lose their bass or highs or jump in level are skipped and the next one is tried. Locked modules stay exactly as they are\n- Same loudness: chosen chains stay within what the auto-gain levels, so louder never wins by being louder\n- Removing a module lasts until the next shuffle; after that it can come back\n- Locked modules stay movable and editable; a shuffle keeps their place and values and reorders the rest\n- Note: projects and seeds from older versions do not load compatibly (new generator version 8)\n- Built and tested locally (351/351 test cases)",
                          "assets":  [
+                                        {
+                                            "name":  "FHShuffleFX-Linux.vst3.zip",
+                                            "size":  4849183,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.4.0/FHShuffleFX-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHShuffleFX-Standalone-Linux.zip",
+                                            "size":  4884078,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.4.0/FHShuffleFX-Standalone-Linux.zip"
+                                        },
                                         {
                                             "name":  "FHShuffleFX-Standalone.zip",
                                             "size":  3485836,
@@ -1626,6 +2101,11 @@
                          "notes_en":  "First release under Faderhaus.\n- New flat look, same as the Faderhaus app; settings open inside the window\n- Monitor via the Windows default device – default for new installs, follows changes in Windows\n- Monitoring is never sent to the output for other programs (no doubled voice in streams)\n- Release notes follow the app language\n- English and German, shared with Audio Splitter\n- Updates come from this public repository, without a token",
                          "assets":  [
                                         {
+                                            "name":  "VocalChain-Linux.zip",
+                                            "size":  6411500,
+                                            "url":  "https://github.com/Faderhaus-vst/vocal-chain/releases/download/v1.5.0/VocalChain-Linux.zip"
+                                        },
+                                        {
                                             "name":  "VocalChain.exe",
                                             "size":  11403776,
                                             "url":  "https://github.com/Faderhaus-vst/vocal-chain/releases/download/v1.5.0/VocalChain.exe"
@@ -1642,6 +2122,11 @@
                          "notes":  "Eigene Presets aus den alten Ordnern werden jetzt gefunden und übernommen.",
                          "notes_en":  "- Your own presets from the old folders are now found and moved over\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHVocalCompressor-Linux.vst3.zip",
+                                            "size":  4953402,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-compressor/releases/download/v1.1.1/FHVocalCompressor-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHVocalCompressor.vst3.zip",
                                             "size":  3685073,
@@ -1660,6 +2145,11 @@
                          "notes_en":  "- Your own presets from the old folders are now found and moved over\n- Built and tested locally",
                          "assets":  [
                                         {
+                                            "name":  "FHVocalDenoise-Linux.vst3.zip",
+                                            "size":  5997532,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-denoise/releases/download/v1.2.1/FHVocalDenoise-Linux.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocalDenoise.vst3.zip",
                                             "size":  4423614,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-denoise/releases/download/v1.2.1/FHVocalDenoise.vst3.zip"
@@ -1676,6 +2166,11 @@
                          "notes":  "Eigene Presets aus den alten Ordnern werden jetzt gefunden und übernommen.",
                          "notes_en":  "- Your own presets from the old folders are now found and moved over\n- Built and tested locally",
                          "assets":  [
+                                        {
+                                            "name":  "FHVocalLimiter-Linux.vst3.zip",
+                                            "size":  4937581,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-limiter/releases/download/v1.2.1/FHVocalLimiter-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHVocalLimiter.vst3.zip",
                                             "size":  3668252,
