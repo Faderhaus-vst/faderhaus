@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-24T14:06:38Z",
+    "generated":  "2026-12-24T14:10:29Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1347,6 +1347,11 @@
                          "notes":  "Neu ist Enthallen (Seite „Hall“): Es nimmt so viel wie möglich von dem Hall heraus, der schon im Klang steckt, bevor der Klang in den neuen Raum kommt. Den alten Raum lernt es in den ersten Sekunden von selbst.\n- Bei 0 % ist es aus und kostet keine Latenz. Eingeschaltet sind es etwa 45 ms, die der Host ausgleicht\n- Klänge, die lange ausklingen, zum Beispiel Klavier, Streicher und Becken, werden bei hohen Werten kürzer\n- Neues Speichern-Symbol neben den Preset-Pfeilen, auch mit Strg+S\n- „Mix sperren“ wirkt jetzt auch, wenn du ein Preset im Plugin lädst\n- Bestehende Projekte klingen wie vorher",
                          "notes_en":  "- New: De-Reverb (page \"Reverb\"). It removes as much as possible of the reverb already in the sound before the sound enters the new room. It learns the old room by itself within the first seconds\n- At 0 % it is off and adds no latency. Switched on it adds about 45 ms, which the host compensates for\n- Sounds that ring out for long, such as piano, strings and cymbals, get shorter at high settings\n- New save symbol next to the preset arrows, also with Ctrl+S\n- Lock Mix now also holds when you load a preset inside the plugin\n- Existing projects sound the same",
                          "assets":  [
+                                        {
+                                            "name":  "FHReverb4D-Linux.vst3.zip",
+                                            "size":  6387664,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.6.0/FHReverb4D-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHReverb4D.vst3.zip",
                                             "size":  5088276,
