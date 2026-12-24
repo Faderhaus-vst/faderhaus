@@ -2002,8 +2002,8 @@
     {
       "id": "pb-reverb-3d",
       "name": "FH Reverb 4D",
-      "description": "Räumlicher Hall in einem begehbaren 3D-Raum: Quelle und Hörer frei platzieren, Raumart, Form, Größe, Wände, Boden und Decke wählen; der Hall folgt dem Ort. Ohne Latenz.",
-      "description_en": "Spatial reverb in a 3D room you can walk through: place source and listener freely, choose room type, shape, size, walls, floor and ceiling; the reverb follows the position. Zero latency.",
+      "description": "Räumlicher Hall in einem begehbaren 3D-Raum: Quelle und Hörer frei platzieren, Raumart, Form, Größe, Wände, Boden und Decke wählen; der Hall folgt dem Ort. Enthallt den Klang auf Wunsch vorher. Ohne Latenz, solange Enthallen aus ist.",
+      "description_en": "Spatial reverb in a 3D room you can walk through: place source and listener freely, choose room type, shape, size, walls, floor and ceiling; the reverb follows the position. Can remove existing reverb from the sound first. Zero latency while De-Reverb is off.",
       "repo": "Faderhaus-vst/fh-reverb-4d",
       "category": "Delay & Hall",
       "collections": [
