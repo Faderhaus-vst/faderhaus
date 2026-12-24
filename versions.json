@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-24T13:13:35Z",
+    "generated":  "2026-12-24T13:19:30Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -127,6 +127,16 @@
                          "notes":  "Neuer sechster Modus Wavefold: Er faltet die Welle, statt sie abzuschneiden, für metallische, kaputte Drums, Synths und 808s. Fold bestimmt, wie stark gefaltet wird, Squash zieht alle Schläge auf fast denselben Pegel, Kick hält den Bass aus der Faltung heraus, und der Schalter wählt rund (Sine) oder kantiger (Tri). Dazu ein eigenes Gerät, eine mintgrüne Diner-Mikrowelle mit Chromrahmen, und sechs neue Presets: Backpapier, Popcorn, Alufolie, Kartoffelstampfer, Essigsäure und Rauchmelder. Projekte laden weiter. Wer „Mode“ automatisiert hat, muss die Automation nachziehen, weil es jetzt sechs statt fünf Stufen gibt. Neues Symbol für das Standalone-Programm.",
                          "notes_en":  "- New sixth mode: Wavefold. It folds the wave instead of clipping it, for metallic, broken-sounding drums, synths and 808s. *Fold* sets how hard it folds, *Squash* pulls every hit to nearly the same level, *Kick* keeps the low end out of the folding, and the switch picks a round (Sine) or edgier (Tri) fold\n- Its own device: a mint-green diner microwave with a chrome frame\n- Six new presets: Baking Paper, Popcorn, Tin Foil, Potato Masher, Vinegar and Smoke Alarm\n- Existing projects still load. If you automated \"Mode\", please redraw that automation: there are now six steps instead of five\n- New icon for the standalone app\n- Built and tested locally on Windows (99 of 99 DSP checks, no missing translation)",
                          "assets":  [
+                                        {
+                                            "name":  "FHMicrowave-Linux.vst3.zip",
+                                            "size":  5388599,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.3.0/FHMicrowave-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHMicrowave-Standalone-Linux.zip",
+                                            "size":  5423815,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.3.0/FHMicrowave-Standalone-Linux.zip"
+                                        },
                                         {
                                             "name":  "FHMicrowave-Standalone.zip",
                                             "size":  4123873,
