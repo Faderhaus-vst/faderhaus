@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-24T14:50:51Z",
+    "generated":  "2026-12-24T15:25:13Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -205,8 +205,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHBassControl2-Linux.vst3.zip",
-                                            "size":  6212810,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.2/FHBassControl2-Linux.vst3.zip"
+                                            "size":  6215534,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.3/FHBassControl2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHBassControl2.vst3.zip",
@@ -315,8 +315,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHClarity-Linux.vst3.zip",
-                                            "size":  6118466,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/download/v0.1.1/FHClarity-Linux.vst3.zip"
+                                            "size":  6121759,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/download/v0.1.2/FHClarity-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHClarity.vst3.zip",
@@ -359,8 +359,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHClipper2-Linux.vst3.zip",
-                                            "size":  6148006,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/download/v0.1.1/FHClipper2-Linux.vst3.zip"
+                                            "size":  6152837,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/download/v0.1.2/FHClipper2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHClipper2.vst3.zip",
@@ -425,8 +425,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHCompressor2-Linux.vst3.zip",
-                                            "size":  6131940,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.1/FHCompressor2-Linux.vst3.zip"
+                                            "size":  6136673,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.2/FHCompressor2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHCompressor2.vst3.zip",
@@ -447,8 +447,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHDe-Esser-Linux.vst3.zip",
-                                            "size":  6118627,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/download/v0.1.2/FHDe-Esser-Linux.vst3.zip"
+                                            "size":  6120457,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/download/v0.1.3/FHDe-Esser-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHDe-Esser.vst3.zip",
@@ -491,8 +491,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHDelay2-Linux.vst3.zip",
-                                            "size":  6148847,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/download/v1.1.1/FHDelay2-Linux.vst3.zip"
+                                            "size":  6153034,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/download/v1.1.2/FHDelay2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHDelay2.vst3.zip",
@@ -623,8 +623,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHEQ2-Linux.vst3.zip",
-                                            "size":  6173788,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/download/v1.1.2/FHEQ2-Linux.vst3.zip"
+                                            "size":  6175854,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/download/v1.1.3/FHEQ2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHEQ2.vst3.zip",
@@ -667,8 +667,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHFilter2-Linux.vst3.zip",
-                                            "size":  6204366,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/download/v0.1.1/FHFilter2-Linux.vst3.zip"
+                                            "size":  6208643,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/download/v0.1.2/FHFilter2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHFilter2.vst3.zip",
@@ -799,8 +799,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHGate2-Linux.vst3.zip",
-                                            "size":  6129828,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.1/FHGate2-Linux.vst3.zip"
+                                            "size":  6134949,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.2/FHGate2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHGate2.vst3.zip",
@@ -887,8 +887,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHKeyFinder-Linux.vst3.zip",
-                                            "size":  6166564,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.1/FHKeyFinder-Linux.vst3.zip"
+                                            "size":  6169702,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.2/FHKeyFinder-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHKeyFinder.vst3.zip",
@@ -909,8 +909,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHKickDuck-Linux.vst3.zip",
-                                            "size":  6172524,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.2/FHKickDuck-Linux.vst3.zip"
+                                            "size":  6173392,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.3/FHKickDuck-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHKickDuck.vst3.zip",
@@ -997,8 +997,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHLimiter2-Linux.vst3.zip",
-                                            "size":  6145127,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.1/FHLimiter2-Linux.vst3.zip"
+                                            "size":  6148375,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.2/FHLimiter2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHLimiter2.vst3.zip",
@@ -1041,8 +1041,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHMaster-Linux.vst3.zip",
-                                            "size":  7523251,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.1/FHMaster-Linux.vst3.zip"
+                                            "size":  7526434,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.2/FHMaster-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMaster.vst3.zip",
@@ -1063,8 +1063,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHMatchEQ-Linux.vst3.zip",
-                                            "size":  6132618,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/download/v0.1.2/FHMatchEQ-Linux.vst3.zip"
+                                            "size":  6134515,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/download/v0.1.3/FHMatchEQ-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMatchEQ.vst3.zip",
@@ -1085,8 +1085,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHMaximizer-Linux.vst3.zip",
-                                            "size":  6170835,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.2/FHMaximizer-Linux.vst3.zip"
+                                            "size":  6172494,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.3/FHMaximizer-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMaximizer.vst3.zip",
@@ -1129,8 +1129,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHMultiband-Linux.vst3.zip",
-                                            "size":  6181526,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.2/FHMultiband-Linux.vst3.zip"
+                                            "size":  6184129,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.3/FHMultiband-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMultiband.vst3.zip",
@@ -1261,8 +1261,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHRebalance-Linux.vst3.zip",
-                                            "size":  6120681,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.1/FHRebalance-Linux.vst3.zip"
+                                            "size":  6124183,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.2/FHRebalance-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHRebalance.vst3.zip",
@@ -1327,8 +1327,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHReverb2-Linux.vst3.zip",
-                                            "size":  6156708,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.1/FHReverb2-Linux.vst3.zip"
+                                            "size":  6161246,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.2/FHReverb2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHReverb2.vst3.zip",
@@ -1437,8 +1437,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHSaturation2-Linux.vst3.zip",
-                                            "size":  6139414,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.1/FHSaturation2-Linux.vst3.zip"
+                                            "size":  6142633,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.2/FHSaturation2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHSaturation2.vst3.zip",
@@ -1481,8 +1481,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHReverb3D-Linux.vst3.zip",
-                                            "size":  6138681,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.1/FHReverb3D-Linux.vst3.zip"
+                                            "size":  6141850,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.2/FHReverb3D-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHReverb3D.vst3.zip",
@@ -1503,8 +1503,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHSpectral-Linux.vst3.zip",
-                                            "size":  6145316,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/download/v0.1.2/FHSpectral-Linux.vst3.zip"
+                                            "size":  6147242,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/download/v0.1.3/FHSpectral-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHSpectral.vst3.zip",
@@ -1547,8 +1547,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHStabilizer-Linux.vst3.zip",
-                                            "size":  6138135,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/download/v0.1.1/FHStabilizer-Linux.vst3.zip"
+                                            "size":  6141206,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/download/v0.1.2/FHStabilizer-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHStabilizer.vst3.zip",
@@ -1569,8 +1569,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHStemEQ-Linux.vst3.zip",
-                                            "size":  6146737,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.2/FHStemEQ-Linux.vst3.zip"
+                                            "size":  6148287,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.3/FHStemEQ-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHStemEQ.vst3.zip",
@@ -1613,8 +1613,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHStereo2-Linux.vst3.zip",
-                                            "size":  6131588,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.1/FHStereo2-Linux.vst3.zip"
+                                            "size":  6136433,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.2/FHStereo2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHStereo2.vst3.zip",
@@ -1767,8 +1767,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHTransientShaper2-Linux.vst3.zip",
-                                            "size":  6128579,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/download/v0.1.1/FHTransientShaper2-Linux.vst3.zip"
+                                            "size":  6133432,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/download/v0.1.2/FHTransientShaper2-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHTransientShaper2.vst3.zip",
@@ -1789,8 +1789,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHTune-Linux.vst3.zip",
-                                            "size":  6124378,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.1/FHTune-Linux.vst3.zip"
+                                            "size":  6129838,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.2/FHTune-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHTune.vst3.zip",
@@ -2019,8 +2019,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHVocalStrip-Linux.vst3.zip",
-                                            "size":  6818447,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.1/FHVocalStrip-Linux.vst3.zip"
+                                            "size":  6824234,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.2/FHVocalStrip-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
