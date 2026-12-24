@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-24T14:10:29Z",
+    "generated":  "2026-12-24T14:50:51Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -196,12 +196,12 @@
                      {
                          "id":  "pb-bass-control-2",
                          "repo":  "Faderhaus-vst/fh-bass-control-2",
-                         "version":  "0.1.2",
-                         "tag":  "v0.1.2",
-                         "date":  "2026-12-23T14:57:31Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/tag/v0.1.2",
-                         "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde. Behoben: Das Fenster hat ständig alles neu gezeichnet und dadurch geruckelt, jetzt nur noch das, was sich bewegt.",
-                         "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second\n- Fixed: the window redrew everything all the time and stuttered; it now only redraws what moves",
+                         "version":  "0.1.3",
+                         "tag":  "v0.1.3",
+                         "date":  "2026-12-24T14:20:08Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/tag/v0.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHBassControl2-Linux.vst3.zip",
@@ -210,8 +210,8 @@
                                         },
                                         {
                                             "name":  "FHBassControl2.vst3.zip",
-                                            "size":  4622002,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.2/FHBassControl2.vst3.zip"
+                                            "size":  4623357,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.3/FHBassControl2.vst3.zip"
                                         }
                                     ]
                      },
@@ -306,12 +306,12 @@
                      {
                          "id":  "pb-clarity",
                          "repo":  "Faderhaus-vst/fh-clarity",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:44:37Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:35:25Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHClarity-Linux.vst3.zip",
@@ -320,8 +320,8 @@
                                         },
                                         {
                                             "name":  "FHClarity.vst3.zip",
-                                            "size":  4852831,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/download/v0.1.1/FHClarity.vst3.zip"
+                                            "size":  4853922,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/download/v0.1.2/FHClarity.vst3.zip"
                                         }
                                     ]
                      },
@@ -350,12 +350,12 @@
                      {
                          "id":  "pb-clipper-2",
                          "repo":  "Faderhaus-vst/fh-clipper-2",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:42:12Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:32:05Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHClipper2-Linux.vst3.zip",
@@ -364,8 +364,8 @@
                                         },
                                         {
                                             "name":  "FHClipper2.vst3.zip",
-                                            "size":  4884582,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/download/v0.1.1/FHClipper2.vst3.zip"
+                                            "size":  4886753,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/download/v0.1.2/FHClipper2.vst3.zip"
                                         }
                                     ]
                      },
@@ -416,12 +416,12 @@
                      {
                          "id":  "pb-compressor-2",
                          "repo":  "Faderhaus-vst/fh-compressor-2",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:41:17Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:35:49Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHCompressor2-Linux.vst3.zip",
@@ -430,20 +430,20 @@
                                         },
                                         {
                                             "name":  "FHCompressor2.vst3.zip",
-                                            "size":  4869358,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.1/FHCompressor2.vst3.zip"
+                                            "size":  4870140,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.2/FHCompressor2.vst3.zip"
                                         }
                                     ]
                      },
                      {
                          "id":  "pb-de-esser",
                          "repo":  "Faderhaus-vst/fh-de-esser",
-                         "version":  "0.1.2",
-                         "tag":  "v0.1.2",
-                         "date":  "2026-12-23T15:03:19Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/tag/v0.1.2",
-                         "notes":  "Weichere Klanganzeige: Der Pegelverlauf ist jetzt eine weiche Kurve, und die Balken im Spektrum bewegen sich flüssig mit bis zu 60 Bildern pro Sekunde.",
-                         "notes_en":  "- Smoother display: the level history is now a soft curve, and the spectrum bars move fluidly at up to 60 frames per second",
+                         "version":  "0.1.3",
+                         "tag":  "v0.1.3",
+                         "date":  "2026-12-24T14:31:46Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/tag/v0.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHDe-Esser-Linux.vst3.zip",
@@ -452,8 +452,8 @@
                                         },
                                         {
                                             "name":  "FHDe-Esser.vst3.zip",
-                                            "size":  4852392,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/download/v0.1.2/FHDe-Esser.vst3.zip"
+                                            "size":  4853513,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/download/v0.1.3/FHDe-Esser.vst3.zip"
                                         }
                                     ]
                      },
@@ -482,12 +482,12 @@
                      {
                          "id":  "pb-delay-2",
                          "repo":  "Faderhaus-vst/fh-delay-2",
-                         "version":  "1.1.1",
-                         "tag":  "v1.1.1",
-                         "date":  "2026-12-22T13:42:28Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/tag/v1.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "1.1.2",
+                         "tag":  "v1.1.2",
+                         "date":  "2026-12-24T14:29:43Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/tag/v1.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHDelay2-Linux.vst3.zip",
@@ -496,8 +496,8 @@
                                         },
                                         {
                                             "name":  "FHDelay2.vst3.zip",
-                                            "size":  4883677,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/download/v1.1.1/FHDelay2.vst3.zip"
+                                            "size":  4885680,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/download/v1.1.2/FHDelay2.vst3.zip"
                                         }
                                     ]
                      },
@@ -614,12 +614,12 @@
                      {
                          "id":  "pb-eq-2",
                          "repo":  "Faderhaus-vst/fh-eq-2",
-                         "version":  "1.1.2",
-                         "tag":  "v1.1.2",
-                         "date":  "2026-12-23T15:03:00Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/tag/v1.1.2",
-                         "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
-                         "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
+                         "version":  "1.1.3",
+                         "tag":  "v1.1.3",
+                         "date":  "2026-12-24T14:28:18Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/tag/v1.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHEQ2-Linux.vst3.zip",
@@ -628,8 +628,8 @@
                                         },
                                         {
                                             "name":  "FHEQ2.vst3.zip",
-                                            "size":  4922230,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/download/v1.1.2/FHEQ2.vst3.zip"
+                                            "size":  4922932,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/download/v1.1.3/FHEQ2.vst3.zip"
                                         }
                                     ]
                      },
@@ -658,12 +658,12 @@
                      {
                          "id":  "pb-filter-2",
                          "repo":  "Faderhaus-vst/fh-filter-2",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:53:22Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:34:41Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHFilter2-Linux.vst3.zip",
@@ -672,8 +672,8 @@
                                         },
                                         {
                                             "name":  "FHFilter2.vst3.zip",
-                                            "size":  4937623,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/download/v0.1.1/FHFilter2.vst3.zip"
+                                            "size":  4938763,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/download/v0.1.2/FHFilter2.vst3.zip"
                                         }
                                     ]
                      },
@@ -790,12 +790,12 @@
                      {
                          "id":  "pb-gate-2",
                          "repo":  "Faderhaus-vst/fh-gate-2",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:40:32Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:32:22Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHGate2-Linux.vst3.zip",
@@ -804,8 +804,8 @@
                                         },
                                         {
                                             "name":  "FHGate2.vst3.zip",
-                                            "size":  4864237,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.1/FHGate2.vst3.zip"
+                                            "size":  4866306,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.2/FHGate2.vst3.zip"
                                         }
                                     ]
                      },
@@ -878,12 +878,12 @@
                      {
                          "id":  "pb-key-finder",
                          "repo":  "Faderhaus-vst/fh-key-finder",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T14:25:52Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:31:25Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHKeyFinder-Linux.vst3.zip",
@@ -892,20 +892,20 @@
                                         },
                                         {
                                             "name":  "FHKeyFinder.vst3.zip",
-                                            "size":  4581119,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.1/FHKeyFinder.vst3.zip"
+                                            "size":  4894508,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.2/FHKeyFinder.vst3.zip"
                                         }
                                     ]
                      },
                      {
                          "id":  "pb-kick-duck",
                          "repo":  "Faderhaus-vst/fh-kick-duck",
-                         "version":  "0.2.2",
-                         "tag":  "v0.2.2",
-                         "date":  "2026-12-23T15:04:46Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/tag/v0.2.2",
-                         "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
-                         "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
+                         "version":  "0.2.3",
+                         "tag":  "v0.2.3",
+                         "date":  "2026-12-24T14:29:10Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/tag/v0.2.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHKickDuck-Linux.vst3.zip",
@@ -914,8 +914,8 @@
                                         },
                                         {
                                             "name":  "FHKickDuck.vst3.zip",
-                                            "size":  4903891,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.2/FHKickDuck.vst3.zip"
+                                            "size":  4905300,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.3/FHKickDuck.vst3.zip"
                                         }
                                     ]
                      },
@@ -988,12 +988,12 @@
                      {
                          "id":  "pb-limiter-2",
                          "repo":  "Faderhaus-vst/fh-limiter-2",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:42:58Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:36:25Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHLimiter2-Linux.vst3.zip",
@@ -1002,8 +1002,8 @@
                                         },
                                         {
                                             "name":  "FHLimiter2.vst3.zip",
-                                            "size":  4876216,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.1/FHLimiter2.vst3.zip"
+                                            "size":  4877353,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.2/FHLimiter2.vst3.zip"
                                         }
                                     ]
                      },
@@ -1032,12 +1032,12 @@
                      {
                          "id":  "pb-master",
                          "repo":  "Faderhaus-vst/fh-master",
-                         "version":  "0.2.1",
-                         "tag":  "v0.2.1",
-                         "date":  "2026-12-22T17:07:37Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.2.2",
+                         "tag":  "v0.2.2",
+                         "date":  "2026-12-24T14:23:26Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHMaster-Linux.vst3.zip",
@@ -1046,20 +1046,20 @@
                                         },
                                         {
                                             "name":  "FHMaster.vst3.zip",
-                                            "size":  5706636,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.1/FHMaster.vst3.zip"
+                                            "size":  5711113,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.2/FHMaster.vst3.zip"
                                         }
                                     ]
                      },
                      {
                          "id":  "pb-match-eq",
                          "repo":  "Faderhaus-vst/fh-match-eq",
-                         "version":  "0.1.2",
-                         "tag":  "v0.1.2",
-                         "date":  "2026-12-23T15:00:46Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/tag/v0.1.2",
-                         "notes":  "Weichere Klanganzeige: Spektren und Korrektur werden jetzt als weiche Kurven gezeichnet.",
-                         "notes_en":  "- Smoother display: spectra and correction are now drawn as soft curves",
+                         "version":  "0.1.3",
+                         "tag":  "v0.1.3",
+                         "date":  "2026-12-24T14:35:02Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/tag/v0.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHMatchEQ-Linux.vst3.zip",
@@ -1068,20 +1068,20 @@
                                         },
                                         {
                                             "name":  "FHMatchEQ.vst3.zip",
-                                            "size":  4867036,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/download/v0.1.2/FHMatchEQ.vst3.zip"
+                                            "size":  4868642,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/download/v0.1.3/FHMatchEQ.vst3.zip"
                                         }
                                     ]
                      },
                      {
                          "id":  "pb-maximizer",
                          "repo":  "Faderhaus-vst/fh-maximizer",
-                         "version":  "0.1.2",
-                         "tag":  "v0.1.2",
-                         "date":  "2026-12-23T15:07:33Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/tag/v0.1.2",
-                         "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde. Auch der Verlauf der Absenkung ist weich.",
-                         "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second\n- The gain reduction history is drawn as a soft curve too",
+                         "version":  "0.1.3",
+                         "tag":  "v0.1.3",
+                         "date":  "2026-12-24T14:38:06Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/tag/v0.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHMaximizer-Linux.vst3.zip",
@@ -1090,8 +1090,8 @@
                                         },
                                         {
                                             "name":  "FHMaximizer.vst3.zip",
-                                            "size":  4899391,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.2/FHMaximizer.vst3.zip"
+                                            "size":  4900577,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.3/FHMaximizer.vst3.zip"
                                         }
                                     ]
                      },
@@ -1120,12 +1120,12 @@
                      {
                          "id":  "pb-multiband",
                          "repo":  "Faderhaus-vst/fh-multiband",
-                         "version":  "0.1.2",
-                         "tag":  "v0.1.2",
-                         "date":  "2026-12-23T15:06:08Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/tag/v0.1.2",
-                         "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
-                         "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
+                         "version":  "0.1.3",
+                         "tag":  "v0.1.3",
+                         "date":  "2026-12-24T14:44:01Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/tag/v0.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHMultiband-Linux.vst3.zip",
@@ -1134,8 +1134,8 @@
                                         },
                                         {
                                             "name":  "FHMultiband.vst3.zip",
-                                            "size":  4915660,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.2/FHMultiband.vst3.zip"
+                                            "size":  4917556,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.3/FHMultiband.vst3.zip"
                                         }
                                     ]
                      },
@@ -1252,12 +1252,12 @@
                      {
                          "id":  "pb-rebalance",
                          "repo":  "Faderhaus-vst/fh-rebalance",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:41:00Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:39:39Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHRebalance-Linux.vst3.zip",
@@ -1266,8 +1266,8 @@
                                         },
                                         {
                                             "name":  "FHRebalance.vst3.zip",
-                                            "size":  4853185,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.1/FHRebalance.vst3.zip"
+                                            "size":  4853989,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.2/FHRebalance.vst3.zip"
                                         }
                                     ]
                      },
@@ -1318,12 +1318,12 @@
                      {
                          "id":  "pb-reverb-2",
                          "repo":  "Faderhaus-vst/fh-reverb-2",
-                         "version":  "1.1.1",
-                         "tag":  "v1.1.1",
-                         "date":  "2026-12-22T13:42:04Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/tag/v1.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "1.1.2",
+                         "tag":  "v1.1.2",
+                         "date":  "2026-12-24T14:46:32Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/tag/v1.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHReverb2-Linux.vst3.zip",
@@ -1332,8 +1332,8 @@
                                         },
                                         {
                                             "name":  "FHReverb2.vst3.zip",
-                                            "size":  4889574,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.1/FHReverb2.vst3.zip"
+                                            "size":  4891197,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.2/FHReverb2.vst3.zip"
                                         }
                                     ]
                      },
@@ -1428,12 +1428,12 @@
                      {
                          "id":  "pb-saturation-2",
                          "repo":  "Faderhaus-vst/fh-saturation-2",
-                         "version":  "1.1.1",
-                         "tag":  "v1.1.1",
-                         "date":  "2026-12-22T13:44:03Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/tag/v1.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "1.1.2",
+                         "tag":  "v1.1.2",
+                         "date":  "2026-12-24T14:45:33Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/tag/v1.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHSaturation2-Linux.vst3.zip",
@@ -1442,8 +1442,8 @@
                                         },
                                         {
                                             "name":  "FHSaturation2.vst3.zip",
-                                            "size":  4872447,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.1/FHSaturation2.vst3.zip"
+                                            "size":  4873540,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.2/FHSaturation2.vst3.zip"
                                         }
                                     ]
                      },
@@ -1472,12 +1472,12 @@
                      {
                          "id":  "pb-space",
                          "repo":  "Faderhaus-vst/fh-reverb-3d",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:42:12Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:43:10Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHReverb3D-Linux.vst3.zip",
@@ -1486,20 +1486,20 @@
                                         },
                                         {
                                             "name":  "FHReverb3D.vst3.zip",
-                                            "size":  4874239,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.1/FHReverb3D.vst3.zip"
+                                            "size":  4874727,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.2/FHReverb3D.vst3.zip"
                                         }
                                     ]
                      },
                      {
                          "id":  "pb-spectral",
                          "repo":  "Faderhaus-vst/fh-spectral",
-                         "version":  "0.1.2",
-                         "tag":  "v0.1.2",
-                         "date":  "2026-12-23T15:02:35Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/tag/v0.1.2",
-                         "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
-                         "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
+                         "version":  "0.1.3",
+                         "tag":  "v0.1.3",
+                         "date":  "2026-12-24T14:41:56Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/tag/v0.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHSpectral-Linux.vst3.zip",
@@ -1508,8 +1508,8 @@
                                         },
                                         {
                                             "name":  "FHSpectral.vst3.zip",
-                                            "size":  4879327,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/download/v0.1.2/FHSpectral.vst3.zip"
+                                            "size":  4880506,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/download/v0.1.3/FHSpectral.vst3.zip"
                                         }
                                     ]
                      },
@@ -1538,12 +1538,12 @@
                      {
                          "id":  "pb-stabilizer",
                          "repo":  "Faderhaus-vst/fh-stabilizer",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:46:47Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:43:35Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHStabilizer-Linux.vst3.zip",
@@ -1552,20 +1552,20 @@
                                         },
                                         {
                                             "name":  "FHStabilizer.vst3.zip",
-                                            "size":  4873062,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/download/v0.1.1/FHStabilizer.vst3.zip"
+                                            "size":  4873609,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/download/v0.1.2/FHStabilizer.vst3.zip"
                                         }
                                     ]
                      },
                      {
                          "id":  "pb-stem-eq",
                          "repo":  "Faderhaus-vst/fh-stem-eq",
-                         "version":  "0.1.2",
-                         "tag":  "v0.1.2",
-                         "date":  "2026-12-23T15:05:02Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/tag/v0.1.2",
-                         "notes":  "Weichere Klanganzeige: Das Spektrum ist jetzt eine weiche Kurve statt einer eckigen Linie und bewegt sich flüssig mit bis zu 60 Bildern pro Sekunde.",
-                         "notes_en":  "- Smoother spectrum: the sound display is now a soft curve instead of a jagged line and moves fluidly at up to 60 frames per second",
+                         "version":  "0.1.3",
+                         "tag":  "v0.1.3",
+                         "date":  "2026-12-24T14:46:16Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/tag/v0.1.3",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHStemEQ-Linux.vst3.zip",
@@ -1574,8 +1574,8 @@
                                         },
                                         {
                                             "name":  "FHStemEQ.vst3.zip",
-                                            "size":  4881582,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.2/FHStemEQ.vst3.zip"
+                                            "size":  4883589,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.3/FHStemEQ.vst3.zip"
                                         }
                                     ]
                      },
@@ -1604,12 +1604,12 @@
                      {
                          "id":  "pb-stereo-2",
                          "repo":  "Faderhaus-vst/fh-stereo-2",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:47:33Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:46:10Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHStereo2-Linux.vst3.zip",
@@ -1618,8 +1618,8 @@
                                         },
                                         {
                                             "name":  "FHStereo2.vst3.zip",
-                                            "size":  4862982,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.1/FHStereo2.vst3.zip"
+                                            "size":  4864664,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.2/FHStereo2.vst3.zip"
                                         }
                                     ]
                      },
@@ -1758,12 +1758,12 @@
                      {
                          "id":  "pb-transient-shaper-2",
                          "repo":  "Faderhaus-vst/fh-transient-shaper-2",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:55:10Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:42:25Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
                          "assets":  [
                                         {
                                             "name":  "FHTransientShaper2-Linux.vst3.zip",
@@ -1772,20 +1772,20 @@
                                         },
                                         {
                                             "name":  "FHTransientShaper2.vst3.zip",
-                                            "size":  4864711,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/download/v0.1.1/FHTransientShaper2.vst3.zip"
+                                            "size":  4866358,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/download/v0.1.2/FHTransientShaper2.vst3.zip"
                                         }
                                     ]
                      },
                      {
                          "id":  "pb-tune",
                          "repo":  "Faderhaus-vst/fh-tune",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-22T13:56:08Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/tag/v0.1.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-24T14:31:10Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/tag/v0.1.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets. Die Tonhöhenkorrektur klingt jetzt flüssig: kein Stolpern und keine Aussetzer mehr, die natürliche Bewegung der Stimme bleibt erhalten.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets\n- Smoother pitch correction: no more stuttering or dropouts, the natural movement of the voice is kept",
                          "assets":  [
                                         {
                                             "name":  "FHTune-Linux.vst3.zip",
@@ -1794,8 +1794,8 @@
                                         },
                                         {
                                             "name":  "FHTune.vst3.zip",
-                                            "size":  4858130,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.1/FHTune.vst3.zip"
+                                            "size":  4863301,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.2/FHTune.vst3.zip"
                                         }
                                     ]
                      },
@@ -2010,12 +2010,12 @@
                      {
                          "id":  "pb-vocal-strip",
                          "repo":  "Faderhaus-vst/fh-vocal-strip",
-                         "version":  "1.0.1",
-                         "tag":  "v1.0.1",
-                         "date":  "2026-12-22T17:07:11Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.1",
-                         "notes":  "Behoben: Die obere Zeile verrutscht nicht mehr, wenn die Latenzanzeige länger wird (zum Beispiel ab 10 ms).",
-                         "notes_en":  "- Fixed: the top bar no longer shifts when the latency display gets longer (for example 10 ms and more)",
+                         "version":  "1.0.2",
+                         "tag":  "v1.0.2",
+                         "date":  "2026-12-24T14:20:23Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.2",
+                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets. Das eingebaute FH-Tune-Modul hat die flüssigere Tonhöhenkorrektur aus FH Tune 0.1.2: kein Stolpern und keine Aussetzer mehr.",
+                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets\n- The built-in FH Tune module has the smoother pitch correction of FH Tune 0.1.2: no more stuttering or dropouts",
                          "assets":  [
                                         {
                                             "name":  "FHVocalStrip-Linux.vst3.zip",
@@ -2024,8 +2024,8 @@
                                         },
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
-                                            "size":  5096596,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.1/FHVocalStrip.vst3.zip"
+                                            "size":  5097733,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.2/FHVocalStrip.vst3.zip"
                                         }
                                     ]
                      },
