@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T01:33:28Z",
+    "generated":  "2026-12-25T01:42:30Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1129,8 +1129,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHMaster-Linux.vst3.zip",
-                                            "size":  7548715,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.3/FHMaster-Linux.vst3.zip"
+                                            "size":  7564654,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMaster.vst3.zip",
@@ -2107,8 +2107,8 @@
                          "assets":  [
                                         {
                                             "name":  "FHVocalStrip-Linux.vst3.zip",
-                                            "size":  6828976,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.3/FHVocalStrip-Linux.vst3.zip"
+                                            "size":  6843472,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.4/FHVocalStrip-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
