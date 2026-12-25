@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T00:59:54Z",
+    "generated":  "2026-12-25T01:17:19Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -850,6 +850,28 @@
                                             "name":  "FHGate2.vst3.zip",
                                             "size":  4866306,
                                             "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.2/FHGate2.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-geode",
+                         "repo":  "Faderhaus-vst/fh-geode",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-25T01:16:24Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-geode/releases/tag/v0.1.0",
+                         "notes":  "Erste Version: ein Resonator, der jeden Klang auf einen Akkord oder eine Skala stimmt, für Windows und Linux.\n- 21 Akkorde und Skalen, oder die Noten per MIDI spielen, Key Link mit FH Key Finder\n- Oktave, Spread, Attack und Decay: von kurz gezupft bis zu 10 s langem Anschwellen\n- Arp: aufwärts, zufällig oder ganzer Akkord, frei oder im Takt des Songs\n- Obertöne: Abstand, Drift und Shift; Motion lässt sie pulsieren\n- Filter mit Low, High, Q und Tilt, Scoop macht Platz für die Akkordtöne\n- 13 Presets, Latenz 0, heller und dunkler Look",
+                         "notes_en":  "First release: a resonator that tunes any sound to a chord or scale, for Windows and Linux.\n- 21 chords and scales, or play the notes over MIDI, Key Link with FH Key Finder\n- Octave, Spread, Attack and Decay: from short plucks to swells of up to 10 s\n- Arp: up, random or whole chord, free or in sync with the song\n- Overtones: Spacing, Drift and Shift; Motion lets them pulse\n- Filter with Low, High, Q and Tilt, Scoop makes room for the chord notes\n- 13 presets, zero latency, light and dark look",
+                         "assets":  [
+                                        {
+                                            "name":  "FHGeode-Linux.vst3.zip",
+                                            "size":  3675188,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-geode/releases/download/v0.1.0/FHGeode-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHGeode.vst3.zip",
+                                            "size":  4859433,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-geode/releases/download/v0.1.0/FHGeode.vst3.zip"
                                         }
                                     ]
                      },
