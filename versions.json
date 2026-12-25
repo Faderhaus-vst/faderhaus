@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T15:04:25Z",
+    "generated":  "2026-12-25T15:53:27Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -16,6 +16,11 @@
                                             "name":  "AudioSplitter-Linux.zip",
                                             "size":  5753818,
                                             "url":  "https://github.com/Faderhaus-vst/audio-splitter/releases/download/v1.2.0/AudioSplitter-Linux.zip"
+                                        },
+                                        {
+                                            "name":  "AudioSplitter-Mac.zip",
+                                            "size":  10345734,
+                                            "url":  "https://github.com/Faderhaus-vst/audio-splitter/releases/download/v1.2.0/AudioSplitter-Mac.zip"
                                         },
                                         {
                                             "name":  "AudioSplitter.exe",
@@ -72,6 +77,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/download/v0.1.0/FHHypeFX-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHHypeFX-Mac.vst3.zip",
+                                            "size":  10016570,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/download/v0.1.0/FHHypeFX-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHHypeFX.vst3.zip",
                                             "size":  4877250,
                                             "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/download/v0.1.0/FHHypeFX.vst3.zip"
@@ -92,6 +102,11 @@
                                             "name":  "FHOszillo-Linux.vst3.zip",
                                             "size":  6412771,
                                             "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.1/FHOszillo-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHOszillo-Mac.vst3.zip",
+                                            "size":  10624137,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.1/FHOszillo-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHOszillo.vst3.zip",
@@ -116,6 +131,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-sampler/releases/download/v1.0.0/FHSampler-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHSampler-Mac.vst3.zip",
+                                            "size":  10771710,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-sampler/releases/download/v1.0.0/FHSampler-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHSampler.vst3.zip",
                                             "size":  5320096,
                                             "url":  "https://github.com/Faderhaus-vst/fh-sampler/releases/download/v1.0.0/FHSampler.vst3.zip"
@@ -138,6 +158,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.0/FHSnapshot-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHSnapshot-Mac.vst3.zip",
+                                            "size":  10531392,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.0/FHSnapshot-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHSnapshot.vst3.zip",
                                             "size":  5123726,
                                             "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.0/FHSnapshot.vst3.zip"
@@ -154,6 +179,11 @@
                          "notes":  "- Vergleicht dein FL Studio mit der neuesten Version von Image-Line und zeigt beide an\n- Ein Klick: alte Installer löschen (oder aufheben), neuen laden, installieren; der Installer bleibt liegen\n- Installation ohne Klicks (optional), Reparieren, andere Version installieren\n- Sample Packs wie in Faderhaus; Speicherort, Design und Sprache werden mit Faderhaus abgeglichen\n- Optional beim Windows-Start prüfen: schließt sich wieder ganz, wenn FL Studio aktuell ist\n- Lädt nur den offiziellen, signierten Installer von image-line.com",
                          "notes_en":  "First release.\n- Checks your FL Studio against the latest version from Image-Line and shows both\n- One click: delete (or keep) old installers, download the new one, install it; the installer is kept\n- Install without clicks (optional), repair the installed version, install another version\n- Sample Packs, the same library as in Faderhaus; location, design and language are synced with Faderhaus\n- Optional check when Windows starts: closes completely again if FL Studio is up to date\n- Downloads only the official, signed installer from image-line.com",
                          "assets":  [
+                                        {
+                                            "name":  "FHFLUpdater-Mac.zip",
+                                            "size":  11304707,
+                                            "url":  "https://github.com/Faderhaus-vst/fl-updater/releases/download/v1.0.0/FHFLUpdater-Mac.zip"
+                                        },
                                         {
                                             "name":  "FHFLUpdater.exe",
                                             "size":  11275776,
@@ -175,6 +205,11 @@
                                             "name":  "CritterBand-Standalone-Linux.zip",
                                             "size":  6684052,
                                             "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.1/CritterBand-Standalone-Linux.zip"
+                                        },
+                                        {
+                                            "name":  "CritterBand-Standalone-Mac.zip",
+                                            "size":  10870916,
+                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.1/CritterBand-Standalone-Mac.zip"
                                         },
                                         {
                                             "name":  "CritterBand-Standalone.zip",
@@ -199,9 +234,19 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.3.0/FHMicrowave-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHMicrowave-Mac.vst3.zip",
+                                            "size":  9194991,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.3.0/FHMicrowave-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHMicrowave-Standalone-Linux.zip",
                                             "size":  5423815,
                                             "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.3.0/FHMicrowave-Standalone-Linux.zip"
+                                        },
+                                        {
+                                            "name":  "FHMicrowave-Standalone-Mac.zip",
+                                            "size":  9231428,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-microwave/releases/download/v1.3.0/FHMicrowave-Standalone-Mac.zip"
                                         },
                                         {
                                             "name":  "FHMicrowave-Standalone.zip",
@@ -231,6 +276,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-gate/releases/download/v1.1.1/FHVocalGate-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHVocalGate-Mac.vst3.zip",
+                                            "size":  7946368,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-gate/releases/download/v1.1.1/FHVocalGate-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocalGate.vst3.zip",
                                             "size":  3687167,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-gate/releases/download/v1.1.1/FHVocalGate.vst3.zip"
@@ -251,6 +301,11 @@
                                             "name":  "FHBassControl-Linux.vst3.zip",
                                             "size":  6025501,
                                             "url":  "https://github.com/Faderhaus-vst/fh-bass-control/releases/download/v0.1.0/FHBassControl-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHBassControl-Mac.vst3.zip",
+                                            "size":  9851214,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control/releases/download/v0.1.0/FHBassControl-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHBassControl.vst3.zip",
@@ -275,6 +330,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.3/FHBassControl2-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHBassControl2-Mac.vst3.zip",
+                                            "size":  10124456,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.3/FHBassControl2-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHBassControl2.vst3.zip",
                                             "size":  4623357,
                                             "url":  "https://github.com/Faderhaus-vst/fh-bass-control-2/releases/download/v0.1.3/FHBassControl2.vst3.zip"
@@ -295,6 +355,11 @@
                                             "name":  "FHBitcrush-Linux.vst3.zip",
                                             "size":  6021408,
                                             "url":  "https://github.com/Faderhaus-vst/fh-bitcrush/releases/download/v1.1.0/FHBitcrush-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHBitcrush-Mac.vst3.zip",
+                                            "size":  9849208,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-bitcrush/releases/download/v1.1.0/FHBitcrush-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHBitcrush.vst3.zip",
@@ -319,6 +384,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-boom/releases/download/v0.1.0/FHBoom-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHBoom-Mac.vst3.zip",
+                                            "size":  10958914,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-boom/releases/download/v0.1.0/FHBoom-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHBoom.vst3.zip",
                                             "size":  5010031,
                                             "url":  "https://github.com/Faderhaus-vst/fh-boom/releases/download/v0.1.0/FHBoom.vst3.zip"
@@ -339,6 +409,11 @@
                                             "name":  "FHChannelMixer-Linux.vst3.zip",
                                             "size":  6010468,
                                             "url":  "https://github.com/Faderhaus-vst/fh-channel-mixer/releases/download/v1.1.0/FHChannelMixer-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHChannelMixer-Mac.vst3.zip",
+                                            "size":  9829362,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-channel-mixer/releases/download/v1.1.0/FHChannelMixer-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHChannelMixer.vst3.zip",
@@ -363,6 +438,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-chorus/releases/download/v1.1.0/FHChorus-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHChorus-Mac.vst3.zip",
+                                            "size":  9843710,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-chorus/releases/download/v1.1.0/FHChorus-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHChorus.vst3.zip",
                                             "size":  4457153,
                                             "url":  "https://github.com/Faderhaus-vst/fh-chorus/releases/download/v1.1.0/FHChorus.vst3.zip"
@@ -383,6 +463,11 @@
                                             "name":  "FHClarity-Linux.vst3.zip",
                                             "size":  6121759,
                                             "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/download/v0.1.2/FHClarity-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHClarity-Mac.vst3.zip",
+                                            "size":  9973958,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clarity/releases/download/v0.1.2/FHClarity-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHClarity.vst3.zip",
@@ -407,6 +492,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-clipper/releases/download/v1.0.0/FHClipper-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHClipper-Mac.vst3.zip",
+                                            "size":  9850886,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper/releases/download/v1.0.0/FHClipper-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHClipper.vst3.zip",
                                             "size":  4470007,
                                             "url":  "https://github.com/Faderhaus-vst/fh-clipper/releases/download/v1.0.0/FHClipper.vst3.zip"
@@ -427,6 +517,11 @@
                                             "name":  "FHClipper2-Linux.vst3.zip",
                                             "size":  6152837,
                                             "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/download/v0.1.2/FHClipper2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHClipper2-Mac.vst3.zip",
+                                            "size":  10035665,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-clipper-2/releases/download/v0.1.2/FHClipper2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHClipper2.vst3.zip",
@@ -451,6 +546,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-comb-filter/releases/download/v1.1.0/FHCombFilter-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHCombFilter-Mac.vst3.zip",
+                                            "size":  9850731,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-comb-filter/releases/download/v1.1.0/FHCombFilter-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHCombFilter.vst3.zip",
                                             "size":  4461012,
                                             "url":  "https://github.com/Faderhaus-vst/fh-comb-filter/releases/download/v1.1.0/FHCombFilter.vst3.zip"
@@ -471,6 +571,11 @@
                                             "name":  "FHCompressor-Linux.vst3.zip",
                                             "size":  6028999,
                                             "url":  "https://github.com/Faderhaus-vst/fh-compressor/releases/download/v1.1.0/FHCompressor-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHCompressor-Mac.vst3.zip",
+                                            "size":  9868987,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor/releases/download/v1.1.0/FHCompressor-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHCompressor.vst3.zip",
@@ -495,6 +600,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.2/FHCompressor2-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHCompressor2-Mac.vst3.zip",
+                                            "size":  9995604,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.2/FHCompressor2-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHCompressor2.vst3.zip",
                                             "size":  4870140,
                                             "url":  "https://github.com/Faderhaus-vst/fh-compressor-2/releases/download/v0.1.2/FHCompressor2.vst3.zip"
@@ -515,6 +625,11 @@
                                             "name":  "FHDe-Esser-Linux.vst3.zip",
                                             "size":  6120457,
                                             "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/download/v0.1.3/FHDe-Esser-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHDe-Esser-Mac.vst3.zip",
+                                            "size":  9972427,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-de-esser/releases/download/v0.1.3/FHDe-Esser-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHDe-Esser.vst3.zip",
@@ -539,6 +654,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-delay/releases/download/v1.1.0/FHDelay-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHDelay-Mac.vst3.zip",
+                                            "size":  9851273,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-delay/releases/download/v1.1.0/FHDelay-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHDelay.vst3.zip",
                                             "size":  4460997,
                                             "url":  "https://github.com/Faderhaus-vst/fh-delay/releases/download/v1.1.0/FHDelay.vst3.zip"
@@ -559,6 +679,11 @@
                                             "name":  "FHDelay2-Linux.vst3.zip",
                                             "size":  6153034,
                                             "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/download/v1.1.2/FHDelay2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHDelay2-Mac.vst3.zip",
+                                            "size":  10030562,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-delay-2/releases/download/v1.1.2/FHDelay2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHDelay2.vst3.zip",
@@ -583,6 +708,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-distortion/releases/download/v1.1.0/FHDistortion-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHDistortion-Mac.vst3.zip",
+                                            "size":  9849555,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-distortion/releases/download/v1.1.0/FHDistortion-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHDistortion.vst3.zip",
                                             "size":  4459622,
                                             "url":  "https://github.com/Faderhaus-vst/fh-distortion/releases/download/v1.1.0/FHDistortion.vst3.zip"
@@ -603,6 +733,11 @@
                                             "name":  "FHDualDelay-Linux.vst3.zip",
                                             "size":  6025536,
                                             "url":  "https://github.com/Faderhaus-vst/fh-dual-delay/releases/download/v1.1.0/FHDualDelay-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHDualDelay-Mac.vst3.zip",
+                                            "size":  9852521,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-dual-delay/releases/download/v1.1.0/FHDualDelay-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHDualDelay.vst3.zip",
@@ -627,6 +762,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-dynamics/releases/download/v1.0.0/FHDynamics-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHDynamics-Mac.vst3.zip",
+                                            "size":  9876845,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-dynamics/releases/download/v1.0.0/FHDynamics-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHDynamics.vst3.zip",
                                             "size":  4472716,
                                             "url":  "https://github.com/Faderhaus-vst/fh-dynamics/releases/download/v1.0.0/FHDynamics.vst3.zip"
@@ -647,6 +787,11 @@
                                             "name":  "FHEnsemble-Linux.vst3.zip",
                                             "size":  6025024,
                                             "url":  "https://github.com/Faderhaus-vst/fh-ensemble/releases/download/v1.1.0/FHEnsemble-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHEnsemble-Mac.vst3.zip",
+                                            "size":  9852634,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble/releases/download/v1.1.0/FHEnsemble-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHEnsemble.vst3.zip",
@@ -671,6 +816,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-eq/releases/download/v1.1.0/FHEQ-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHEQ-Mac.vst3.zip",
+                                            "size":  9852953,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-eq/releases/download/v1.1.0/FHEQ-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHEQ.vst3.zip",
                                             "size":  4459389,
                                             "url":  "https://github.com/Faderhaus-vst/fh-eq/releases/download/v1.1.0/FHEQ.vst3.zip"
@@ -691,6 +841,11 @@
                                             "name":  "FHEQ2-Linux.vst3.zip",
                                             "size":  6193804,
                                             "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/download/v1.2.0/FHEQ2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHEQ2-Mac.vst3.zip",
+                                            "size":  10088207,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-eq-2/releases/download/v1.2.0/FHEQ2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHEQ2.vst3.zip",
@@ -715,6 +870,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-filter/releases/download/v1.1.0/FHFilter-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHFilter-Mac.vst3.zip",
+                                            "size":  9852941,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-filter/releases/download/v1.1.0/FHFilter-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHFilter.vst3.zip",
                                             "size":  4461788,
                                             "url":  "https://github.com/Faderhaus-vst/fh-filter/releases/download/v1.1.0/FHFilter.vst3.zip"
@@ -735,6 +895,11 @@
                                             "name":  "FHFilter2-Linux.vst3.zip",
                                             "size":  6208643,
                                             "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/download/v0.1.2/FHFilter2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHFilter2-Mac.vst3.zip",
+                                            "size":  10117881,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-filter-2/releases/download/v0.1.2/FHFilter2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHFilter2.vst3.zip",
@@ -759,6 +924,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-flanger/releases/download/v1.1.0/FHFlanger-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHFlanger-Mac.vst3.zip",
+                                            "size":  9847432,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-flanger/releases/download/v1.1.0/FHFlanger-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHFlanger.vst3.zip",
                                             "size":  4458400,
                                             "url":  "https://github.com/Faderhaus-vst/fh-flanger/releases/download/v1.1.0/FHFlanger.vst3.zip"
@@ -779,6 +949,11 @@
                                             "name":  "FHFormantFilter-Linux.vst3.zip",
                                             "size":  6027736,
                                             "url":  "https://github.com/Faderhaus-vst/fh-formant-filter/releases/download/v1.0.0/FHFormantFilter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHFormantFilter-Mac.vst3.zip",
+                                            "size":  9854710,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-formant-filter/releases/download/v1.0.0/FHFormantFilter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHFormantFilter.vst3.zip",
@@ -803,6 +978,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-frequency-shifter/releases/download/v1.1.0/FHFrequencyShifter-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHFrequencyShifter-Mac.vst3.zip",
+                                            "size":  9839872,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-frequency-shifter/releases/download/v1.1.0/FHFrequencyShifter-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHFrequencyShifter.vst3.zip",
                                             "size":  4454463,
                                             "url":  "https://github.com/Faderhaus-vst/fh-frequency-shifter/releases/download/v1.1.0/FHFrequencyShifter.vst3.zip"
@@ -823,6 +1003,11 @@
                                             "name":  "FHGain-Linux.vst3.zip",
                                             "size":  6007072,
                                             "url":  "https://github.com/Faderhaus-vst/fh-gain/releases/download/v1.2.0/FHGain-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHGain-Mac.vst3.zip",
+                                            "size":  9824754,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gain/releases/download/v1.2.0/FHGain-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHGain.vst3.zip",
@@ -847,6 +1032,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-gate/releases/download/v1.0.0/FHGate-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHGate-Mac.vst3.zip",
+                                            "size":  9863195,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gate/releases/download/v1.0.0/FHGate-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHGate.vst3.zip",
                                             "size":  4465179,
                                             "url":  "https://github.com/Faderhaus-vst/fh-gate/releases/download/v1.0.0/FHGate.vst3.zip"
@@ -867,6 +1057,11 @@
                                             "name":  "FHGate2-Linux.vst3.zip",
                                             "size":  6134949,
                                             "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.2/FHGate2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHGate2-Mac.vst3.zip",
+                                            "size":  9994612,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-gate-2/releases/download/v0.1.2/FHGate2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHGate2.vst3.zip",
@@ -891,6 +1086,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-geode/releases/download/v0.1.0/FHGeode-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHGeode-Mac.vst3.zip",
+                                            "size":  9990502,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-geode/releases/download/v0.1.0/FHGeode-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHGeode.vst3.zip",
                                             "size":  4859433,
                                             "url":  "https://github.com/Faderhaus-vst/fh-geode/releases/download/v0.1.0/FHGeode.vst3.zip"
@@ -911,6 +1111,11 @@
                                             "name":  "FHHaas-Linux.vst3.zip",
                                             "size":  6010531,
                                             "url":  "https://github.com/Faderhaus-vst/fh-haas/releases/download/v1.1.0/FHHaas-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHHaas-Mac.vst3.zip",
+                                            "size":  9827127,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-haas/releases/download/v1.1.0/FHHaas-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHHaas.vst3.zip",
@@ -935,6 +1140,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-harmonizer/releases/download/v0.1.0/FHHarmonizer-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHHarmonizer-Mac.vst3.zip",
+                                            "size":  9945762,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-harmonizer/releases/download/v0.1.0/FHHarmonizer-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHHarmonizer.vst3.zip",
                                             "size":  4516200,
                                             "url":  "https://github.com/Faderhaus-vst/fh-harmonizer/releases/download/v0.1.0/FHHarmonizer.vst3.zip"
@@ -955,6 +1165,11 @@
                                             "name":  "FHHeirloom-Linux.vst3.zip",
                                             "size":  6846966,
                                             "url":  "https://github.com/Faderhaus-vst/fh-heirloom/releases/download/v0.1.0/FHHeirloom-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHHeirloom-Mac.vst3.zip",
+                                            "size":  11486191,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-heirloom/releases/download/v0.1.0/FHHeirloom-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHHeirloom.vst3.zip",
@@ -979,6 +1194,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-hue/releases/download/v0.1.0/FHHue-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHHue-Mac.vst3.zip",
+                                            "size":  10003825,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-hue/releases/download/v0.1.0/FHHue-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHHue.vst3.zip",
                                             "size":  4541263,
                                             "url":  "https://github.com/Faderhaus-vst/fh-hue/releases/download/v0.1.0/FHHue.vst3.zip"
@@ -999,6 +1219,11 @@
                                             "name":  "FHKeyFinder-Linux.vst3.zip",
                                             "size":  6169702,
                                             "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.2/FHKeyFinder-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHKeyFinder-Mac.vst3.zip",
+                                            "size":  10040195,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-key-finder/releases/download/v0.1.2/FHKeyFinder-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHKeyFinder.vst3.zip",
@@ -1023,6 +1248,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.3/FHKickDuck-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHKickDuck-Mac.vst3.zip",
+                                            "size":  10053991,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.3/FHKickDuck-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHKickDuck.vst3.zip",
                                             "size":  4905300,
                                             "url":  "https://github.com/Faderhaus-vst/fh-kick-duck/releases/download/v0.2.3/FHKickDuck.vst3.zip"
@@ -1043,6 +1273,11 @@
                                             "name":  "FHLadderFilter-Linux.vst3.zip",
                                             "size":  6025476,
                                             "url":  "https://github.com/Faderhaus-vst/fh-ladder-filter/releases/download/v1.1.0/FHLadderFilter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHLadderFilter-Mac.vst3.zip",
+                                            "size":  9851352,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ladder-filter/releases/download/v1.1.0/FHLadderFilter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHLadderFilter.vst3.zip",
@@ -1067,6 +1302,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-leveler/releases/download/v1.1.0/FHLeveler-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHLeveler-Mac.vst3.zip",
+                                            "size":  9852484,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-leveler/releases/download/v1.1.0/FHLeveler-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHLeveler.vst3.zip",
                                             "size":  4462389,
                                             "url":  "https://github.com/Faderhaus-vst/fh-leveler/releases/download/v1.1.0/FHLeveler.vst3.zip"
@@ -1087,6 +1327,11 @@
                                             "name":  "FHLimiter-Linux.vst3.zip",
                                             "size":  6033237,
                                             "url":  "https://github.com/Faderhaus-vst/fh-limiter/releases/download/v1.0.0/FHLimiter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHLimiter-Mac.vst3.zip",
+                                            "size":  9871718,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter/releases/download/v1.0.0/FHLimiter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHLimiter.vst3.zip",
@@ -1111,6 +1356,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.2/FHLimiter2-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHLimiter2-Mac.vst3.zip",
+                                            "size":  10011791,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.2/FHLimiter2-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHLimiter2.vst3.zip",
                                             "size":  4877353,
                                             "url":  "https://github.com/Faderhaus-vst/fh-limiter-2/releases/download/v0.1.2/FHLimiter2.vst3.zip"
@@ -1131,6 +1381,11 @@
                                             "name":  "FHLowEnd-Linux.vst3.zip",
                                             "size":  6030917,
                                             "url":  "https://github.com/Faderhaus-vst/fh-low-end/releases/download/v0.1.1/FHLowEnd-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHLowEnd-Mac.vst3.zip",
+                                            "size":  9862420,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-low-end/releases/download/v0.1.1/FHLowEnd-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHLowEnd.vst3.zip",
@@ -1155,6 +1410,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHMaster-Mac.vst3.zip",
+                                            "size":  12337107,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHMaster.vst3.zip",
                                             "size":  5734583,
                                             "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster.vst3.zip"
@@ -1175,6 +1435,11 @@
                                             "name":  "FHMatchEQ-Linux.vst3.zip",
                                             "size":  6134515,
                                             "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/download/v0.1.3/FHMatchEQ-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHMatchEQ-Mac.vst3.zip",
+                                            "size":  9999163,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-match-eq/releases/download/v0.1.3/FHMatchEQ-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMatchEQ.vst3.zip",
@@ -1199,6 +1464,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.3/FHMaximizer-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHMaximizer-Mac.vst3.zip",
+                                            "size":  10060264,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.3/FHMaximizer-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHMaximizer.vst3.zip",
                                             "size":  4900577,
                                             "url":  "https://github.com/Faderhaus-vst/fh-maximizer/releases/download/v0.1.3/FHMaximizer.vst3.zip"
@@ -1219,6 +1489,11 @@
                                             "name":  "FHMixer-Linux.vst3.zip",
                                             "size":  6846567,
                                             "url":  "https://github.com/Faderhaus-vst/fh-mixer/releases/download/v0.2.1/FHMixer-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHMixer-Mac.vst3.zip",
+                                            "size":  11071555,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-mixer/releases/download/v0.2.1/FHMixer-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMixer.vst3.zip",
@@ -1243,6 +1518,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.3/FHMultiband-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHMultiband-Mac.vst3.zip",
+                                            "size":  10096104,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.3/FHMultiband-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHMultiband.vst3.zip",
                                             "size":  4917556,
                                             "url":  "https://github.com/Faderhaus-vst/fh-multiband/releases/download/v0.1.3/FHMultiband.vst3.zip"
@@ -1263,6 +1543,11 @@
                                             "name":  "FHNonlinearFilter-Linux.vst3.zip",
                                             "size":  6024465,
                                             "url":  "https://github.com/Faderhaus-vst/fh-nonlinear-filter/releases/download/v1.0.0/FHNonlinearFilter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHNonlinearFilter-Mac.vst3.zip",
+                                            "size":  9852828,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-nonlinear-filter/releases/download/v1.0.0/FHNonlinearFilter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHNonlinearFilter.vst3.zip",
@@ -1287,6 +1572,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-oscilloscope/releases/download/v0.1.0/FHOscilloscope-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHOscilloscope-Mac.vst3.zip",
+                                            "size":  10371858,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oscilloscope/releases/download/v0.1.0/FHOscilloscope-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHOscilloscope.vst3.zip",
                                             "size":  4629890,
                                             "url":  "https://github.com/Faderhaus-vst/fh-oscilloscope/releases/download/v0.1.0/FHOscilloscope.vst3.zip"
@@ -1307,6 +1597,11 @@
                                             "name":  "FHPhaseDistortion-Linux.vst3.zip",
                                             "size":  6017971,
                                             "url":  "https://github.com/Faderhaus-vst/fh-phase-distortion/releases/download/v1.0.0/FHPhaseDistortion-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHPhaseDistortion-Mac.vst3.zip",
+                                            "size":  9840716,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-phase-distortion/releases/download/v1.0.0/FHPhaseDistortion-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHPhaseDistortion.vst3.zip",
@@ -1331,6 +1626,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-phaser/releases/download/v1.1.0/FHPhaser-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHPhaser-Mac.vst3.zip",
+                                            "size":  9844632,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-phaser/releases/download/v1.1.0/FHPhaser-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHPhaser.vst3.zip",
                                             "size":  4464150,
                                             "url":  "https://github.com/Faderhaus-vst/fh-phaser/releases/download/v1.1.0/FHPhaser.vst3.zip"
@@ -1351,6 +1651,11 @@
                                             "name":  "FHPitchShifter-Linux.vst3.zip",
                                             "size":  6033302,
                                             "url":  "https://github.com/Faderhaus-vst/fh-pitch-shifter/releases/download/v1.3.0/FHPitchShifter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHPitchShifter-Mac.vst3.zip",
+                                            "size":  9869859,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-pitch-shifter/releases/download/v1.3.0/FHPitchShifter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHPitchShifter.vst3.zip",
@@ -1375,6 +1680,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.2/FHRebalance-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHRebalance-Mac.vst3.zip",
+                                            "size":  9986293,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.2/FHRebalance-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHRebalance.vst3.zip",
                                             "size":  4853989,
                                             "url":  "https://github.com/Faderhaus-vst/fh-rebalance/releases/download/v0.1.2/FHRebalance.vst3.zip"
@@ -1395,6 +1705,11 @@
                                             "name":  "FHResonator-Linux.vst3.zip",
                                             "size":  6026947,
                                             "url":  "https://github.com/Faderhaus-vst/fh-resonator/releases/download/v1.0.0/FHResonator-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHResonator-Mac.vst3.zip",
+                                            "size":  9857498,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-resonator/releases/download/v1.0.0/FHResonator-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHResonator.vst3.zip",
@@ -1419,6 +1734,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb/releases/download/v1.1.0/FHReverb-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHReverb-Mac.vst3.zip",
+                                            "size":  9859722,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb/releases/download/v1.1.0/FHReverb-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHReverb.vst3.zip",
                                             "size":  4462486,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb/releases/download/v1.1.0/FHReverb.vst3.zip"
@@ -1439,6 +1759,11 @@
                                             "name":  "FHReverb2-Linux.vst3.zip",
                                             "size":  6161246,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.2/FHReverb2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHReverb2-Mac.vst3.zip",
+                                            "size":  10031037,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-2/releases/download/v1.1.2/FHReverb2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHReverb2.vst3.zip",
@@ -1463,6 +1788,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.6.0/FHReverb4D-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHReverb4D-Mac.vst3.zip",
+                                            "size":  10372937,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.6.0/FHReverb4D-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHReverb4D.vst3.zip",
                                             "size":  5088276,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-4d/releases/download/v1.6.0/FHReverb4D.vst3.zip"
@@ -1483,6 +1813,11 @@
                                             "name":  "FHReverser-Linux.vst3.zip",
                                             "size":  6013379,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverser/releases/download/v1.1.0/FHReverser-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHReverser-Mac.vst3.zip",
+                                            "size":  9835552,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverser/releases/download/v1.1.0/FHReverser-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHReverser.vst3.zip",
@@ -1507,6 +1842,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-ring-mod/releases/download/v1.1.0/FHRingMod-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHRingMod-Mac.vst3.zip",
+                                            "size":  9842389,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ring-mod/releases/download/v1.1.0/FHRingMod-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHRingMod.vst3.zip",
                                             "size":  4458384,
                                             "url":  "https://github.com/Faderhaus-vst/fh-ring-mod/releases/download/v1.1.0/FHRingMod.vst3.zip"
@@ -1527,6 +1867,11 @@
                                             "name":  "FHSaturation-Linux.vst3.zip",
                                             "size":  6019204,
                                             "url":  "https://github.com/Faderhaus-vst/fh-saturation/releases/download/v1.0.0/FHSaturation-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHSaturation-Mac.vst3.zip",
+                                            "size":  9843495,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation/releases/download/v1.0.0/FHSaturation-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHSaturation.vst3.zip",
@@ -1551,6 +1896,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.2/FHSaturation2-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHSaturation2-Mac.vst3.zip",
+                                            "size":  10005798,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.2/FHSaturation2-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHSaturation2.vst3.zip",
                                             "size":  4873540,
                                             "url":  "https://github.com/Faderhaus-vst/fh-saturation-2/releases/download/v1.1.2/FHSaturation2.vst3.zip"
@@ -1571,6 +1921,11 @@
                                             "name":  "FHShaper-Linux.vst3.zip",
                                             "size":  6026205,
                                             "url":  "https://github.com/Faderhaus-vst/fh-shaper/releases/download/v1.0.0/FHShaper-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHShaper-Mac.vst3.zip",
+                                            "size":  9850194,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shaper/releases/download/v1.0.0/FHShaper-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHShaper.vst3.zip",
@@ -1595,6 +1950,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.2/FHReverb3D-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHReverb3D-Mac.vst3.zip",
+                                            "size":  10008111,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.2/FHReverb3D-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHReverb3D.vst3.zip",
                                             "size":  4874727,
                                             "url":  "https://github.com/Faderhaus-vst/fh-reverb-3d/releases/download/v0.1.2/FHReverb3D.vst3.zip"
@@ -1615,6 +1975,11 @@
                                             "name":  "FHSpectral-Linux.vst3.zip",
                                             "size":  6147242,
                                             "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/download/v0.1.3/FHSpectral-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHSpectral-Mac.vst3.zip",
+                                            "size":  10030359,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-spectral/releases/download/v0.1.3/FHSpectral-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHSpectral.vst3.zip",
@@ -1639,6 +2004,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-split/releases/download/v0.1.1/FHSplit-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHSplit-Mac.vst3.zip",
+                                            "size":  10667905,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-split/releases/download/v0.1.1/FHSplit-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHSplit.vst3.zip",
                                             "size":  5261189,
                                             "url":  "https://github.com/Faderhaus-vst/fh-split/releases/download/v0.1.1/FHSplit.vst3.zip"
@@ -1659,6 +2029,11 @@
                                             "name":  "FHStabilizer-Linux.vst3.zip",
                                             "size":  6141206,
                                             "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/download/v0.1.2/FHStabilizer-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHStabilizer-Mac.vst3.zip",
+                                            "size":  10006634,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stabilizer/releases/download/v0.1.2/FHStabilizer-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHStabilizer.vst3.zip",
@@ -1683,6 +2058,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.3/FHStemEQ-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHStemEQ-Mac.vst3.zip",
+                                            "size":  10039551,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.3/FHStemEQ-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHStemEQ.vst3.zip",
                                             "size":  4883589,
                                             "url":  "https://github.com/Faderhaus-vst/fh-stem-eq/releases/download/v0.1.3/FHStemEQ.vst3.zip"
@@ -1703,6 +2083,11 @@
                                             "name":  "FHStereo-Linux.vst3.zip",
                                             "size":  6016316,
                                             "url":  "https://github.com/Faderhaus-vst/fh-stereo/releases/download/v1.1.0/FHStereo-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHStereo-Mac.vst3.zip",
+                                            "size":  9838019,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo/releases/download/v1.1.0/FHStereo-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHStereo.vst3.zip",
@@ -1727,6 +2112,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.2/FHStereo2-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHStereo2-Mac.vst3.zip",
+                                            "size":  9996263,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.2/FHStereo2-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHStereo2.vst3.zip",
                                             "size":  4864664,
                                             "url":  "https://github.com/Faderhaus-vst/fh-stereo-2/releases/download/v0.1.2/FHStereo2.vst3.zip"
@@ -1747,6 +2137,11 @@
                                             "name":  "FHTalkBox-Linux.vst3.zip",
                                             "size":  6082408,
                                             "url":  "https://github.com/Faderhaus-vst/fh-talk-box/releases/download/v0.1.0/FHTalkBox-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHTalkBox-Mac.vst3.zip",
+                                            "size":  9939238,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-talk-box/releases/download/v0.1.0/FHTalkBox-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHTalkBox.vst3.zip",
@@ -1771,6 +2166,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-tape/releases/download/v0.1.0/FHTape-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHTape-Mac.vst3.zip",
+                                            "size":  9860467,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tape/releases/download/v0.1.0/FHTape-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTape.vst3.zip",
                                             "size":  4467916,
                                             "url":  "https://github.com/Faderhaus-vst/fh-tape/releases/download/v0.1.0/FHTape.vst3.zip"
@@ -1791,6 +2191,11 @@
                                             "name":  "FHTapeStop-Linux.vst3.zip",
                                             "size":  6018324,
                                             "url":  "https://github.com/Faderhaus-vst/fh-tape-stop/releases/download/v1.1.0/FHTapeStop-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHTapeStop-Mac.vst3.zip",
+                                            "size":  9839231,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tape-stop/releases/download/v1.1.0/FHTapeStop-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHTapeStop.vst3.zip",
@@ -1815,6 +2220,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-trance-gate/releases/download/v1.1.0/FHTranceGate-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHTranceGate-Mac.vst3.zip",
+                                            "size":  9860137,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-trance-gate/releases/download/v1.1.0/FHTranceGate-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTranceGate.vst3.zip",
                                             "size":  4465401,
                                             "url":  "https://github.com/Faderhaus-vst/fh-trance-gate/releases/download/v1.1.0/FHTranceGate.vst3.zip"
@@ -1835,6 +2245,11 @@
                                             "name":  "FHTranscribe-Linux.vst3.zip",
                                             "size":  6318331,
                                             "url":  "https://github.com/Faderhaus-vst/fh-transcribe/releases/download/v0.1.1/FHTranscribe-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHTranscribe-Mac.vst3.zip",
+                                            "size":  10344131,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transcribe/releases/download/v0.1.1/FHTranscribe-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHTranscribe.vst3.zip",
@@ -1859,6 +2274,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper/releases/download/v1.0.0/FHTransientShaper-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHTransientShaper-Mac.vst3.zip",
+                                            "size":  9860291,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper/releases/download/v1.0.0/FHTransientShaper-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTransientShaper.vst3.zip",
                                             "size":  4465436,
                                             "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper/releases/download/v1.0.0/FHTransientShaper.vst3.zip"
@@ -1879,6 +2299,11 @@
                                             "name":  "FHTransientShaper2-Linux.vst3.zip",
                                             "size":  6133432,
                                             "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/download/v0.1.2/FHTransientShaper2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHTransientShaper2-Mac.vst3.zip",
+                                            "size":  9999297,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-transient-shaper-2/releases/download/v0.1.2/FHTransientShaper2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHTransientShaper2.vst3.zip",
@@ -1903,6 +2328,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.2/FHTune-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHTune-Mac.vst3.zip",
+                                            "size":  9991166,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.2/FHTune-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHTune.vst3.zip",
                                             "size":  4863301,
                                             "url":  "https://github.com/Faderhaus-vst/fh-tune/releases/download/v0.1.2/FHTune.vst3.zip"
@@ -1923,6 +2353,11 @@
                                             "name":  "FHUnlimiter-Linux.vst3.zip",
                                             "size":  6027526,
                                             "url":  "https://github.com/Faderhaus-vst/fh-unlimiter/releases/download/v0.1.0/FHUnlimiter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHUnlimiter-Mac.vst3.zip",
+                                            "size":  9859321,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-unlimiter/releases/download/v0.1.0/FHUnlimiter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHUnlimiter.vst3.zip",
@@ -1947,6 +2382,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.1/FHViewer-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHViewer-Mac.vst3.zip",
+                                            "size":  12484871,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.1/FHViewer-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHViewer.vst3.zip",
                                             "size":  5707230,
                                             "url":  "https://github.com/Faderhaus-vst/fh-viewer/releases/download/v0.1.1/FHViewer.vst3.zip"
@@ -1967,6 +2407,11 @@
                                             "name":  "FHVintageComp-Linux.vst3.zip",
                                             "size":  6046745,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vintage-comp/releases/download/v0.1.0/FHVintageComp-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVintageComp-Mac.vst3.zip",
+                                            "size":  9886738,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vintage-comp/releases/download/v0.1.0/FHVintageComp-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVintageComp.vst3.zip",
@@ -1991,6 +2436,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-vintage-eq/releases/download/v0.1.0/FHVintageEQ-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHVintageEQ-Mac.vst3.zip",
+                                            "size":  9895327,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vintage-eq/releases/download/v0.1.0/FHVintageEQ-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVintageEQ.vst3.zip",
                                             "size":  4480908,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vintage-eq/releases/download/v0.1.0/FHVintageEQ.vst3.zip"
@@ -2011,6 +2461,11 @@
                                             "name":  "FHVintageLimiter-Linux.vst3.zip",
                                             "size":  6039027,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vintage-limiter/releases/download/v0.1.0/FHVintageLimiter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVintageLimiter-Mac.vst3.zip",
+                                            "size":  9874679,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vintage-limiter/releases/download/v0.1.0/FHVintageLimiter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVintageLimiter.vst3.zip",
@@ -2035,6 +2490,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-vinyl/releases/download/v0.1.1/FHVinyl-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHVinyl-Mac.vst3.zip",
+                                            "size":  10281769,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vinyl/releases/download/v0.1.1/FHVinyl-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVinyl.vst3.zip",
                                             "size":  4689086,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vinyl/releases/download/v0.1.1/FHVinyl.vst3.zip"
@@ -2055,6 +2515,11 @@
                                             "name":  "FHVinyl2-Linux.vst3.zip",
                                             "size":  6279401,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vinyl-2/releases/download/v0.1.1/FHVinyl2-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVinyl2-Mac.vst3.zip",
+                                            "size":  10308116,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vinyl-2/releases/download/v0.1.1/FHVinyl2-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVinyl2.vst3.zip",
@@ -2079,9 +2544,19 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHVisuals-Mac.vst3.zip",
+                                            "size":  13060841,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVisuals-Standalone-Linux.zip",
                                             "size":  7546937,
                                             "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals-Standalone-Linux.zip"
+                                        },
+                                        {
+                                            "name":  "FHVisuals-Standalone-Mac.zip",
+                                            "size":  13505035,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals-Standalone-Mac.zip"
                                         },
                                         {
                                             "name":  "FHVisuals-Standalone.zip",
@@ -2111,6 +2586,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-chopper/releases/download/v0.1.0/FHVocalChopper-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHVocalChopper-Mac.vst3.zip",
+                                            "size":  9934494,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-chopper/releases/download/v0.1.0/FHVocalChopper-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocalChopper.vst3.zip",
                                             "size":  4512259,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-chopper/releases/download/v0.1.0/FHVocalChopper.vst3.zip"
@@ -2131,6 +2611,11 @@
                                             "name":  "FHVocalStrip-Linux.vst3.zip",
                                             "size":  6843472,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.4/FHVocalStrip-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVocalStrip-Mac.vst3.zip",
+                                            "size":  11157238,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.4/FHVocalStrip-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
@@ -2155,6 +2640,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocoder/releases/download/v0.1.0/FHVocoder-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHVocoder-Mac.vst3.zip",
+                                            "size":  9944074,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocoder/releases/download/v0.1.0/FHVocoder-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocoder.vst3.zip",
                                             "size":  4513314,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocoder/releases/download/v0.1.0/FHVocoder.vst3.zip"
@@ -2175,6 +2665,11 @@
                                             "name":  "FHVoiceChanger-Linux.vst3.zip",
                                             "size":  6058159,
                                             "url":  "https://github.com/Faderhaus-vst/fh-voice-changer/releases/download/v0.1.0/FHVoiceChanger-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVoiceChanger-Mac.vst3.zip",
+                                            "size":  9904217,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-voice-changer/releases/download/v0.1.0/FHVoiceChanger-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVoiceChanger.vst3.zip",
@@ -2199,9 +2694,19 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHShuffleFX-Mac.vst3.zip",
+                                            "size":  18020728,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHShuffleFX-Standalone-Linux.zip",
                                             "size":  9847079,
                                             "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX-Standalone-Linux.zip"
+                                        },
+                                        {
+                                            "name":  "FHShuffleFX-Standalone-Mac.zip",
+                                            "size":  18054588,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX-Standalone-Mac.zip"
                                         },
                                         {
                                             "name":  "FHShuffleFX-Standalone.zip",
@@ -2231,6 +2736,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/vocal-chain/releases/download/v1.5.0/VocalChain-Linux.zip"
                                         },
                                         {
+                                            "name":  "VocalChain-Mac.zip",
+                                            "size":  11462036,
+                                            "url":  "https://github.com/Faderhaus-vst/vocal-chain/releases/download/v1.5.0/VocalChain-Mac.zip"
+                                        },
+                                        {
                                             "name":  "VocalChain.exe",
                                             "size":  11403776,
                                             "url":  "https://github.com/Faderhaus-vst/vocal-chain/releases/download/v1.5.0/VocalChain.exe"
@@ -2251,6 +2761,11 @@
                                             "name":  "FHVocalCompressor-Linux.vst3.zip",
                                             "size":  4953402,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-compressor/releases/download/v1.1.1/FHVocalCompressor-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVocalCompressor-Mac.vst3.zip",
+                                            "size":  7945666,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-compressor/releases/download/v1.1.1/FHVocalCompressor-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVocalCompressor.vst3.zip",
@@ -2275,6 +2790,11 @@
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-denoise/releases/download/v1.2.1/FHVocalDenoise-Linux.vst3.zip"
                                         },
                                         {
+                                            "name":  "FHVocalDenoise-Mac.vst3.zip",
+                                            "size":  9803942,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-denoise/releases/download/v1.2.1/FHVocalDenoise-Mac.vst3.zip"
+                                        },
+                                        {
                                             "name":  "FHVocalDenoise.vst3.zip",
                                             "size":  4423614,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-denoise/releases/download/v1.2.1/FHVocalDenoise.vst3.zip"
@@ -2295,6 +2815,11 @@
                                             "name":  "FHVocalLimiter-Linux.vst3.zip",
                                             "size":  4937581,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-limiter/releases/download/v1.2.1/FHVocalLimiter-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHVocalLimiter-Mac.vst3.zip",
+                                            "size":  7922439,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-limiter/releases/download/v1.2.1/FHVocalLimiter-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVocalLimiter.vst3.zip",
