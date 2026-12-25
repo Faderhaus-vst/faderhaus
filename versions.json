@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T12:10:31Z",
+    "generated":  "2026-12-25T13:57:43Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -2186,32 +2186,32 @@
                      {
                          "id":  "shufflefx",
                          "repo":  "Faderhaus-vst/fh-shufflefx",
-                         "version":  "0.4.0",
-                         "tag":  "v0.4.0",
-                         "date":  "2026-12-10T17:18:18Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/tag/v0.4.0",
-                         "notes":  "Farbmodule (Grain, Tone, Lo-Fi, Motion) als normale Module in der Kette; jedes Shuffle klingt gut dank Ketten-Rezepten, Sweet Spots und Klang-Check mit Neuwürfeln bei gleicher Lautstärke; Entfernen gilt bis zum nächsten Shuffle; gesperrte Module bleiben verschieb- und editierbar. Projekte älterer Versionen laden nicht kompatibel.",
-                         "notes_en":  "- Colour modules in the chain: Grain, Tone, Lo-Fi and Motion are regular modules now - movable, removable, lockable and editable like every other module, with a type switch (24 colouring effects)\n- Every shuffle sounds good: each style draws from chain recipes (something that shapes, something that colours, movement, a room at the end) with sweet-spot ranges per style\n- Listening check on every shuffle: each candidate is rendered offline over a short drum and chord loop; chains that clip, run away, ring on, lose their bass or highs or jump in level are skipped and the next one is tried. Locked modules stay exactly as they are\n- Same loudness: chosen chains stay within what the auto-gain levels, so louder never wins by being louder\n- Removing a module lasts until the next shuffle; after that it can come back\n- Locked modules stay movable and editable; a shuffle keeps their place and values and reorders the rest\n- Note: projects and seeds from older versions do not load compatibly (new generator version 8)\n- Built and tested locally (351/351 test cases)",
+                         "version":  "0.5.0",
+                         "tag":  "v0.5.0",
+                         "date":  "2026-12-25T13:56:48Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/tag/v0.5.0",
+                         "notes":  "Neues Aussehen als roter Spielautomat: jedes Modul ist eine Walze, der Hebel rechts würfelt.\n- Ein bis acht Walzen in jedem Stil, die Maschine wächst mit der Kette\n- INSTANT ist ein Schalter: an für einen sehr kurzen Spin, aus für den klassischen, bei dem die letzten beiden Walzen auf sich warten lassen\n- Der neue Klang ist mit dem Klick da: der nächste Shuffle wird bei offenem Fenster vorausgerechnet\n- Stärkere Effekte: Rhythmic, Dirty und Chaos verändern den Klang deutlich mehr, Subtle bleibt mild\n- Behoben: Nach dem Entfernen eines Moduls bleibt der Plus-Knopf da, und Wiederherstellen sperrt das Modul nicht mehr\n- Hinweis: Seeds und Projekte aus älteren Versionen klingen anders (neue Generator-Version 10)",
+                         "notes_en":  "- New look: a red slot machine. Every module is a reel, Glue is always the last one, and the lever on the right shuffles\n- The machine grows with your chain: one to eight reels, in every style\n- INSTANT is a switch: on for a very short spin, off for the classic one where the last two reels keep you waiting\n- The new sound is there with the click: the next shuffle is worked out in advance while the window is open\n- Stronger effects: Rhythmic, Dirty and Chaos change the sound much more, with more cuts, repeats, drive and pitch. Subtle stays mild\n- Shuffles that do next to nothing are thrown out\n- Fixed: after removing a module the plus stays, so you can add another one. Restoring a module no longer locks it\n- Note: seeds and projects from older versions sound different (new generator version 10)",
                          "assets":  [
                                         {
                                             "name":  "FHShuffleFX-Linux.vst3.zip",
-                                            "size":  4849183,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.4.0/FHShuffleFX-Linux.vst3.zip"
+                                            "size":  9812867,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHShuffleFX-Standalone-Linux.zip",
-                                            "size":  4884078,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.4.0/FHShuffleFX-Standalone-Linux.zip"
+                                            "size":  9847079,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX-Standalone-Linux.zip"
                                         },
                                         {
                                             "name":  "FHShuffleFX-Standalone.zip",
-                                            "size":  3485836,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.4.0/FHShuffleFX-Standalone.zip"
+                                            "size":  8461333,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX-Standalone.zip"
                                         },
                                         {
                                             "name":  "FHShuffleFX.vst3.zip",
-                                            "size":  3367799,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.4.0/FHShuffleFX.vst3.zip"
+                                            "size":  8347019,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-shufflefx/releases/download/v0.5.0/FHShuffleFX.vst3.zip"
                                         }
                                     ]
                      },
