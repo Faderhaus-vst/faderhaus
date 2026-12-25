@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T00:13:23Z",
+    "generated":  "2026-12-25T00:14:16Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -75,6 +75,28 @@
                                             "name":  "FHHypeFX.vst3.zip",
                                             "size":  4877250,
                                             "url":  "https://github.com/Faderhaus-vst/fh-hype-fx/releases/download/v0.1.0/FHHypeFX.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "fh-oszillo",
+                         "repo":  "Faderhaus-vst/fh-oszillo",
+                         "version":  "1.0.0",
+                         "tag":  "v1.0.0",
+                         "date":  "2026-12-24T23:58:23Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/tag/v1.0.0",
+                         "notes":  "Erste Version: ein Wavetable-Synth für Windows und Linux.\n- 3 Wavetable-Oszillatoren mit je 2 Warps und bis zu 16 Unison-Stimmen, dazu Sub und Rauschen\n- 60 eigene Wavetables, 2 Filter mit 36 Typen\n- 4 Hüllkurven, 10 zeichenbare LFOs, 8 Makros, Mod-Matrix mit 64 Plätzen, Buchse auf einen Regler ziehen\n- Effekt-Rack mit Hauptkette und 2 Bussen, 15 Effekte\n- Poly, Mono, Legato, Glide, 21 Presets mit Browser und Mischen, Rückgängig und Wiederholen\nBald verfügbar (ausgegraut): Sample-, Multisample-, Granular- und Spektral-Oszillatoren, Wavetable-Editor, Arpeggiator, Clip-Sequenzer, MPE, Convolution, Stimmungsdateien.",
+                         "notes_en":  "First release: a wavetable synth for Windows and Linux.\n- 3 wavetable oscillators with 2 warps each and up to 16 unison voices, plus sub and noise\n- 60 original wavetables, 2 filters with 36 types\n- 4 envelopes, 10 drawable LFOs, 8 macros, mod matrix with 64 slots, drag a socket onto a knob\n- Effect rack with main chain and 2 buses, 15 effects\n- Poly, mono, legato, glide, 21 presets with browser and hybrids, undo and redo\nComing soon (greyed out): sample, multisample, granular and spectral oscillators, wavetable editor, arpeggiator, clip sequencer, MPE, convolution, tuning files.",
+                         "assets":  [
+                                        {
+                                            "name":  "FHOszillo-Linux.vst3.zip",
+                                            "size":  6412759,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.0/FHOszillo-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHOszillo.vst3.zip",
+                                            "size":  5343966,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.0/FHOszillo.vst3.zip"
                                         }
                                     ]
                      },
