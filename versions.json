@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-24T15:25:13Z",
+    "generated":  "2026-12-25T00:13:23Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1032,22 +1032,22 @@
                      {
                          "id":  "pb-master",
                          "repo":  "Faderhaus-vst/fh-master",
-                         "version":  "0.2.2",
-                         "tag":  "v0.2.2",
-                         "date":  "2026-12-24T14:23:26Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.2",
-                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets.",
-                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets",
+                         "version":  "0.2.3",
+                         "tag":  "v0.2.3",
+                         "date":  "2026-12-25T00:12:47Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.3",
+                         "notes":  "Weichere Klanganzeige in allen Modulen.",
+                         "notes_en":  "- Smoother analyzer display in all modules",
                          "assets":  [
                                         {
                                             "name":  "FHMaster-Linux.vst3.zip",
-                                            "size":  7526434,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.2/FHMaster-Linux.vst3.zip"
+                                            "size":  7548715,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.3/FHMaster-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMaster.vst3.zip",
-                                            "size":  5711113,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.2/FHMaster.vst3.zip"
+                                            "size":  5721438,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.3/FHMaster.vst3.zip"
                                         }
                                     ]
                      },
@@ -2010,22 +2010,22 @@
                      {
                          "id":  "pb-vocal-strip",
                          "repo":  "Faderhaus-vst/fh-vocal-strip",
-                         "version":  "1.0.2",
-                         "tag":  "v1.0.2",
-                         "date":  "2026-12-24T14:20:23Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.2",
-                         "notes":  "Neu: Speichern-Symbol neben dem Preset-Namen und Strg+S / Cmd+S zum Speichern von Presets. Das eingebaute FH-Tune-Modul hat die flüssigere Tonhöhenkorrektur aus FH Tune 0.1.2: kein Stolpern und keine Aussetzer mehr.",
-                         "notes_en":  "- New: a save button next to the preset name, and Ctrl+S / Cmd+S to save presets\n- The built-in FH Tune module has the smoother pitch correction of FH Tune 0.1.2: no more stuttering or dropouts",
+                         "version":  "1.0.3",
+                         "tag":  "v1.0.3",
+                         "date":  "2026-12-25T00:13:03Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.3",
+                         "notes":  "Weichere Klanganzeige in allen Modulen.",
+                         "notes_en":  "- Smoother analyzer display in all modules",
                          "assets":  [
                                         {
                                             "name":  "FHVocalStrip-Linux.vst3.zip",
-                                            "size":  6824234,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.2/FHVocalStrip-Linux.vst3.zip"
+                                            "size":  6828976,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.3/FHVocalStrip-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
-                                            "size":  5097733,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.2/FHVocalStrip.vst3.zip"
+                                            "size":  5101288,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.3/FHVocalStrip.vst3.zip"
                                         }
                                     ]
                      },
