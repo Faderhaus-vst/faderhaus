@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T21:29:09Z",
+    "generated":  "2026-12-25T22:17:42Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -80,6 +80,11 @@
                                             "name":  "FHEnsemblePlayer-Linux.vst3.zip",
                                             "size":  5946376,
                                             "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.0/FHEnsemblePlayer-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHEnsemblePlayer-Mac.vst3.zip",
+                                            "size":  13012578,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.0/FHEnsemblePlayer-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHEnsemblePlayer.vst3.zip",
