@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T22:17:42Z",
+    "generated":  "2026-12-25T22:58:46Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -123,27 +123,22 @@
                      {
                          "id":  "fh-oszillo",
                          "repo":  "Faderhaus-vst/fh-oszillo",
-                         "version":  "1.0.1",
-                         "tag":  "v1.0.1",
-                         "date":  "2026-12-25T02:15:58Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/tag/v1.0.1",
-                         "notes":  "Multiband-Effekt: Der zweite Modus heißt jetzt „Up + down“. Klang und gespeicherte Projekte bleiben gleich.",
-                         "notes_en":  "Multiband effect: the second mode is now called \"Up + down\". Sound and saved projects are unchanged.",
+                         "version":  "1.0.2",
+                         "tag":  "v1.0.2",
+                         "date":  "2026-12-25T22:58:01Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/tag/v1.0.2",
+                         "notes":  "Fehlerkorrektur: Beim Entfernen von FH Oszillo bleibt das Programm nicht mehr stehen.\n- Manche Programme froren ein, wenn das letzte FH Oszillo entfernt wurde und sein Fenster vorher offen war\n- Zusammen mit anderen Plugins konnte das Programm auch beim Beenden abstürzen; gleiche Ursache, behoben\nKlang, Presets und gespeicherte Projekte sind unverändert.",
+                         "notes_en":  "Bug fix: removing FH Oszillo no longer freezes the host.\n- Some hosts froze when the last FH Oszillo was removed after its window had been open\n- Together with other plugins the program could also crash when it was closed; same cause, fixed\nSound, presets and saved projects are unchanged.",
                          "assets":  [
                                         {
                                             "name":  "FHOszillo-Linux.vst3.zip",
-                                            "size":  6412771,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.1/FHOszillo-Linux.vst3.zip"
-                                        },
-                                        {
-                                            "name":  "FHOszillo-Mac.vst3.zip",
-                                            "size":  10624137,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.1/FHOszillo-Mac.vst3.zip"
+                                            "size":  3965794,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.2/FHOszillo-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHOszillo.vst3.zip",
-                                            "size":  5344019,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.1/FHOszillo.vst3.zip"
+                                            "size":  5343846,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.2/FHOszillo.vst3.zip"
                                         }
                                     ]
                      },
