@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T01:17:19Z",
+    "generated":  "2026-12-25T01:24:28Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -948,8 +948,8 @@
                          "tag":  "v0.1.0",
                          "date":  "2026-12-25T00:29:42Z",
                          "url":  "https://github.com/Faderhaus-vst/fh-hue/releases/tag/v0.1.0",
-                         "notes":  "Erste Version: rückt jeden Ton in die Tonart, auch in Akkorden und ganzen Samples. 21 Skalen und Akkorde oder eine eigene Skala per Klick in den Farbkreis, Tonart von FH Key Finder oder per MIDI, Einrasten, Punch und Farbe, die in der Tonart nachklingt. Latenz 0, 43 oder 85 ms. Hell und dunkel, Deutsch und Englisch, für Windows.",
-                         "notes_en":  "First release: moves every note into your key, even in chords and full samples.\n- 21 scales and chords, or click the notes in the color wheel to build your own scale\n- Key Sync takes the key from FH Key Finder, MIDI takes it from the notes you play\n- Snap puts every note exactly on pitch, Punch keeps attacks crisp\n- Color lets the key ring along, with Decay, Tone, Width and Gate\n- Three quality levels: Live (0 ms), Balanced (43 ms), High (85 ms)\n- Light and dark, English and German, Windows",
+                         "notes":  "Erste Version: rückt jeden Ton in die Tonart, auch in Akkorden und ganzen Samples. 21 Skalen und Akkorde oder eine eigene Skala per Klick in den Farbkreis, Tonart von FH Key Finder oder per MIDI, Einrasten, Punch und Farbe, die in der Tonart nachklingt. Latenz 0, 43 oder 85 ms. Hell und dunkel, Deutsch und Englisch, für Windows und Linux.",
+                         "notes_en":  "First release: moves every note into your key, even in chords and full samples.\n- 21 scales and chords, or click the notes in the color wheel to build your own scale\n- Key Sync takes the key from FH Key Finder, MIDI takes it from the notes you play\n- Snap puts every note exactly on pitch, Punch keeps attacks crisp\n- Color lets the key ring along, with Decay, Tone, Width and Gate\n- Three quality levels: Live (0 ms), Balanced (43 ms), High (85 ms)\n- Light and dark, English and German, Windows and Linux",
                          "assets":  [
                                         {
                                             "name":  "FHHue-Linux.vst3.zip",
