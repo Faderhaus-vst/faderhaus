@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T01:42:30Z",
+    "generated":  "2026-12-25T02:16:55Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -81,22 +81,22 @@
                      {
                          "id":  "fh-oszillo",
                          "repo":  "Faderhaus-vst/fh-oszillo",
-                         "version":  "1.0.0",
-                         "tag":  "v1.0.0",
-                         "date":  "2026-12-24T23:58:23Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/tag/v1.0.0",
-                         "notes":  "Erste Version: ein Wavetable-Synth für Windows und Linux.\n- 3 Wavetable-Oszillatoren mit je 2 Warps und bis zu 16 Unison-Stimmen, dazu Sub und Rauschen\n- 60 eigene Wavetables, 2 Filter mit 36 Typen\n- 4 Hüllkurven, 10 zeichenbare LFOs, 8 Makros, Mod-Matrix mit 64 Plätzen, Buchse auf einen Regler ziehen\n- Effekt-Rack mit Hauptkette und 2 Bussen, 15 Effekte\n- Poly, Mono, Legato, Glide, 21 Presets mit Browser und Mischen, Rückgängig und Wiederholen\nBald verfügbar (ausgegraut): Sample-, Multisample-, Granular- und Spektral-Oszillatoren, Wavetable-Editor, Arpeggiator, Clip-Sequenzer, MPE, Convolution, Stimmungsdateien.",
-                         "notes_en":  "First release: a wavetable synth for Windows and Linux.\n- 3 wavetable oscillators with 2 warps each and up to 16 unison voices, plus sub and noise\n- 60 original wavetables, 2 filters with 36 types\n- 4 envelopes, 10 drawable LFOs, 8 macros, mod matrix with 64 slots, drag a socket onto a knob\n- Effect rack with main chain and 2 buses, 15 effects\n- Poly, mono, legato, glide, 21 presets with browser and hybrids, undo and redo\nComing soon (greyed out): sample, multisample, granular and spectral oscillators, wavetable editor, arpeggiator, clip sequencer, MPE, convolution, tuning files.",
+                         "version":  "1.0.1",
+                         "tag":  "v1.0.1",
+                         "date":  "2026-12-25T02:15:58Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/tag/v1.0.1",
+                         "notes":  "Multiband-Effekt: Der zweite Modus heißt jetzt „Up + down“. Klang und gespeicherte Projekte bleiben gleich.",
+                         "notes_en":  "Multiband effect: the second mode is now called \"Up + down\". Sound and saved projects are unchanged.",
                          "assets":  [
                                         {
                                             "name":  "FHOszillo-Linux.vst3.zip",
-                                            "size":  6412759,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.0/FHOszillo-Linux.vst3.zip"
+                                            "size":  6412771,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.1/FHOszillo-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHOszillo.vst3.zip",
-                                            "size":  5343966,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.0/FHOszillo.vst3.zip"
+                                            "size":  5344019,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.1/FHOszillo.vst3.zip"
                                         }
                                     ]
                      },
@@ -142,22 +142,22 @@
                      {
                          "id":  "hummingbird",
                          "repo":  "Faderhaus-vst/critter-band",
-                         "version":  "1.2.0",
-                         "tag":  "v1.2.0",
-                         "date":  "2026-12-10T01:18:14Z",
-                         "url":  "https://github.com/Faderhaus-vst/critter-band/releases/tag/v1.2.0",
-                         "notes":  "Eigene Spur je Tier; MIDI-Dateien in jedes Tier ziehen (die Bienen machen Akkorde daraus); beim Ziehen über einem Tier-Reiter verweilen wechselt das Tier; alte Projekte werden beim Laden aufgeteilt.",
-                         "notes_en":  "## Own track per animal\n- **Hummingbird, Bee and Frog each have their own track** with their own notes, recording and undo. What you record or edit in one animal never shows up in another.\n- Projects saved with the earlier shared track are split into separate copies when loaded, so nothing is lost: Hummingbird gets the melody, Bee its own copy of melody and chords, Frog the drums.\n## Drag MIDI in\n- **Drop a `.mid` file onto any animal** (from Explorer, FL Studio or *Drag to DAW*):\n- **Bee** turns simultaneous notes into chords (top note = melody); a plain melody is harmonized.\n- **Hummingbird** takes the top voice as its melody.\n- **Frog** maps the notes to kick, snare and hi-hat.\n- Notes snap to the grid, the import starts where you drop it (or at the beginning) and is one undo step.\n- **While dragging, hold over an animal tab** for a moment to switch to it. Dragging a track from one animal to another copies it.\nDownload `CritterBand-Standalone.zip` and keep all three files together (`Critter Band.exe` with the Windows MIDI Services library).",
+                         "version":  "1.2.1",
+                         "tag":  "v1.2.1",
+                         "date":  "2026-12-25T01:55:25Z",
+                         "url":  "https://github.com/Faderhaus-vst/critter-band/releases/tag/v1.2.1",
+                         "notes":  "Klarere Texte beim Einrasten auf die Tonart. Sonst keine Änderungen.",
+                         "notes_en":  "Clearer texts for snapping your voice to the key. No other changes.",
                          "assets":  [
                                         {
                                             "name":  "CritterBand-Standalone-Linux.zip",
-                                            "size":  6683934,
-                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.0/CritterBand-Standalone-Linux.zip"
+                                            "size":  6684052,
+                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.1/CritterBand-Standalone-Linux.zip"
                                         },
                                         {
                                             "name":  "CritterBand-Standalone.zip",
-                                            "size":  6613798,
-                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.0/CritterBand-Standalone.zip"
+                                            "size":  6613985,
+                                            "url":  "https://github.com/Faderhaus-vst/critter-band/releases/download/v1.2.1/CritterBand-Standalone.zip"
                                         }
                                     ]
                      },
