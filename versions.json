@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T01:24:28Z",
+    "generated":  "2026-12-25T01:33:28Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1120,12 +1120,12 @@
                      {
                          "id":  "pb-master",
                          "repo":  "Faderhaus-vst/fh-master",
-                         "version":  "0.2.3",
-                         "tag":  "v0.2.3",
-                         "date":  "2026-12-25T00:12:47Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.3",
-                         "notes":  "Weichere Klanganzeige in allen Modulen.",
-                         "notes_en":  "- Smoother analyzer display in all modules",
+                         "version":  "0.2.4",
+                         "tag":  "v0.2.4",
+                         "date":  "2026-12-25T01:32:52Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.4",
+                         "notes":  "EQ-2-Modul auf 1.2.0 aktualisiert: Heatmap, Notenleiste mit Frequenzbereichen, Band per Rechtsklick auf eine Note setzen und Ansicht-Menü für den Analyzer. Das Spektrum steht dort jetzt über dem Bedienfeld statt dahinter und ist besser zu sehen.",
+                         "notes_en":  "- EQ 2 module updated to 1.2.0: heatmap, note ruler with frequency ranges, set a band to a note (right-click a band) and view options for the analyzer\n- The spectrum in the EQ 2 module now stands above the control panel instead of behind it and is easier to see",
                          "assets":  [
                                         {
                                             "name":  "FHMaster-Linux.vst3.zip",
@@ -1134,8 +1134,8 @@
                                         },
                                         {
                                             "name":  "FHMaster.vst3.zip",
-                                            "size":  5721438,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.3/FHMaster.vst3.zip"
+                                            "size":  5734583,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster.vst3.zip"
                                         }
                                     ]
                      },
@@ -2098,12 +2098,12 @@
                      {
                          "id":  "pb-vocal-strip",
                          "repo":  "Faderhaus-vst/fh-vocal-strip",
-                         "version":  "1.0.3",
-                         "tag":  "v1.0.3",
-                         "date":  "2026-12-25T00:13:03Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.3",
-                         "notes":  "Weichere Klanganzeige in allen Modulen.",
-                         "notes_en":  "- Smoother analyzer display in all modules",
+                         "version":  "1.0.4",
+                         "tag":  "v1.0.4",
+                         "date":  "2026-12-25T01:32:45Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/tag/v1.0.4",
+                         "notes":  "EQ-2-Modul auf 1.2.0 aktualisiert: Heatmap, Notenleiste mit Frequenzbereichen, Band per Rechtsklick auf eine Note setzen und Ansicht-Menü für den Analyzer. Das Spektrum steht dort jetzt über dem Bedienfeld statt dahinter und ist besser zu sehen.",
+                         "notes_en":  "- EQ 2 module updated to 1.2.0: heatmap, note ruler with frequency ranges, set a band to a note (right-click a band) and view options for the analyzer\n- The spectrum in the EQ 2 module now stands above the control panel instead of behind it and is easier to see",
                          "assets":  [
                                         {
                                             "name":  "FHVocalStrip-Linux.vst3.zip",
@@ -2112,8 +2112,8 @@
                                         },
                                         {
                                             "name":  "FHVocalStrip.vst3.zip",
-                                            "size":  5101288,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.3/FHVocalStrip.vst3.zip"
+                                            "size":  5112756,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-vocal-strip/releases/download/v1.0.4/FHVocalStrip.vst3.zip"
                                         }
                                     ]
                      },
