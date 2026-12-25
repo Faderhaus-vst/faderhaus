@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- FH Ensemble Player: Sitzplan im Halbkreis mit den Farben der Streicher wie im Plugin, vorn das Pult -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2320"/><stop offset="1" stop-color="#171210"/></linearGradient></defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
+  <path d="M24.6 179.1A104 104 0 0 1 76.0 99.9L86.0 117.3A84 84 0 0 0 44.5 181.2Z" fill="#6a5a50"/>
+  <path d="M82.4 96.5A104 104 0 0 1 173.6 96.5L164.8 114.5A84 84 0 0 0 91.2 114.5Z" fill="#8a7768"/>
+  <path d="M180.0 99.9A104 104 0 0 1 231.4 179.1L211.5 181.2A84 84 0 0 0 170.0 117.3Z" fill="#6a5a50"/>
+  <path d="M52.2 184.7A76 76 0 0 1 73.3 137.2L103.5 166.4A34 34 0 0 0 94.1 187.6Z" fill="#d0504c"/>
+  <path d="M77.1 133.5A76 76 0 0 1 125.3 114.0L126.8 156.0A34 34 0 0 0 105.2 164.7Z" fill="#dd9384"/>
+  <path d="M130.7 114.0A76 76 0 0 1 178.9 133.5L150.8 164.7A34 34 0 0 0 129.2 156.0Z" fill="#d0ad50"/>
+  <path d="M182.7 137.2A76 76 0 0 1 203.8 184.7L161.9 187.6A34 34 0 0 0 152.5 166.4Z" fill="#5fb0a8"/>
+  <rect x="116" y="178" width="24" height="18" rx="3" fill="#f0e6d6"/>
+</svg>
