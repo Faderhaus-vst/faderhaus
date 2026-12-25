@@ -10,6 +10,9 @@ start it once and it installs itself to `%LOCALAPPDATA%\Programs\Faderhaus` with
 Ubuntu 22.04, Debian 12, Fedora 36 and later) — unpack it and start `Faderhaus`; it installs itself to
 `~/.local/opt/Faderhaus` with a start menu entry, no root needed.
 
+**[Download Faderhaus for macOS (Beta)](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus-Mac.zip)** (macOS 11 or newer,
+Apple silicon and Intel) — unpack it and open `Faderhaus`. See [macOS (Beta)](#macos-beta) for the first start.
+
 Portable versions keep their settings in the folder next to the program:
 [Windows](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus-Windows-Portable.zip) ·
 [Linux](https://github.com/Faderhaus-vst/faderhaus/releases/latest/download/Faderhaus-Linux-Portable.tar.gz)
@@ -31,6 +34,28 @@ It installs without admin rights wherever possible:
 - On Linux: plugins to `~/.vst3/Faderhaus`, apps to `~/.local/opt/<Name>`, settings in `~/.config/Faderhaus`
 
 Existing installations are detected; the version is read directly from the files.
+
+- On macOS: plugins to `~/Library/Audio/Plug-Ins/VST3/Faderhaus`, apps to `/Applications` or `~/Applications`,
+  settings in `~/Library/Application Support/Faderhaus`
+
+## macOS (Beta)
+
+The Mac versions are new and have only been tested automatically on Apple silicon and Intel Macs, not yet in a DAW.
+Please report problems in the [issues](https://github.com/Faderhaus-vst/faderhaus/issues).
+
+- **First start:** the app is not notarized by Apple, so macOS blocks it once. Open it, close the message, then go to
+  *System Settings › Privacy & Security* and click *Open Anyway*. The same applies to every file you download in the browser;
+  what the Faderhaus app installs should open without this step.
+- **VST3 only:** the plugins need a DAW that loads VST3 (FL Studio, Ableton Live, Cubase, Reaper, Studio One, Bitwig …).
+  Logic Pro and GarageBand only load Audio Units, which do not exist yet.
+- **Vocal Chain and Audio Splitter** need the free virtual audio device
+  [BlackHole](https://existential.audio/blackhole/) (16 channels for Vocal Chain, 2 channels for Audio Splitter).
+- Source and build scripts of the Mac versions: [`Faderhaus-vst/mac-build`](https://github.com/Faderhaus-vst/mac-build).
+
+*Deutsch:* Die Mac-Versionen sind neu und bisher nur automatisch getestet, noch nicht in einer DAW. Beim ersten Start blockiert macOS
+die App einmal: öffnen, Meldung schließen, dann unter *Systemeinstellungen › Datenschutz & Sicherheit* auf *Dennoch öffnen* klicken.
+Die Plugins gibt es als VST3, also nicht für Logic Pro und GarageBand. Vocal Chain und Audio Splitter brauchen das kostenlose
+[BlackHole](https://existential.audio/blackhole/) (16 Kanäle für Vocal Chain, 2 Kanäle für Audio Splitter).
 
 ## Catalog, versions, downloads
 
@@ -70,6 +95,7 @@ For the app to install a plugin, its release must contain these files:
 
 The Linux files sit in the same release with `-Linux` before the ending: `<Name>-Linux.vst3.zip`,
 `<Name>-Standalone-Linux.zip` and `<Name>-Linux.zip` for apps. Without them the app shows "Not on Linux yet".
+The macOS files follow the same rule with `-Mac`: `<Name>-Mac.vst3.zip`, `<Name>-Standalone-Mac.zip` and `<Name>-Mac.zip`.
 
 ## Updates
 
@@ -123,6 +149,6 @@ Steinberg Media Technologies GmbH.
 
 ---
 
-**Deutsch:** Faderhaus ist eine kostenlose Open-Source-App für Windows und Linux, die alle Faderhaus-Plugins und -Apps mit einem
+**Deutsch:** Faderhaus ist eine kostenlose Open-Source-App für Windows, Linux und macOS (Beta), die alle Faderhaus-Plugins und -Apps mit einem
 Klick installiert, aktualisiert und ordnet. Download über die [Releases](https://github.com/Faderhaus-vst/faderhaus/releases).
 Dieses Repository enthält den Quellcode der App (AGPLv3), die Releases und die Daten, die sie liest.

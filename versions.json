@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T15:53:27Z",
+    "generated":  "2026-12-25T21:13:38Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -48,6 +48,11 @@
                                             "name":  "Faderhaus-Linux.tar.gz",
                                             "size":  4811726,
                                             "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.1/Faderhaus-Linux.tar.gz"
+                                        },
+                                        {
+                                            "name":  "Faderhaus-Mac.zip",
+                                            "size":  8148485,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.1/Faderhaus-Mac.zip"
                                         },
                                         {
                                             "name":  "Faderhaus-Windows-Portable.zip",
