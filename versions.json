@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T13:57:43Z",
+    "generated":  "2026-12-25T15:04:25Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -2066,32 +2066,32 @@
                      {
                          "id":  "pb-visuals",
                          "repo":  "Faderhaus-vst/fh-visuals",
-                         "version":  "0.1.1",
-                         "tag":  "v0.1.1",
-                         "date":  "2026-12-12T13:58:35Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/tag/v0.1.1",
-                         "notes":  "Hell-Modus: die Oberfläche folgt dem Windows-App-Modus (hell/dunkel), der dunkle Look bleibt unverändert.",
-                         "notes_en":  "- Light mode: the interface follows the Windows app mode (light/dark); the dark look is unchanged\n- Built and tested locally",
+                         "version":  "0.1.2",
+                         "tag":  "v0.1.2",
+                         "date":  "2026-12-25T15:03:33Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/tag/v0.1.2",
+                         "notes":  "Behoben: Der Host stürzte ab, wenn man das Plugin entfernte, während es noch den Szenen-Katalog lud.",
+                         "notes_en":  "- Fixed a crash of the host when the plugin was removed while it was still loading the scene catalog\n- Built and tested locally",
                          "assets":  [
                                         {
                                             "name":  "FHVisuals-Linux.vst3.zip",
-                                            "size":  7746017,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.1/FHVisuals-Linux.vst3.zip"
+                                            "size":  7749940,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHVisuals-Standalone-Linux.zip",
-                                            "size":  7540573,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.1/FHVisuals-Standalone-Linux.zip"
+                                            "size":  7546937,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals-Standalone-Linux.zip"
                                         },
                                         {
                                             "name":  "FHVisuals-Standalone.zip",
-                                            "size":  5910861,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.1/FHVisuals-Standalone.zip"
+                                            "size":  5908315,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals-Standalone.zip"
                                         },
                                         {
                                             "name":  "FHVisuals.vst3.zip",
-                                            "size":  6051580,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.1/FHVisuals.vst3.zip"
+                                            "size":  6050752,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-visuals/releases/download/v0.1.2/FHVisuals.vst3.zip"
                                         }
                                     ]
                      },
