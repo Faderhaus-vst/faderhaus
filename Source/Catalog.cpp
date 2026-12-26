@@ -36,15 +36,17 @@ namespace Catalog
                     if (o.toString().containsChar ('/'))
                         p.oldInstalls.addIfNotAlreadyThere (o.toString());
 
-            if (Platform::isLinux)
+            if (! Platform::isWindows)
             {
-                // Dateinamen nach fester Regel (Platform::assetName); Ausnahmen im Katalog unter "linux": { "asset", "exe" }.
-                // Frühere Namen und Orte gab es unter Linux nie.
-                const auto own = v["linux"];
+                // Dateinamen nach fester Regel (Platform::assetName); Ausnahmen im Katalog unter "linux" bzw. "mac": { "asset", "exe" }.
+                // Frühere Namen und Orte gab es dort nie.
+                const auto own = v[Platform::isMac ? "mac" : "linux"];
                 p.asset = own["asset"].toString().isNotEmpty() ? own["asset"].toString() : Platform::assetName (p.asset);
                 p.exe   = own["exe"].toString().isNotEmpty()   ? own["exe"].toString()   : Platform::exeName (p.exe);
                 p.oldBundles.clear();
                 p.oldInstalls.clear();
+                if (Platform::isMac)
+                    p.folder.clear();   // X.app liegt direkt in ~/Applications
             }
             return p;
         }
@@ -93,6 +95,12 @@ namespace Catalog
 
             p.app        = parsePart (v["app"]);
             p.vst3       = parsePart (v["vst3"]);
+            if (Platform::isMac && p.vst3.isUsed())
+            {
+                // Audio Unit: dasselbe Plugin, Dateiname nach fester Regel (Release ohne diese Datei: gibt es dort nur als VST3)
+                p.au.bundle = p.vst3.bundle.upToLastOccurrenceOf (".", false, false) + ".component";
+                p.au.asset = p.vst3.asset.replace (".vst3.zip", ".component.zip", true);
+            }
             p.standalone = parsePart (v["standalone"]);
 
             const bool hasPart = p.app.isUsed() || p.vst3.isUsed() || p.standalone.isUsed();

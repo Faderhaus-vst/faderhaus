@@ -133,6 +133,9 @@ void StudioPage::run()
        #if JUCE_LINUX
         Installer::getDefaultVst3Folder().getParentDirectory(),   // ~/.vst3
         File ("/usr/lib/vst3"), File ("/usr/local/lib/vst3"),
+       #elif JUCE_MAC
+        Installer::getDefaultVst3Folder().getParentDirectory(),   // ~/Library/Audio/Plug-Ins/VST3
+        File ("/Library/Audio/Plug-Ins/VST3"),
        #else
         File ("C:\\Program Files\\Common Files\\VST3"), // Standard aller DAWs, inkl. Unterordner
        #endif
@@ -170,7 +173,8 @@ void StudioPage::run()
         if (! folder.isDirectory())
             continue;
 
-        for (const auto& entry : RangedDirectoryIterator (folder, true, Platform::isLinux ? "*.so" : "*.dll", File::findFiles))
+        for (const auto& entry : RangedDirectoryIterator (folder, true, Platform::isMac ? "*.vst" : Platform::isLinux ? "*.so" : "*.dll",
+                                                            Platform::isMac ? File::findDirectories : File::findFiles))
         {
             if (threadShouldExit())
                 return;

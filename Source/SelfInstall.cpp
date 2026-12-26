@@ -32,6 +32,13 @@ namespace SelfInstall
     {
         Paths p;
         p.programs  = Platform::programsRoot();
+       #if JUCE_MAC
+        // Üblich ist /Applications; wer dort nicht schreiben darf, bekommt ~/Applications
+        const File shared ("/Applications");
+        const bool inHome = p.programs.getChildFile ("Faderhaus.app").isDirectory();
+        if (shared.getChildFile ("Faderhaus.app").isDirectory() || (! inHome && shared.hasWriteAccess()))
+            p.programs = shared;
+       #endif
         p.startMenu = Platform::startMenuRoot();
         p.desktop   = File::getSpecialLocation (File::userDesktopDirectory);
         return p;
@@ -47,7 +54,7 @@ namespace SelfInstall
         return p;
     }
 
-    File installedExe (const Paths& p) { return p.programs.getChildFile ("Faderhaus").getChildFile (Platform::exeName ("Faderhaus.exe")); }
+    File installedExe (const Paths& p) { return Platform::isMac ? p.programs.getChildFile (Platform::exeName ("Faderhaus.exe")) : p.programs.getChildFile ("Faderhaus").getChildFile (Platform::exeName ("Faderhaus.exe")); }
 
     bool isInstalledCopy (const File& exe, const Paths& p) { return exe == installedExe (p); }
 
@@ -62,6 +69,22 @@ namespace SelfInstall
     String install (const File& exe, bool desktopShortcut, const String& version, const Paths& p)
     {
         const auto target = installedExe (p);
+       #if JUCE_MAC
+        ignoreUnused (desktopShortcut, version);
+        const auto app = Platform::bundleOf (target), oldApp = app.getSiblingFile (app.getFileName() + ".old");
+        oldApp.deleteRecursively();
+        if (app.exists() && ! app.moveFileTo (oldApp))
+            return L ("Die installierte Fassung läuft noch oder ist gesperrt.", "The installed version is still running or locked.");
+        if (! Platform::copyBundle (Platform::bundleOf (exe), app))
+        {
+            app.deleteRecursively();
+            if (oldApp.exists())
+                oldApp.moveFileTo (app);
+            return L ("Kopieren fehlgeschlagen nach ", "Copying failed to ") + app.getFullPathName();
+        }
+        oldApp.deleteRecursively();
+        return {};
+       #endif
         if (! target.getParentDirectory().createDirectory().wasOk())
             return L ("Ordner konnte nicht angelegt werden: ", "Could not create the folder: ") + target.getParentDirectory().getFullPathName();
 
@@ -161,6 +184,12 @@ namespace SelfInstall
             WindowsRegistry::deleteKey (String (uninstallKey).dropLastCharacters (1));
        #endif
 
+       #if JUCE_MAC
+        if (installed == installedExe (p))   // nur die eigene App, nie einen anderen Pfad
+            Platform::deleteFolderAfterExit (Platform::bundleOf (installed));
+        return;
+       #endif
+
         // Nur den eigenen Ordner "Faderhaus" löschen, nie einen anderen Pfad
         const auto folder = installed.getParentDirectory();
         if (folder.getFileName() != "Faderhaus" || folder.getParentDirectory() != p.programs)
@@ -192,6 +221,30 @@ namespace SelfInstall
         dir.deleteRecursively();
         dir.createDirectory();
         const auto p = Paths::forTesting (dir);
+
+       #if JUCE_MAC
+        {
+            const auto copy = dir.getChildFile ("Downloads/Faderhaus.app/Contents/MacOS/Faderhaus");
+            check (Platform::copyBundle (Platform::bundleOf (exe), Platform::bundleOf (copy)) && copy.existsAsFile(), "Bundle kopiert");
+            const auto placed = installedExe (p);
+            check (classify (copy, version, p) == Situation::notInstalled, "nichts installiert -> Dialog");
+            const auto problem = install (copy, false, version, p);
+            check (problem.isEmpty() && placed.existsAsFile(), "installieren: " + (problem.isEmpty() ? placed.getFullPathName() : problem));
+            check (Platform::getFileVersion (placed) == version, "Version aus Info.plist: " + Platform::getFileVersion (placed));
+            check (classify (copy, version, p) == Situation::sameVersion && classify (placed, version, p) == Situation::isInstalled, "installierte Fassung erkannt");
+            check (install (copy, false, version, p).isEmpty() && ! p.programs.getChildFile ("Faderhaus.app.old").exists(), "ersetzt, kein Rest");
+            ChildProcess sign;
+            sign.start (StringArray { "/usr/bin/codesign", "--verify", "--deep", "--strict", Platform::bundleOf (placed).getFullPathName() });
+            const auto output = sign.readAllProcessOutput();
+            check (sign.getExitCode() == 0, "Signatur nach dem Kopieren gueltig " + output);
+            check (! Platform::isFileInUse (placed), "Kopie laeuft nicht");
+            check (Platform::isFileInUse (exe), "laufende Fassung erkannt");
+            report << (allOk ? "\nALLES OK\n" : "\nFEHLER\n");
+            dir.getChildFile ("installtest.txt").replaceWithText (report);
+            return allOk;
+        }
+       #endif
+
         const auto download = dir.getChildFile ("Downloads").getChildFile (Platform::exeName ("Faderhaus.exe"));
         download.getParentDirectory().createDirectory();
         exe.copyFileTo (download);

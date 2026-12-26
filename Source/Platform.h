@@ -2,33 +2,57 @@
 
 #include <juce_core/juce_core.h>
 
-/** Kleine Systemhelfer, getrennt vom Rest. Windows: Platform.cpp (nur dort <windows.h>), Linux: PlatformLinux.cpp. */
+/** Kleine Systemhelfer, getrennt vom Rest. Windows: Platform.cpp (nur dort <windows.h>), Linux: PlatformLinux.cpp, macOS: PlatformMac.mm. */
 namespace Platform
 {
    #if JUCE_LINUX
-    constexpr bool isLinux = true;
+    constexpr bool isLinux = true, isMac = false;
     constexpr const char* shortcutSuffix = ".desktop";
+    constexpr const char* systemName = "Linux";
+    constexpr const char* vst3Root = "~/.vst3";
+   #elif JUCE_MAC
+    constexpr bool isLinux = false, isMac = true;
+    constexpr const char* shortcutSuffix = ".alias";   // werden hier nie angelegt
+    constexpr const char* systemName = "macOS";
+    constexpr const char* vst3Root = "~/Library/Audio/Plug-Ins/VST3";
    #else
-    constexpr bool isLinux = false;
+    constexpr bool isLinux = false, isMac = false;
     constexpr const char* shortcutSuffix = ".lnk";
+    constexpr const char* systemName = "Windows";
+    constexpr const char* vst3Root = "C:\\Program Files\\Common Files\\VST3";
    #endif
+    constexpr bool isWindows = ! isLinux && ! isMac;
 
-    /** Programmdatei auf diesem System: "Faderhaus.exe" unter Windows, "Faderhaus" unter Linux. */
+    /** Programmdatei auf diesem System: "Faderhaus.exe" unter Windows, "Faderhaus" unter Linux, "Faderhaus.app/Contents/MacOS/Faderhaus" unter macOS. */
     inline juce::String exeName (const juce::String& windowsName)
     {
-        return isLinux && windowsName.endsWithIgnoreCase (".exe") ? windowsName.dropLastCharacters (4) : windowsName;
+        if (isWindows || ! windowsName.endsWithIgnoreCase (".exe"))
+            return windowsName;
+        const auto name = windowsName.dropLastCharacters (4);
+        return isMac ? name + ".app/Contents/MacOS/" + name : name;
     }
 
     /** Release-Datei für dieses System. Linux-Dateien heißen wie die von Windows, mit "-Linux" vor der Endung:
-        "PB.EQ.vst3.zip" -> "PB.EQ-Linux.vst3.zip", "X-Standalone.zip" -> "X-Standalone-Linux.zip", "X.exe" -> "X-Linux.zip". */
+        "PB.EQ.vst3.zip" -> "PB.EQ-Linux.vst3.zip", "X-Standalone.zip" -> "X-Standalone-Linux.zip", "X.exe" -> "X-Linux.zip"; macOS ebenso mit "-Mac". */
     juce::String assetName (const juce::String& windowsAsset);
 
     /** Nachbardatei "<Name><tag><Endung>", z.B. Faderhaus.old.exe (Linux: Faderhaus.old). */
     inline juce::File siblingWithTag (const juce::File& f, const juce::String& tag)
     {
-        return isLinux ? f.getSiblingFile (f.getFileName() + tag)
+        return ! isWindows ? f.getSiblingFile (f.getFileName() + tag)
                        : f.getSiblingFile (f.getFileNameWithoutExtension() + tag + f.getFileExtension());
     }
+
+   #if JUCE_MAC
+    /** Das ganze Bundle (X.app, X.vst3) zu einer Datei darin, sonst die Datei selbst. */
+    juce::File bundleOf (const juce::File& program);
+    /** Zip entpacken bzw. Bundle kopieren, mit Rechten, Verknüpfungen und gültiger Signatur. */
+    bool unpack (const juce::File& zip, const juce::File& folder);
+    bool copyBundle (const juce::File& from, const juce::File& to);
+    bool launch (const juce::File& program, const juce::String& args = {});
+   #else
+    inline bool launch (const juce::File& program, const juce::String& args = {})  { return program.startAsProcess (args); }
+   #endif
 
    #if JUCE_WINDOWS
     /** Ordner im Explorer verstecken (unter Linux genügt der Punkt am Namensanfang). */
@@ -55,7 +79,7 @@ namespace Platform
         und Faderhaus fragt nie nach einer Installation. Sonst leer. */
     inline juce::File portableDataFolder()
     {
-        const auto exe = juce::File::getSpecialLocation (juce::File::currentExecutableFile);
+        const auto exe = juce::File::getSpecialLocation (isMac ? juce::File::currentApplicationFile : juce::File::currentExecutableFile);
         return exe.getSiblingFile ("portable.txt").existsAsFile() ? exe.getSiblingFile ("Data") : juce::File();
     }
     /** Verschlüsselt Text mit dem Windows-Benutzerkonto (DPAPI). Ergebnis ist Base64, leer bei Fehler. */

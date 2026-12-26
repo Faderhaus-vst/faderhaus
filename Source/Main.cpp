@@ -6,7 +6,7 @@
 #include "GenreCover.h"
 #include "SelfInstall.h"
 #include "BinaryData.h"
-#if JUCE_LINUX
+#if JUCE_LINUX || JUCE_MAC
  #include <unistd.h>
 #endif
 
@@ -70,7 +70,7 @@ public:
         : DocumentWindow (name, pb::T().alu.plateTop, DocumentWindow::allButtons), props (p), dataDir (dir)
     {
         starttime::mark ("Fenster: DocumentWindow fertig");
-       #if JUCE_LINUX
+       #if JUCE_LINUX || JUCE_MAC
         // Rahmen und Titelleiste kommen von der Desktop-Umgebung (Verschieben, Andocken, Größe ändern je nach Fenstermanager)
         setUsingNativeTitleBar (true);
        #else
@@ -281,7 +281,7 @@ public:
         Fassung soll sich beenden. Der Einstellungsordner bleibt dabei gleich. */
     static bool moveToFaderhausFolder (const File& exe, const String& commandLine)
     {
-        if (Platform::isLinux || commandLine.contains ("--snapshot") || commandLine.contains ("--selftest"))
+        if (! Platform::isWindows || commandLine.contains ("--snapshot") || commandLine.contains ("--selftest"))
             return false;   // alte Namen gab es nur unter Windows
 
         const auto programs = Platform::programsRoot();
@@ -445,7 +445,12 @@ public:
         starttime::mark ("LookAndFeel fertig");
         // Rest eines Selbst-Updates entfernen
         const auto exe = File::getSpecialLocation (File::currentExecutableFile);
+       #if JUCE_MAC
+        const auto app = Platform::bundleOf (exe);
+        app.getSiblingFile (app.getFileName() + ".old").deleteRecursively();
+       #else
         Platform::siblingWithTag (exe, ".old").deleteFile();
+       #endif
 
         // Umzug vom alten Namen: Programs\Plugin Launcher bzw. Programs\Faderhaus -> Programs\Faderhaus\Faderhaus.exe,
         // damit Windows überall "Faderhaus" zeigt (Explorer, Startmenü, Verknüpfungen)
@@ -954,7 +959,7 @@ private:
         // Läuft die installierte und diese hier ist keine neuere: nur nach vorn holen (Befehlszeile geht mit)
         const auto bringInstalledToFront = [&]
         {
-            if (running) installed.startAsProcess (rest);      // reicht an die laufende weiter
+            if (running) Platform::launch (installed, rest);      // reicht an die laufende weiter
             else         SelfInstall::startAfterExit (installed, rest);
             return true;
         };
@@ -980,7 +985,7 @@ private:
             {
                 if (running)
                 {
-                    installed.startAsProcess ("--quit-for-install");
+                    Platform::launch (installed, "--quit-for-install");
                     for (int i = 0; i < 60 && Platform::isFileInUse (installed); ++i)
                         Thread::sleep (250);
                     if (Platform::isFileInUse (installed))
@@ -1059,16 +1064,23 @@ private:
         const auto paths = SelfInstall::Paths::real();
         ConfirmDialog::Options o;
         o.title = L ("Faderhaus installieren", "Install Faderhaus");
-        o.message = Platform::isLinux ? L ("Faderhaus bekommt einen festen Platz auf diesem PC und einen Eintrag im Anwendungsmenü. Updates kommen danach automatisch dorthin. Admin-Rechte sind nicht nötig.",
+        o.message = Platform::isMac ? L ("Faderhaus kommt in den Programme-Ordner. Updates kommen danach automatisch dorthin.",
+                       "Faderhaus moves to the Applications folder. Updates then arrive there automatically.")
+                  : Platform::isLinux ? L ("Faderhaus bekommt einen festen Platz auf diesem PC und einen Eintrag im Anwendungsmenü. Updates kommen danach automatisch dorthin. Admin-Rechte sind nicht nötig.",
                        "Faderhaus gets a permanent place on this PC and an entry in the applications menu. Updates then arrive there automatically. No admin rights needed.")
                   : L ("Faderhaus bekommt einen festen Platz auf diesem PC und einen Eintrag im Startmenü. Updates kommen danach automatisch dorthin. Admin-Rechte sind nicht nötig.",
                        "Faderhaus gets a permanent place on this PC and a Start menu entry. Updates then arrive there automatically. No admin rights needed.");
         // Pfad ab "AppData" (der volle passt nicht in die Zeile; der Benutzerordner sagt hier nichts)
+       #if JUCE_MAC
+        const auto folder = Platform::bundleOf (SelfInstall::installedExe (paths)).getFullPathName();
+       #else
         const auto folder = SelfInstall::installedExe (paths).getParentDirectory().getFullPathName();
+       #endif
         const int cut = folder.indexOfIgnoreCase ("\\AppData\\");
         o.paths = { { L ("Ziel", "Location"), cut > 0 ? L ("…", "…") + folder.substring (cut) : folder } };
-        o.checkText = L ("Verknüpfung auf dem Desktop", "Desktop shortcut");
-        o.checked = ! Platform::isLinux;   // viele Linux-Desktops zeigen keine Symbole
+        if (! Platform::isMac)
+            o.checkText = L ("Verknüpfung auf dem Desktop", "Desktop shortcut");
+        o.checked = Platform::isWindows;   // viele Linux-Desktops zeigen keine Symbole
         o.confirmText = L ("Installieren", "Install");
         o.cancelText = L ("Ohne Installation starten", "Run without installing");
         o.dangerous = false;
@@ -1139,19 +1151,26 @@ private:
     {
         ConfirmDialog::Options o;
         o.title = L ("Faderhaus ist installiert", "Faderhaus is installed");
-        o.message = Platform::isLinux ? L ("Du findest Faderhaus jetzt im Anwendungsmenü. Die heruntergeladene Datei brauchst du nicht mehr.",
+        o.message = Platform::isMac ? L ("Du findest Faderhaus jetzt im Programme-Ordner. Die heruntergeladene Datei brauchst du nicht mehr.",
+                       "You'll find Faderhaus in the Applications folder now. You no longer need the downloaded file.")
+                  : Platform::isLinux ? L ("Du findest Faderhaus jetzt im Anwendungsmenü. Die heruntergeladene Datei brauchst du nicht mehr.",
                        "You'll find Faderhaus in the applications menu now. You no longer need the downloaded file.")
                   : L ("Du findest Faderhaus jetzt im Startmenü. Die heruntergeladene Datei brauchst du nicht mehr.",
                        "You'll find Faderhaus in the Start menu now. You no longer need the downloaded file.");
         o.paths = { { L ("Datei", "File"), download.getFileName() } };
-        o.confirmText = L ("In den Papierkorb", Platform::isLinux ? "Move to Trash" : "Move to Recycle Bin");
+        o.confirmText = L ("In den Papierkorb", ! Platform::isWindows ? "Move to Trash" : "Move to Recycle Bin");
         o.cancelText = L ("Behalten", "Keep");
         o.dangerous = false;
         o.focusConfirm = true;
         mainWindow->content->ask (o, [download, showOnly] (bool remove, bool)
         {
+           #if JUCE_MAC
+            if (remove && ! showOnly)
+                Platform::bundleOf (download).moveToTrash();
+           #else
             if (remove && ! showOnly)
                 download.moveToTrash();
+           #endif
         });
     }
 
@@ -1727,7 +1746,9 @@ private:
         return allOk;
     }
 
-   #if JUCE_LINUX
+   #if JUCE_MAC
+#include "MacSelfTest.inc"
+   #elif JUCE_LINUX
 #include "LinuxSelfTest.inc"
    #else
     /** Entwickler-Test ohne Netz/Token:

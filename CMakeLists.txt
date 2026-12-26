@@ -27,7 +27,19 @@ else()
     set(FADERHAUS_LINUX FALSE)
 endif()
 
+# macOS: eine Datei für Apple-Chips und Intel (muss vor project() stehen, daher beim Aufruf:
+#   cmake -G Ninja -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0)
+if(APPLE)
+    enable_language(OBJCXX)
+    set(FADERHAUS_PLATFORM_SOURCE Source/PlatformMac.mm)
+elseif(FADERHAUS_LINUX)
+    set(FADERHAUS_PLATFORM_SOURCE Source/PlatformLinux.cpp)
+else()
+    set(FADERHAUS_PLATFORM_SOURCE Source/Platform.cpp)
+endif()
+
 juce_add_gui_app(PluginLauncher
+    BUNDLE_ID "com.faderhaus.app"
     PRODUCT_NAME "Faderhaus"
     COMPANY_NAME "Faderhaus"
     ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Resources/faderhaus-icon-256.png"
@@ -100,7 +112,7 @@ target_sources(PluginLauncher
         Source/PublicIndex.cpp
         Source/Installer.cpp
         Source/SelfInstall.cpp
-        $<IF:$<BOOL:${FADERHAUS_LINUX}>,Source/PlatformLinux.cpp,Source/Platform.cpp>
+        ${FADERHAUS_PLATFORM_SOURCE}
         Source/Overlay.cpp
         Source/PluginFinder.cpp
         Source/ui/PbPaint.cpp

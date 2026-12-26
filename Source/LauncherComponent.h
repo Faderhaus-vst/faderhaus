@@ -75,6 +75,8 @@ public:
     // Release-Datei von Faderhaus selbst (Download und Selbst-Update); seit 2.1.2 "Faderhaus.exe"
    #if JUCE_LINUX
     static constexpr const char* launcherAsset = "Faderhaus-Linux.tar.gz";
+   #elif JUCE_MAC
+    static constexpr const char* launcherAsset = "Faderhaus-Mac.zip";
    #else
     static constexpr const char* launcherAsset = "Faderhaus.exe";
    #endif
@@ -220,6 +222,7 @@ private:
     void redetect (int index);
 
     void install (int index);
+    void installAudioUnit (int index);                                         // "…" › Audio Unit installieren (nur macOS)
     void installStandalone (int index);                                        // "…" › Standalone installieren
     void installParts (int index, std::vector<Installer::PartKind> kinds);
     void uninstallStandalone (int index);

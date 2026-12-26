@@ -28,7 +28,9 @@ namespace Installer
 
         File vst3Binary (const File& bundle)
         {
-           #if JUCE_LINUX
+           #if JUCE_MAC
+            return bundle.getChildFile ("Contents").getChildFile ("MacOS").getChildFile (bundle.getFileNameWithoutExtension());
+           #elif JUCE_LINUX
             return bundle.getChildFile ("Contents").getChildFile ("x86_64-linux").getChildFile (bundle.getFileNameWithoutExtension() + ".so");
            #endif
             // Windows-VST3: <Name>.vst3/Contents/x86_64-win/<Name>.vst3 (eine DLL mit Versions-Ressource)
@@ -111,8 +113,8 @@ namespace Installer
         {
             if (testRoot != File())
                 return testRoot.getChildFile ("Common Files").getChildFile ("VST3");
-           #if JUCE_LINUX
-            return File::getSpecialLocation (File::userHomeDirectory).getChildFile (".vst3");   // durchsucht jede DAW, gehört dem Benutzer
+           #if JUCE_LINUX || JUCE_MAC
+            return File::getSpecialLocation (File::userHomeDirectory).getChildFile (String (Platform::vst3Root).substring (2));   // durchsucht jede DAW, gehört dem Benutzer
            #endif
             const auto common = SystemStats::getEnvironmentVariable ("CommonProgramFiles", "C:\\Program Files\\Common Files");
             return File (common).getChildFile ("VST3");
@@ -121,6 +123,12 @@ namespace Installer
 
     File getDefaultVst3Folder()        { return commonVst3().getChildFile ("Faderhaus"); }
     File getLegacyVst3Folder()       { return commonVst3().getChildFile ("Patchbay"); }
+
+    File getComponentsFolder()
+    {
+        return testRoot != File() ? testRoot.getChildFile ("Components")
+                                  : File::getSpecialLocation (File::userHomeDirectory).getChildFile ("Library/Audio/Plug-Ins/Components");
+    }
 
     File getOldVst3Folder()
     {
@@ -250,6 +258,7 @@ namespace Installer
         {
             case PartKind::app:        return p.app;
             case PartKind::vst3:       return p.vst3;
+            case PartKind::au:         return p.au;
             case PartKind::standalone: break;
         }
 
@@ -259,6 +268,9 @@ namespace Installer
     File getTarget (const Product& p, PartKind kind)
     {
         const auto& part = getPart (p, kind);
+
+        if (kind == PartKind::au)
+            return getComponentsFolder().getChildFile (part.bundle);
 
         const auto adopted = getAdopted (p.id);
 
@@ -372,6 +384,13 @@ namespace Installer
             }
         }
 
+        if (p.au.isUsed())
+            if (const auto bundle = getTarget (p, PartKind::au); bundle.isDirectory())
+            {
+                result.au = true;
+                consider (Platform::getFileVersion (vst3Binary (bundle)));
+            }
+
         if (p.standalone.isUsed())
         {
             const auto exe = getTarget (p, PartKind::standalone);
@@ -421,6 +440,27 @@ namespace Installer
     }
 
     namespace {
+   #if JUCE_MAC
+    Result installAudioUnit (const Product& p, const File& downloaded)
+    {
+        const auto target = getTarget (p, PartKind::au);
+        if (Platform::isFileInUse (vst3Binary (target)))
+            return Result::failure (p.name + L (" ist gerade in einem Programm geladen (Logic, GarageBand ...). Bitte dort schließen und erneut versuchen.", " is currently loaded in another program (Logic, GarageBand ...). Please close it there and try again."));
+
+        const auto temp = makeTempFolder();
+        Result result = Result::failure (L ("Entpacken fehlgeschlagen.", "Unpacking failed."));
+        if (ZipFile (downloaded).getNumEntries() > 0 && Platform::unpack (downloaded, temp))
+        {
+            const auto source = findInside (temp, p.au.bundle, true);
+            result = source == File() ? Result::failure (L ("Im Zip fehlt ", "The zip is missing ") + p.au.bundle + ".")
+                                      : replaceWith (target, source);
+        }
+        temp.deleteRecursively();
+        return result;
+    }
+
+   #endif
+
     Result installPart (const Product& p, PartKind kind, const File& downloaded)
     {
         const auto& part = getPart (p, kind);
@@ -428,6 +468,11 @@ namespace Installer
 
         if (! downloaded.existsAsFile())
             return Result::failure (L ("Download fehlt.", "Download missing."));
+
+       #if JUCE_MAC
+        if (kind == PartKind::au)
+            return installAudioUnit (p, downloaded);
+       #endif
 
         // VST3-Ordner beim ersten Mal mit Admin-Freigabe anlegen (übernommen: dort, wo es liegt)
         if (kind == PartKind::vst3 && isAdopted (p, kind))
@@ -469,9 +514,30 @@ namespace Installer
             ZipFile zip (downloaded);
             if (zip.getNumEntries() == 0)
                 result = Result::failure (L ("Die Release-Datei ist kein gültiges Zip.", "The release file is not a valid zip."));
+           #if JUCE_MAC
+            else if (! Platform::unpack (downloaded, temp))
+                result = Result::failure (L ("Entpacken fehlgeschlagen.", "Unpacking failed."));
+           #else
             else if (auto r = zip.uncompressTo (temp, true); r.failed())
                 result = Result::failure (L ("Entpacken fehlgeschlagen: ", "Unpacking failed: ") + r.getErrorMessage());
+           #endif
         }
+
+       #if JUCE_MAC
+        // Programme sind Bundles: das ganze X.app ersetzen
+        if (kind != PartKind::vst3)
+        {
+            if (result.ok)
+            {
+                const auto app = Platform::bundleOf (target);
+                const auto source = findInside (temp, app.getFileName(), true);
+                result = source == File() ? Result::failure (L ("Im Zip fehlt ", "The zip is missing ") + app.getFileName() + ".")
+                                          : replaceWith (app, source);
+            }
+            temp.deleteRecursively();
+            return result;
+        }
+       #endif
 
         if (result.ok)
         {
@@ -515,7 +581,7 @@ namespace Installer
 
     Result uninstall (const Product& p)
     {
-        return uninstallParts (p, { PartKind::app, PartKind::vst3, PartKind::standalone });
+        return uninstallParts (p, { PartKind::app, PartKind::vst3, PartKind::standalone, PartKind::au });
     }
 
     Result uninstallParts (const Product& p, std::vector<PartKind> kinds)
@@ -533,8 +599,7 @@ namespace Installer
             if (! target.exists())
                 continue;
 
-            const auto inUse = kind == PartKind::vst3 ? Platform::isFileInUse (vst3Binary (target))
-                                                      : Platform::isFileInUse (target);
+            const auto inUse = Platform::isFileInUse (versionFileOf (kind, target));
             if (inUse)
             {
                 problems.add (target.getFileName() + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
@@ -545,12 +610,33 @@ namespace Installer
             // anderes liegen, das nicht zu uns gehört
             if (isAdopted (p, kind))
             {
+               #if JUCE_MAC
+                if (! Platform::bundleOf (target).moveToTrash())
+                    problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + target.getFullPathName());
+                continue;
+               #endif
                 if (! target.moveToTrash() && ! target.deleteRecursively())
                     problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + target.getFullPathName());
                 else if (kind != PartKind::vst3 && target.getParentDirectory().getNumberOfChildFiles (File::findFilesAndDirectories) == 0)
                     target.getParentDirectory().deleteFile();
                 continue;
             }
+
+            if (kind == PartKind::au)
+            {
+                if (! target.deleteRecursively())
+                    problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + target.getFullPathName());
+                continue;
+            }
+
+           #if JUCE_MAC
+            if (kind != PartKind::vst3)
+            {
+                if (const auto app = Platform::bundleOf (target); ! app.deleteRecursively())
+                    problems.add (L ("Konnte nicht entfernen: ", "Could not remove: ") + app.getFullPathName());
+                continue;
+            }
+           #endif
 
             if (kind != PartKind::vst3)
                 Platform::writeFileVersion (target, {});
@@ -612,9 +698,16 @@ namespace Installer
     void cleanUpLeftovers (const std::vector<Product>& products)
     {
         for (auto& p : products)
-            for (auto kind : { PartKind::app, PartKind::vst3, PartKind::standalone })
+            for (auto kind : { PartKind::app, PartKind::vst3, PartKind::standalone, PartKind::au })
                 if (getPart (p, kind).isUsed())
-                    oldSiblingFor (getTarget (p, kind)).deleteRecursively();
+                {
+                   #if JUCE_MAC
+                    const auto target = Platform::bundleOf (getTarget (p, kind));
+                   #else
+                    const auto target = getTarget (p, kind);
+                   #endif
+                    oldSiblingFor (target).deleteRecursively();
+                }
     }
 
     //==============================================================================
@@ -819,6 +912,7 @@ namespace Installer
         const auto a = getAdopted (p.id);
         return kind == PartKind::vst3 ? a.vst3Folder != File()
              : kind == PartKind::app  ? a.appExe != File()
+             : kind == PartKind::au   ? false
                                       : a.standaloneExe != File();
     }
 
@@ -864,7 +958,7 @@ namespace Installer
 
     File versionFileOf (PartKind kind, const File& location)
     {
-        return kind == PartKind::vst3 ? vst3Binary (location) : location;
+        return kind == PartKind::vst3 || kind == PartKind::au ? vst3Binary (location) : location;
     }
 
     bool isManagedLocation (const Product& p, PartKind kind, const File& f)
@@ -942,6 +1036,11 @@ namespace Installer
             return Result::success();
         if (Platform::isFileInUse (versionFileOf (kind, found)))
             return Result::failure (found.getFileName() + L (" wird gerade benutzt - bitte das Programm schließen.", " is in use - please close the program."));
+       #if JUCE_MAC
+        if (const auto bundle = Platform::bundleOf (found); bundle != found)
+            return bundle.moveToTrash() ? Result::success()
+                                        : Result::failure (L ("Konnte nicht in den Papierkorb legen: ", "Could not move to the Trash: ") + bundle.getFullPathName());
+       #endif
         return found.moveToTrash() ? Result::success()
                                    : Result::failure (L ("Konnte nicht in den Papierkorb legen: ", "Could not move to the Recycle Bin: ") + found.getFullPathName());
     }

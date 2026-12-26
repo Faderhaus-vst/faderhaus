@@ -27,6 +27,7 @@ namespace
         StringArray parts;
         if (p.app.isUsed())        parts.add ("App");
         if (p.vst3.isUsed())       parts.add ("VST3");
+        if (p.au.isUsed())         parts.add ("AU");
         if (p.standalone.isUsed()) parts.add ("Standalone");
         return parts.joinIntoString (String::fromUTF8 ("  ·  "));
     }
@@ -35,6 +36,7 @@ namespace
     {
         std::vector<Installer::PartKind> kinds;
         if (p.vst3.isUsed())       kinds.push_back (Installer::PartKind::vst3);
+        if (p.au.isUsed())         kinds.push_back (Installer::PartKind::au);
         if (p.standalone.isUsed()) kinds.push_back (Installer::PartKind::standalone);
         if (p.app.isUsed())        kinds.push_back (Installer::PartKind::app);
         return kinds;
@@ -71,7 +73,7 @@ ProductEntry::Action ProductEntry::primaryAction() const
     }
     else if (! installed.any() && otherSystemOnly)
     {
-        a.text = L ("Noch nicht für Linux", "Not on Linux yet");
+        a.text = L ("Noch nicht für ", "Not on ") + String (Platform::systemName) + L ("", " yet");
         a.enabled = false;
     }
     else if (! installed.any())
@@ -612,7 +614,7 @@ String LauncherComponent::shortPathOf (const File& f) const
     bits.removeEmptyStrings();
     if (bits.size() <= 5)
         return f.getFullPathName();
-    return (Platform::isLinux ? sep : String()) + bits[0] + sep + String::fromUTF8 ("…") + sep
+    return (! Platform::isWindows ? sep : String()) + bits[0] + sep + String::fromUTF8 ("…") + sep
          + bits[bits.size() - 3] + sep + bits[bits.size() - 2] + sep + bits[bits.size() - 1];
 }
 
@@ -1573,9 +1575,16 @@ void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, co
             e.release = *rel;
             e.otherSystemOnly = false;
 
-            if (Platform::isLinux)
+            // Audio Unit nur anbieten und anzeigen, wenn dieses Release eine hat (oder schon eine installiert ist)
+            if (Platform::isMac && e.product.vst3.isUsed() && ! e.installed.au)
             {
-                // Dieses Release gibt es (noch) nur für Windows: Teile ohne Linux-Datei zählen nicht
+                const auto asset = e.product.vst3.asset.replace (".vst3.zip", ".component.zip", true);
+                e.product.au.asset = rel->findAsset (asset) != nullptr ? asset : String();
+            }
+
+            if (! Platform::isWindows)
+            {
+                // Dieses Release gibt es (noch) nicht für dieses System: Teile ohne passende Datei zählen nicht
                 const auto kinds = usedParts (e.product);
                 e.otherSystemOnly = std::none_of (kinds.begin(), kinds.end(), [&] (auto kind)
                 {
@@ -1586,7 +1595,7 @@ void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, co
                     e.release.reset();
                     if (! e.busy)
                     {
-                        e.message = L ("Für Linux noch nicht veröffentlicht.", "Not published for Linux yet.");
+                        e.message = L ("Für ", "Not published for ") + String (Platform::systemName) + L (" noch nicht veröffentlicht.", " yet.");
                         e.isError = false;
                     }
                 }
@@ -1619,7 +1628,7 @@ void LauncherComponent::applyIndex (const PublicIndex::Index& index, bool ok, co
     {
         launcherRelease = *launcher;
         if (! selfUpdating && GitHub::compareVersions (launcher->version, JUCE_APPLICATION_VERSION_STRING) > 0
-            && (! Platform::isLinux || launcher->findAsset (launcherAsset) != nullptr))
+            && (Platform::isWindows || launcher->findAsset (launcherAsset) != nullptr))
             setBanner (BannerKind::update, L ("Ein Faderhaus-Update ist verfügbar.", "A Faderhaus update is available."),
                        "Version " + launcher->version + L (" – Faderhaus startet danach neu.", " – Faderhaus restarts afterwards."),
                        L ("Aktualisieren", "Update"), [this] { startSelfUpdate(); }, {}, nullptr, true);
@@ -1664,7 +1673,7 @@ void LauncherComponent::launch (int index)
 {
     auto& e = entries[(size_t) index];
 
-    if (e.installed.launchable.startAsProcess())
+    if (Platform::launch (e.installed.launchable))
     {
         e.message = e.product.name + L (" gestartet.", " launched.");
         e.isError = false;
@@ -1690,12 +1699,30 @@ void LauncherComponent::install (int index)
         if (kind == Installer::PartKind::app
             || (kind == Installer::PartKind::vst3 && installsFormat ("vst3"))
             || (kind == Installer::PartKind::standalone && (installsFormat ("standalone") || e.installed.standalone))   // Update erneuert, was da ist
-            || (kind == Installer::PartKind::vst3 && e.installed.vst3))
+            || (kind == Installer::PartKind::vst3 && e.installed.vst3)
+            || (kind == Installer::PartKind::au && (installsFormat ("au") || e.installed.au)))
             kinds.push_back (kind);
+
+    // ältere Releases haben noch keine Audio Unit: dann nur VST3, kein Fehler
+    const auto dropMissingAu = [&]
+    {
+        if (e.release->findAsset (e.product.au.asset) == nullptr)
+            kinds.erase (std::remove (kinds.begin(), kinds.end(), Installer::PartKind::au), kinds.end());
+    };
+    dropMissingAu();
     if (kinds.empty())
+    {
         kinds = usedParts (e.product);
+        dropMissingAu();
+    }
 
     installParts (index, kinds);
+}
+
+void LauncherComponent::installAudioUnit (int index)
+{
+    if (isPositiveAndBelow (index, (int) entries.size()) && entries[(size_t) index].product.au.isUsed())
+        installParts (index, { Installer::PartKind::au });
 }
 
 void LauncherComponent::installStandalone (int index)
@@ -1832,16 +1859,17 @@ void LauncherComponent::uninstall (int index)
     const auto shortPath = [] (const File& f)
     {
         const String sep (File::getSeparatorString());
-        const auto full = f.getFullPathName() + (f.isDirectory() && ! f.getFileName().endsWithIgnoreCase (".vst3") ? sep : String());
+        const auto full = f.getFullPathName() + (f.isDirectory() && ! f.hasFileExtension (".vst3;.component") ? sep : String());
         auto bits = StringArray::fromTokens (full, sep, {});
         bits.removeEmptyStrings();
         if (bits.size() <= 4)
             return full;
-        return (Platform::isLinux ? sep : String()) + bits[0] + sep + String::fromUTF8 ("…") + sep
+        return (! Platform::isWindows ? sep : String()) + bits[0] + sep + String::fromUTF8 ("…") + sep
                + bits[bits.size() - 3] + sep + bits[bits.size() - 2] + sep + bits[bits.size() - 1]
                + (full.endsWith (sep) ? sep : String());
     };
     for (auto [kind, label, used] : { std::tuple<K, const char*, bool> { K::vst3, "VST3", entry.installed.vst3 },
+                                      { K::au, "Audio Unit", entry.installed.au },
                                       { K::standalone, "Standalone", entry.installed.standalone },
                                       { K::app, "App", entry.installed.app } })
         if (used)
@@ -1922,6 +1950,9 @@ void LauncherComponent::showMenu (int index, Component* target)
         else
             pb::addMenuItem (menu, 8, L ("Standalone installieren", "Install standalone"), ds::Icon::download, e.release.has_value() && ! e.busy);
     }
+    if (e.product.au.isUsed() && e.installed.any() && ! e.installed.au)
+        pb::addMenuItem (menu, 11, L ("Audio Unit installieren", "Install Audio Unit"), ds::Icon::download,
+                         e.release.has_value() && e.release->findAsset (e.product.au.asset) != nullptr && ! e.busy);
     menu.addSeparator();
     pb::addMenuItem (menu, 6, L ("Ordner öffnen", "Open folder"), ds::Icon::folder, e.installed.any());
     pb::addMenuItem (menu, 10, L ("Plugin suchen …", "Find plugin …"), ds::Icon::search, ! e.busy && pluginSearch == nullptr);
@@ -1942,6 +1973,7 @@ void LauncherComponent::showMenu (int index, Component* target)
                                 case 10: sp->searchForPlugins (index); break;
                                 case 3: sp->uninstall (index); break;
                                 case 8: sp->installStandalone (index); break;
+                                case 11: sp->installAudioUnit (index); break;
                                 case 9: sp->uninstallStandalone (index); break;
                                 case 4:
                                 {
@@ -2070,11 +2102,19 @@ StringArray LauncherComponent::getRepoNames() const
 
 bool LauncherComponent::installsFormat (const String& format) const
 {
+    if (format == "au")   // Audio Units: auf dem Mac von Anfang an dabei, sonst sehen Logic und GarageBand nichts
+        return Platform::isMac && props.getBoolValue ("audioUnits", true);
     return StringArray::fromTokens (props.getValue ("formats", "vst3"), ",", {}).contains (format);
 }
 
 void LauncherComponent::setInstallsFormat (const String& format, bool on)
 {
+    if (format == "au")
+    {
+        props.setValue ("audioUnits", on);
+        props.saveIfNeeded();
+        return;
+    }
     auto formats = StringArray::fromTokens (props.getValue ("formats", "vst3"), ",", {});
     formats.removeEmptyStrings();
     if (on) formats.addIfNotAlreadyThere (format);
@@ -2086,7 +2126,7 @@ void LauncherComponent::setInstallsFormat (const String& format, bool on)
 String LauncherComponent::getVst3FoldersText() const
 {
     return Installer::getVst3Folder().getFullPathName() + L ("  (hier installiert Faderhaus)\n", "  (Faderhaus installs here)\n")
-         + (Platform::isLinux ? "~/.vst3" : "C:\\Program Files\\Common Files\\VST3") + L ("  (durchsucht jede DAW, auch Unterordner)", "  (every DAW scans it, including subfolders)");
+         + String (Platform::vst3Root) + L ("  (durchsucht jede DAW, auch Unterordner)", "  (every DAW scans it, including subfolders)");
 }
 
 void LauncherComponent::chooseVst3InstallFolder (std::function<void()> done)
@@ -2207,6 +2247,11 @@ Array<File> LauncherComponent::getVst2ScanFolders() const
         if (f.isDirectory())
             folders.add (f);
     return folders;
+   #elif JUCE_MAC
+    for (auto& f : { File::getSpecialLocation (File::userHomeDirectory).getChildFile ("Library/Audio/Plug-Ins/VST"), File ("/Library/Audio/Plug-Ins/VST") })
+        if (f.isDirectory())
+            folders.add (f);
+    return folders;
    #endif
     for (auto* path : { "C:\\Program Files\\VSTPlugins", "C:\\Program Files\\Steinberg\\VSTPlugins",
                         "C:\\Program Files\\Common Files\\VST2", "C:\\Program Files\\Common Files\\Steinberg\\VST2" })
@@ -2217,7 +2262,7 @@ Array<File> LauncherComponent::getVst2ScanFolders() const
 
 void LauncherComponent::chooseVst2Folder (std::function<void()> done)
 {
-    const auto start = getVst2Folder() != File() ? getVst2Folder() : Platform::isLinux ? File::getSpecialLocation (File::userHomeDirectory) : File ("C:\\Program Files");
+    const auto start = getVst2Folder() != File() ? getVst2Folder() : ! Platform::isWindows ? File::getSpecialLocation (File::userHomeDirectory) : File ("C:\\Program Files");
     vst2Chooser = std::make_unique<FileChooser> (L ("Ordner mit VST2-Plugins wählen", "Choose folder with VST2 plugins"), start);
     vst2Chooser->launchAsync (FileBrowserComponent::openMode | FileBrowserComponent::canSelectDirectories,
                               [sp = SafePointer<LauncherComponent> (this), done] (const FileChooser& fc)
@@ -2418,9 +2463,14 @@ void LauncherComponent::startSelfUpdate()
         return;
     }
 
-    if (! exe.getParentDirectory().hasWriteAccess())
+   #if JUCE_MAC
+    const auto place = Platform::bundleOf (exe).getParentDirectory();   // hier wird Faderhaus.app ausgetauscht
+   #else
+    const auto place = exe.getParentDirectory();
+   #endif
+    if (! place.hasWriteAccess())
     {
-        setBanner (BannerKind::error, L ("Kein Schreibrecht im Faderhaus-Ordner.", "No write permission in the Faderhaus folder."), exe.getParentDirectory().getFullPathName(),
+        setBanner (BannerKind::error, L ("Kein Schreibrecht im Faderhaus-Ordner.", "No write permission in the Faderhaus folder."), place.getFullPathName(),
                    {}, nullptr, {}, nullptr, true);
         return;
     }
@@ -2428,7 +2478,12 @@ void LauncherComponent::startSelfUpdate()
     selfUpdating = true;
     setBanner (BannerKind::info, L ("Lade Faderhaus-Update …", "Downloading Faderhaus update …"), L ("Faderhaus startet danach neu.", "Faderhaus restarts afterwards."));
 
+   #if JUCE_MAC
+    const auto app = Platform::bundleOf (exe);
+    const auto newExe = app.getSiblingFile (app.getFileName() + ".new");   // ganzes Bundle
+   #else
     const auto newExe = Platform::siblingWithTag (exe, ".new");
+   #endif
     const auto a = *asset;
     const auto token = dist::isPublic() ? String() : getToken();
     auto stop = shuttingDown;
@@ -2453,6 +2508,19 @@ void LauncherComponent::startSelfUpdate()
             unpacked.deleteRecursively();
         }
         archive.deleteFile();
+       #elif JUCE_MAC
+        const auto archive = newExe.getSiblingFile ("Faderhaus.download.zip");
+        auto r = GitHub::downloadAsset (a, token, archive, [stop] (float) { return ! stop->load(); });
+        if (r.ok)
+        {
+            const auto unpacked = newExe.getSiblingFile ("Faderhaus.unpacked");
+            unpacked.deleteRecursively();
+            newExe.deleteRecursively();
+            if (! Platform::unpack (archive, unpacked) || ! unpacked.getChildFile ("Faderhaus.app").moveFileTo (newExe))
+                r = GitHub::Result::failure (L ("Das Update-Archiv ist nicht lesbar.", "The update archive can't be read."));
+            unpacked.deleteRecursively();
+        }
+        archive.deleteFile();
        #else
         const auto r = GitHub::downloadAsset (a, token, newExe, [stop] (float) { return ! stop->load(); });
        #endif
@@ -2462,13 +2530,19 @@ void LauncherComponent::startSelfUpdate()
             if (sp == nullptr)
                 return;
 
+           #if JUCE_MAC
+            const auto current = Platform::bundleOf (exe);
+            const auto old = current.getSiblingFile (current.getFileName() + ".old");
+           #else
+            const auto current = exe;
             const auto old = Platform::siblingWithTag (exe, ".old");
-            old.deleteFile();
+           #endif
+            old.deleteRecursively();
 
-            if (! r.ok || ! exe.moveFileTo (old) || ! newExe.moveFileTo (exe))
+            if (! r.ok || ! current.moveFileTo (old) || ! newExe.moveFileTo (current))
             {
-                if (! exe.existsAsFile() && old.existsAsFile())
-                    old.moveFileTo (exe);
+                if (! current.exists() && old.exists())
+                    old.moveFileTo (current);
 
                 sp->selfUpdating = false;
                 sp->setBanner (BannerKind::error, L ("Faderhaus-Update fehlgeschlagen.", "Faderhaus update failed."),
@@ -2789,7 +2863,7 @@ void LauncherComponent::resized()
 
 bool LauncherComponent::keyPressed (const KeyPress& key)
 {
-    if (key == KeyPress ('k', ModifierKeys::ctrlModifier, 0))
+    if (key == KeyPress ('k', ModifierKeys::commandModifier, 0))
     {
         search.focus();
         return true;

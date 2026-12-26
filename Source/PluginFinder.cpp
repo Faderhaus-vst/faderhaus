@@ -98,9 +98,19 @@ namespace PluginFinder
                         continue;
                     }
 
+                    if (Platform::isMac && f.hasFileExtension (".app"))
+                    {
+                        const auto name = f.getFileNameWithoutExtension();
+                        if (const auto it = exes.find (Platform::exeName (name + ".exe").toLowerCase()); it != exes.end())
+                            for (auto& m : it->second)
+                                add (f.getChildFile ("Contents/MacOS/" + name), m);
+                        continue;
+                    }
+
                     if (depth < maxDepth && ! isSkippedFolder (f))
                         stack.push_back ({ f, depth + 1 });
                 }
+                else if (Platform::isMac) {}   // Programme sind dort Ordner (oben)
                 else if (Platform::isLinux ? f.getFileExtension().isEmpty() && ! f.isSymbolicLink() : f.hasFileExtension (".exe"))
                 {
                     if (const auto it = exes.find (f.getFileName().toLowerCase()); it != exes.end())

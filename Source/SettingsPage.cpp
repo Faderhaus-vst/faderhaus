@@ -106,12 +106,12 @@ SettingsPage::SettingsPage (LauncherComponent& o) : owner (o)
     moveButton.onClick = [this] { owner.moveOldVst3Plugins(); };
 
     // Formate
-    for (auto* t : { &vst3Toggle, &standaloneToggle })
+    for (auto* t : { &vst3Toggle, &auToggle, &standaloneToggle })
         t->onClick = [this, t]
         {
-            const auto format = t == &vst3Toggle ? "vst3" : "standalone";
+            const auto format = t == &vst3Toggle ? "vst3" : t == &auToggle ? "au" : "standalone";
             // mindestens ein Format bleibt an
-            if (! vst3Toggle.getToggleState() && ! standaloneToggle.getToggleState())
+            if (! vst3Toggle.getToggleState() && ! standaloneToggle.getToggleState() && ! auToggle.getToggleState())
             {
                 t->setToggleState (true, dontSendNotification);
                 return;
@@ -139,7 +139,7 @@ SettingsPage::SettingsPage (LauncherComponent& o) : owner (o)
     // Darstellung
     lightRadio  = std::make_unique<Radio> (L ("Hell", "Light"));
     darkRadio   = std::make_unique<Radio> (L ("Dunkel", "Dark"));
-    systemRadio = std::make_unique<Radio> (Platform::isLinux ? L ("Wie das System", "Like the system") : L ("Wie Windows", "Like Windows"));
+    systemRadio = std::make_unique<Radio> (! Platform::isWindows ? L ("Wie das System", "Like the system") : L ("Wie Windows", "Like Windows"));
     const std::pair<Radio*, ds::ThemeMode> modes[] = { { lightRadio.get(), ds::ThemeMode::light }, { darkRadio.get(), ds::ThemeMode::dark },
                                                        { systemRadio.get(), ds::ThemeMode::system } };
     for (auto [radio, mode] : modes)
@@ -151,7 +151,7 @@ SettingsPage::SettingsPage (LauncherComponent& o) : owner (o)
         };
 
     // Sprache der App: Wie Windows / English / Deutsch (Namen der Sprachen jeweils in der Sprache selbst)
-    langSystemRadio  = std::make_unique<Radio> (Platform::isLinux ? L ("Wie das System", "Like the system") : L ("Wie Windows", "Like Windows"));
+    langSystemRadio  = std::make_unique<Radio> (! Platform::isWindows ? L ("Wie das System", "Like the system") : L ("Wie Windows", "Like Windows"));
     langEnglishRadio = std::make_unique<Radio> ("English");
     langGermanRadio  = std::make_unique<Radio> ("Deutsch");
     const std::pair<Radio*, lang::Mode> langModes[] = { { langSystemRadio.get(), lang::Mode::system }, { langEnglishRadio.get(), lang::Mode::english },
@@ -214,7 +214,7 @@ SettingsPage::SettingsPage (LauncherComponent& o) : owner (o)
 
     for (auto* c : std::initializer_list<Component*> {
              &tokenEditor, &saveTokenButton, &createTokenLink, &editTokenLink, &importTokenLink,
-             &scanButton, &editFoldersButton, &moveButton, &vst3Toggle, &standaloneToggle, &flSortToggle, &flSortNowButton,
+             &scanButton, &editFoldersButton, &moveButton, &vst3Toggle, &auToggle, &standaloneToggle, &flSortToggle, &flSortNowButton,
              lightRadio.get(), darkRadio.get(), systemRadio.get(),
              langSystemRadio.get(), langEnglishRadio.get(), langGermanRadio.get(), pluginEnglishRadio.get(), pluginGermanRadio.get(),
              &changeSamplesButton, &openSamplesButton,
@@ -235,6 +235,7 @@ void SettingsPage::refreshValues()
         tokenStatus = tokenStatus.isNotEmpty() ? tokenStatus : (hasToken ? L ("Token gespeichert", "Token saved") : String (L ("Noch kein Token gespeichert", "No token saved yet")));
 
     vst3Toggle.setToggleState (owner.installsFormat ("vst3"), dontSendNotification);
+    auToggle.setToggleState (owner.installsFormat ("au"), dontSendNotification);
     standaloneToggle.setToggleState (owner.installsFormat ("standalone"), dontSendNotification);
 
     flSortToggle.setToggleState (owner.flSortEnabled(), dontSendNotification);
@@ -414,7 +415,9 @@ int SettingsPage::layout (int width)
                  b += 10;
              };
              line ("VST3", Installer::getVst3Folder().getFullPathName(), L ("hier installiert Faderhaus", "Faderhaus installs here"));
-             line ({}, Platform::isLinux ? "~/.vst3" : "C:\\Program Files\\Common Files\\VST3", L ("durchsucht jede DAW, auch Unterordner", "every DAW scans it, including subfolders"));
+             line ({}, Platform::vst3Root, L ("durchsucht jede DAW, auch Unterordner", "every DAW scans it, including subfolders"));
+             if (Platform::isMac)
+                 line ("AU", Installer::getComponentsFolder().getFullPathName(), L ("Audio Units für Logic Pro und GarageBand", "Audio Units for Logic Pro and GarageBand"));
              const auto vst2 = owner.getVst2Folder();
              line ("VST2", vst2 != File() ? vst2.getFullPathName() : String (L ("Keine Angabe", "Not set")),
                    vst2 != File() ? String() : L ("gesucht wird in den üblichen VST2-Ordnern und der Liste von Vocal Chain", "searches the usual VST2 folders and Vocal Chain's list"));
@@ -440,11 +443,19 @@ int SettingsPage::layout (int width)
          });
 
     // 3. Plugin-Formate
-    row (L ("Plugin-Formate", "Plugin formats"), L ("Welche Formate beim Installieren geladen werden. Standard ist nur VST3.", "Which formats are downloaded when installing. Default is VST3 only."),
+    row (L ("Plugin-Formate", "Plugin formats"), Platform::isMac ? L ("Welche Formate beim Installieren geladen werden. Logic Pro und GarageBand brauchen Audio Units.", "Which formats are downloaded when installing. Logic Pro and GarageBand need Audio Units.")
+                                                                       : L ("Welche Formate beim Installieren geladen werden. Standard ist nur VST3.", "Which formats are downloaded when installing. Default is VST3 only."),
          [&] (int top)
          {
              vst3Toggle.setBounds (midX, top, toggleWidth (vst3Toggle), M::toggleH);
-             standaloneToggle.setBounds (midX + toggleWidth (vst3Toggle) + 10, top, toggleWidth (standaloneToggle), M::toggleH);
+             int x = midX + toggleWidth (vst3Toggle) + 10;
+             auToggle.setVisible (Platform::isMac);
+             if (Platform::isMac)
+             {
+                 auToggle.setBounds (x, top, toggleWidth (auToggle), M::toggleH);
+                 x += toggleWidth (auToggle) + 10;
+             }
+             standaloneToggle.setBounds (x, top, toggleWidth (standaloneToggle), M::toggleH);
              return infoHint ("formats", L ("Plugin-Formate", "Plugin formats"),
                               L ("Plugins kommen als VST3. Mit „Standalone“ wird bei jedem Plugin zusätzlich die eigenständige Fassung installiert. Einzeln geht das auch über „…“ › „Standalone installieren“ an der Produktkarte. Apps werden immer installiert. Updates erneuern alles, was schon installiert ist.",
                                  "Plugins come as VST3. With “Standalone”, every plugin also gets its standalone version. You can also do this per product via “…” › “Install standalone” on the product card. Apps are always installed. Updates renew everything that is already installed."),
@@ -471,13 +482,13 @@ int SettingsPage::layout (int width)
          });
 
     // 5. Darstellung
-    row (L ("Darstellung", "Appearance"), Platform::isLinux ? L ("Hell, dunkel oder so, wie es im System eingestellt ist.", "Light, dark or whatever your system is set to.")
+    row (L ("Darstellung", "Appearance"), ! Platform::isWindows ? L ("Hell, dunkel oder so, wie es im System eingestellt ist.", "Light, dark or whatever your system is set to.")
                                                              : L ("Hell, dunkel oder so, wie es in Windows eingestellt ist.", "Light, dark or whatever Windows is set to."),
          [&] (int top) { return segments ({ lightRadio.get(), darkRadio.get(), systemRadio.get() }, midX, top); });
 
     // 6. Sprache
     row (L ("Sprache", "Language"),
-         Platform::isLinux ? L ("Sprache dieser App. „Wie das System“ folgt der Systemsprache: Deutsch oder sonst Englisch.",
+         ! Platform::isWindows ? L ("Sprache dieser App. „Wie das System“ folgt der Systemsprache: Deutsch oder sonst Englisch.",
                                 "Language of this app. “Like the system” follows the system language: German, otherwise English.") :
          L ("Sprache dieser App. „Wie Windows“ folgt der Systemsprache: Deutsch bei deutschem Windows, sonst Englisch.",
             "Language of this app. “Like Windows” follows the system language: German on a German Windows, otherwise English."),
@@ -560,6 +571,9 @@ int SettingsPage::layout (int width)
          });
 
     // 10b. Verknüpfungen: Desktop und Startmenü (auch für portabel gestartete Faderhaus)
+    desktopLinkButton.setVisible (! Platform::isMac);
+    startMenuLinkButton.setVisible (! Platform::isMac);
+    if (! Platform::isMac)   // dort reicht der Programme-Ordner
     row (L ("Verknüpfungen", "Shortcuts"), L ("Faderhaus mit seinem Logo auf dem Desktop und im Startmenü.", "Faderhaus with its logo on the desktop and in the Start menu."),
          [&] (int top)
          {
@@ -789,7 +803,7 @@ void SettingsPage::showFolderMenu()
 {
     PopupMenu m;
     pb::addMenuItem (m, 4, L ("VST3-Installationsordner wählen …", "Choose VST3 install folder …"), ds::Icon::folder);
-    pb::addMenuItem (m, 5, Platform::isLinux ? L ("VST3-Installationsordner: Standard (~/.vst3/Faderhaus)", "VST3 install folder: default (~/.vst3/Faderhaus)")
+    pb::addMenuItem (m, 5, ! Platform::isWindows ? L ("VST3-Installationsordner: Standard (", "VST3 install folder: default (") + String (Platform::vst3Root) + "/Faderhaus)"
                                          : L ("VST3-Installationsordner: Standard (Common Files\\VST3\\Faderhaus)", "VST3 install folder: default (Common Files\\VST3\\Faderhaus)"), icons::reinstall, ! owner.usesDefaultVst3Folder());
     pb::addMenuItem (m, 3, L ("VST3-Installationsordner öffnen", "Open VST3 install folder"), ds::Icon::external);
     m.addSeparator();
