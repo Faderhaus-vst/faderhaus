@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-26T02:48:57Z",
+    "generated":  "2026-12-26T03:02:19Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -32,37 +32,37 @@
                      {
                          "id":  "faderhaus",
                          "repo":  "Faderhaus-vst/faderhaus",
-                         "version":  "2.2.1",
-                         "tag":  "v2.2.1",
-                         "date":  "2026-12-24T13:42:03Z",
-                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.2.1",
-                         "notes":  "Behoben: Beim allerersten Start mussten Installationen und Updates warten, bis alle Produktbilder geladen waren, das konnte mehrere Minuten dauern. Beides startet jetzt sofort, und die Bilder laden schneller.",
-                         "notes_en":  "Fixed: on the very first start, installing and updating had to wait until all product images were loaded, which could take several minutes. Both now start right away, and the images load faster.",
+                         "version":  "2.2.2",
+                         "tag":  "v2.2.2",
+                         "date":  "2026-12-26T03:02:07Z",
+                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.2.2",
+                         "notes":  "Neu: Soundpacks. Unter Sample Packs kannst du jetzt 11 kostenlose Packs mit 1102 Drums, 808s, Instrument-One-Shots und Effekten laden, vorher anhören und wieder entfernen. Die Sounds landen in deinen Genre-Ordnern und dürfen in jedem Song verwendet werden.",
+                         "notes_en":  "New: sound packs. Under Sample Packs you can now add 11 free packs with 1,102 drums, 808s, instrument one-shots and effects, listen to them first, and remove them again. The sounds go into your genre folders and may be used in any song.",
                          "assets":  [
                                         {
                                             "name":  "Faderhaus-Linux-Portable.tar.gz",
-                                            "size":  4813077,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.1/Faderhaus-Linux-Portable.tar.gz"
+                                            "size":  4860727,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Linux-Portable.tar.gz"
                                         },
                                         {
                                             "name":  "Faderhaus-Linux.tar.gz",
-                                            "size":  4811726,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.1/Faderhaus-Linux.tar.gz"
+                                            "size":  4860449,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Linux.tar.gz"
                                         },
                                         {
                                             "name":  "Faderhaus-Mac.zip",
-                                            "size":  8148485,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.1/Faderhaus-Mac.zip"
+                                            "size":  8253963,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Mac.zip"
                                         },
                                         {
                                             "name":  "Faderhaus-Windows-Portable.zip",
-                                            "size":  5240575,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.1/Faderhaus-Windows-Portable.zip"
+                                            "size":  5295639,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Windows-Portable.zip"
                                         },
                                         {
                                             "name":  "Faderhaus.exe",
-                                            "size":  12504064,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.1/Faderhaus.exe"
+                                            "size":  12635648,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus.exe"
                                         }
                                     ]
                      },
