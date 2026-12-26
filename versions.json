@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-25T23:27:28Z",
+    "generated":  "2026-12-26T02:48:57Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -69,27 +69,27 @@
                      {
                          "id":  "fh-ensemble-player",
                          "repo":  "Faderhaus-vst/fh-ensemble-player",
-                         "version":  "1.0.0",
-                         "tag":  "v1.0.0",
-                         "date":  "2026-12-25T21:28:08Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/tag/v1.0.0",
-                         "notes":  "Erste Version: ein Orchester-Player für Windows und Linux.\n- 12 Slots an einer MIDI-Spur: Samples oder deine eigenen VST3-Instrumente\n- 3D-Bühne mit 7 Sälen und 4 Aufstellungen, kleine Musiker spielen mit\n- Mehrere Player verbinden: ein Saal und eine Bühne, jeder Player mit eigenen Noten\n- Humanize für Timing und Anschlag, in jedem Slot anders\n- Enthallen je Slot, Hüllkurve, Grundton, Schleife, Tonumfang\n- Hören über Lautsprecher, Kopfhörer, XY- oder AB-Mikrofone\nGut zu wissen: Unter Linux lassen sich nur Player im selben Prozess verbinden.",
-                         "notes_en":  "First release: an orchestra player for Windows and Linux.\n- 12 slots on one MIDI track: samples or your own VST3 instruments\n- 3D stage with 7 halls and 4 seating plans, small musicians play along\n- Connect several players: one hall and one stage, each player with its own notes\n- Humanize for timing and velocity, different for every slot\n- De-Reverb per slot, envelope, root note, loop, key range\n- Listen on speakers, headphones, XY or AB microphones\nGood to know: on Linux, only players inside the same process can be connected.",
+                         "version":  "1.0.1",
+                         "tag":  "v1.0.1",
+                         "date":  "2026-12-26T02:48:44Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/tag/v1.0.1",
+                         "notes":  "Fehlerkorrektur für verbundene Player.\n- Verschieben im anderen Player geht nicht mehr verloren, wenn zwei Player es im selben Augenblick tun\n- Eine Saal-Änderung kommt immer an, auch nach vielen Änderungen auf einmal oder wenn der führende Player verschwindet\nKlang, Presets und gespeicherte Projekte sind unverändert. 1.0.0 und 1.0.1 können im selben Ensemble spielen.",
+                         "notes_en":  "Bug fix for connected players.\n- Moving a group of another player no longer gets lost when two players do it at the same moment\n- Changing the hall from any player always arrives, also right after many changes or when the leading player disappears\nSound, presets and saved projects are unchanged. 1.0.0 and 1.0.1 can play in the same ensemble.",
                          "assets":  [
                                         {
                                             "name":  "FHEnsemblePlayer-Linux.vst3.zip",
-                                            "size":  5946376,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.0/FHEnsemblePlayer-Linux.vst3.zip"
+                                            "size":  5949329,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.1/FHEnsemblePlayer-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHEnsemblePlayer-Mac.vst3.zip",
-                                            "size":  13012578,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.0/FHEnsemblePlayer-Mac.vst3.zip"
+                                            "size":  13015029,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.1/FHEnsemblePlayer-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHEnsemblePlayer.vst3.zip",
-                                            "size":  6476071,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.0/FHEnsemblePlayer.vst3.zip"
+                                            "size":  6479228,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-ensemble-player/releases/download/v1.0.1/FHEnsemblePlayer.vst3.zip"
                                         }
                                     ]
                      },
