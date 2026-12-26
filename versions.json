@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-26T03:02:19Z",
+    "generated":  "2026-12-26T03:23:17Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -123,27 +123,27 @@
                      {
                          "id":  "fh-oszillo",
                          "repo":  "Faderhaus-vst/fh-oszillo",
-                         "version":  "1.0.2",
-                         "tag":  "v1.0.2",
-                         "date":  "2026-12-25T22:58:01Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/tag/v1.0.2",
-                         "notes":  "Fehlerkorrektur: Beim Entfernen von FH Oszillo bleibt das Programm nicht mehr stehen.\n- Manche Programme froren ein, wenn das letzte FH Oszillo entfernt wurde und sein Fenster vorher offen war\n- Zusammen mit anderen Plugins konnte das Programm auch beim Beenden abstürzen; gleiche Ursache, behoben\nKlang, Presets und gespeicherte Projekte sind unverändert.",
-                         "notes_en":  "Bug fix: removing FH Oszillo no longer freezes the host.\n- Some hosts froze when the last FH Oszillo was removed after its window had been open\n- Together with other plugins the program could also crash when it was closed; same cause, fixed\nSound, presets and saved projects are unchanged.",
+                         "version":  "1.1.0",
+                         "tag":  "v1.1.0",
+                         "date":  "2026-12-26T03:22:02Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/tag/v1.1.0",
+                         "notes":  "Preset-Packs und mehr Möglichkeiten für eigene Presets.\n- Preset-Packs: eine .fhpack-Datei auf das Fenster ziehen oder im Preset-Browser auf „Pack hinzufügen“ klicken. Die Presets erscheinen sofort, ohne Neustart\n- Erstes kostenloses Pack: Night Shift, 12 Presets für dunklen, melodischen Techno und Synthwave, unter https://github.com/Faderhaus-vst/oszillo-presets\n- Eigene Presets können eine Beschreibung haben. Speichern unter demselben Namen ersetzt das alte Preset, es landet im Papierkorb\n- Neuer Knopf, der den Ordner mit deinen Presets öffnet\n- Lange Preset-Listen werden aufgeteilt, damit jedes Preset erreichbar bleibt\nWerks-Presets, Klang und gespeicherte Projekte sind unverändert.",
+                         "notes_en":  "Preset packs, and more room for your own presets.\n- Preset packs: drop a .fhpack file onto the window or click \"Add pack\" in the preset browser. The presets show up right away, no restart needed\n- First free pack: Night Shift, 12 presets for dark melodic techno and synthwave, at https://github.com/Faderhaus-vst/oszillo-presets\n- Your own presets can have a description. Saving under the same name replaces the old preset, which goes to the recycle bin\n- New button that opens the folder with your presets\n- Long preset lists are split up, so every preset stays reachable\nFactory presets, sound and saved projects are unchanged.",
                          "assets":  [
                                         {
                                             "name":  "FHOszillo-Linux.vst3.zip",
-                                            "size":  3965794,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.2/FHOszillo-Linux.vst3.zip"
+                                            "size":  4163764,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.1.0/FHOszillo-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHOszillo-Mac.vst3.zip",
-                                            "size":  10623631,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.2/FHOszillo-Mac.vst3.zip"
+                                            "size":  10686086,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.1.0/FHOszillo-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHOszillo.vst3.zip",
-                                            "size":  5343846,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.0.2/FHOszillo.vst3.zip"
+                                            "size":  5394918,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-oszillo/releases/download/v1.1.0/FHOszillo.vst3.zip"
                                         }
                                     ]
                      },
