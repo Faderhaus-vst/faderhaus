@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-26T11:49:55Z",
+    "generated":  "2026-12-26T12:15:24Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -32,37 +32,37 @@
                      {
                          "id":  "faderhaus",
                          "repo":  "Faderhaus-vst/faderhaus",
-                         "version":  "2.2.2",
-                         "tag":  "v2.2.2",
-                         "date":  "2026-12-26T03:02:07Z",
-                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.2.2",
-                         "notes":  "Neu: Soundpacks. Unter Sample Packs kannst du jetzt 11 kostenlose Packs mit 1102 Drums, 808s, Instrument-One-Shots und Effekten laden, vorher anhören und wieder entfernen. Die Sounds landen in deinen Genre-Ordnern und dürfen in jedem Song verwendet werden.",
-                         "notes_en":  "New: sound packs. Under Sample Packs you can now add 11 free packs with 1,102 drums, 808s, instrument one-shots and effects, listen to them first, and remove them again. The sounds go into your genre folders and may be used in any song.",
+                         "version":  "2.2.3",
+                         "tag":  "v2.2.3",
+                         "date":  "2026-12-26T12:14:57Z",
+                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.2.3",
+                         "notes":  "Neu auf dem Mac (Beta): Die App installiert die Plugins jetzt auch als Audio Unit, damit sie in Logic Pro und GarageBand laufen. Welche Formate geladen werden, stellst du unter Einstellungen › Plugin-Formate ein. Für schon installierte Plugins gibt es „…“ › „Audio Unit installieren“. FH Master gibt es vorerst nur als VST3. Unter Windows und Linux ändert sich nichts.",
+                         "notes_en":  "New on macOS (Beta): the app now also installs the plugins as Audio Units, so they can be used in Logic Pro and GarageBand. You can choose the formats in Settings › Plugin formats. For plugins you already have, use \"…\" › \"Install Audio Unit\". FH Master stays VST3 only for now. Nothing changes on Windows and Linux.",
                          "assets":  [
                                         {
                                             "name":  "Faderhaus-Linux-Portable.tar.gz",
-                                            "size":  4860727,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Linux-Portable.tar.gz"
+                                            "size":  4865720,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Linux-Portable.tar.gz"
                                         },
                                         {
                                             "name":  "Faderhaus-Linux.tar.gz",
-                                            "size":  4860449,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Linux.tar.gz"
+                                            "size":  4865488,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Linux.tar.gz"
                                         },
                                         {
                                             "name":  "Faderhaus-Mac.zip",
-                                            "size":  8253963,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Mac.zip"
+                                            "size":  8260721,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Mac.zip"
                                         },
                                         {
                                             "name":  "Faderhaus-Windows-Portable.zip",
-                                            "size":  5295639,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus-Windows-Portable.zip"
+                                            "size":  5295793,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Windows-Portable.zip"
                                         },
                                         {
                                             "name":  "Faderhaus.exe",
-                                            "size":  12635648,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.2/Faderhaus.exe"
+                                            "size":  12638208,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus.exe"
                                         }
                                     ]
                      },
