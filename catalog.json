@@ -2147,7 +2147,7 @@
         "more"
       ],
       "logo": "Resources/logo.svg",
-      "icon": "icons/v1/pb-geode.svg",
+      "icon": "icons/v2/pb-geode.svg",
       "colour": "#c78bff",
       "vst3": {
         "asset": "FHGeode.vst3.zip",
@@ -2328,7 +2328,7 @@
         "instruments"
       ],
       "logo": "Resources/logo.svg",
-      "icon": "icons/v1/fh-ensemble-player.svg",
+      "icon": "icons/v2/fh-ensemble-player.svg",
       "colour": "#d3434a",
       "vst3": {
         "asset": "FHEnsemblePlayer.vst3.zip",
