@@ -14,7 +14,7 @@
       3. Quellen-, Selbst-, Sprach- und Installationstest; bei einem FAIL Abbruch
       4. Faderhaus.exe nach dist\v<Version>\ kopieren, dazu Faderhaus-Windows-Portable.zip (Exe + linux\portable.txt).
          Die Linux-Pakete (linux\README.md) vorher mit derselben VERSION bauen und dort ablegen:
-         Faderhaus-Linux.tar.gz und Faderhaus-Linux-Portable.tar.gz. Ohne sie bricht -Publish ab.
+         Faderhaus-Linux.tar.gz und Faderhaus-Linux-Portable.tar.gz, ebenso Faderhaus-Mac.zip. Ohne sie bricht -Publish ab.
       mit -Publish zusaetzlich:
       5. Code und Tag v<Version> nach origin (privat)
       6. tools\sync-public.ps1: Code als neutralen Commit ins Daten-Repo (Standard ..\fhpro\faderhaus-pub neben diesem Ordner)
@@ -97,7 +97,7 @@ try
     Compress-Archive -Path $portable -DestinationPath (Join-Path $dist "Faderhaus-Windows-Portable.zip") -Force
     Write-Host "Gebaut und getestet: $dist\Faderhaus.exe"
 
-    $files = @("Faderhaus.exe", "Faderhaus-Windows-Portable.zip", "Faderhaus-Linux.tar.gz", "Faderhaus-Linux-Portable.tar.gz") | ForEach-Object { Join-Path $dist $_ }
+    $files = @("Faderhaus.exe", "Faderhaus-Windows-Portable.zip", "Faderhaus-Linux.tar.gz", "Faderhaus-Linux-Portable.tar.gz", "Faderhaus-Mac.zip") | ForEach-Object { Join-Path $dist $_ }
     $missing = @($files | Where-Object { -not (Test-Path $_) })
     if ($missing.Count -gt 0)
     {

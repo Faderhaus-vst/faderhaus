@@ -339,6 +339,7 @@ LauncherComponent::LauncherComponent (PropertiesFile& p, const File& dataDirecto
 
     addChildComponent (samplesPage);
     samplesPage.setCoverFolder (dataDir.getChildFile ("sample-covers"));
+    samplesPage.onNeedRoot = [this] { chooseSampleRoot ({}); };
 
     productsHolder.attach();
     studioHolder.attach();
@@ -3294,6 +3295,14 @@ void LauncherComponent::previewSamples (const File& root, const String& path, co
 //==============================================================================
 void LauncherComponent::snapshotOpen (const String& what)
 {
+    if (what == "packs" || what.startsWith ("packs:"))   // Soundpacks zeigen, mit id auch gleich laden
+    {
+        samplesPage.openPacks();
+        if (what.length() > 6)
+            Timer::callAfterDelay (700, [this, id = what.fromFirstOccurrenceOf (":", false, false)] { samplesPage.snapshotMenu ("packinstall " + id); });
+        return;
+    }
+
     const auto arg = what.fromFirstOccurrenceOf (":", false, false);
     const auto indexOf = [this] (const String& id, bool installedOnly)
     {

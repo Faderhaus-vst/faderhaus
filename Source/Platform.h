@@ -30,6 +30,11 @@ namespace Platform
                        : f.getSiblingFile (f.getFileNameWithoutExtension() + tag + f.getFileExtension());
     }
 
+   #if JUCE_WINDOWS
+    /** Ordner im Explorer verstecken (unter Linux genügt der Punkt am Namensanfang). */
+    void hideFolder (const juce::File& folder);
+   #endif
+
     /** Wohin Programme ohne Admin-Rechte kommen: %LOCALAPPDATA%\Programs bzw. ~/.local/opt. */
     juce::File programsRoot();
     /** Startmenü des Benutzers: ...\Start Menu\Programs bzw. ~/.local/share/applications. */
