@@ -35,7 +35,7 @@ It installs without admin rights wherever possible:
 
 Existing installations are detected; the version is read directly from the files.
 
-- On macOS: plugins to `~/Library/Audio/Plug-Ins/VST3/Faderhaus`, apps to `/Applications` or `~/Applications`,
+- On macOS: plugins to `~/Library/Audio/Plug-Ins/VST3/Faderhaus`, Audio Units to `~/Library/Audio/Plug-Ins/Components`, apps to `/Applications` or `~/Applications`,
   settings in `~/Library/Application Support/Faderhaus`
 
 ## macOS (Beta)
@@ -46,15 +46,19 @@ Please report problems in the [issues](https://github.com/Faderhaus-vst/faderhau
 - **First start:** the app is not notarized by Apple, so macOS blocks it once. Open it, close the message, then go to
   *System Settings › Privacy & Security* and click *Open Anyway*. The same applies to every file you download in the browser;
   what the Faderhaus app installs should open without this step.
-- **VST3 only:** the plugins need a DAW that loads VST3 (FL Studio, Ableton Live, Cubase, Reaper, Studio One, Bitwig …).
-  Logic Pro and GarageBand only load Audio Units, which do not exist yet.
+- **VST3 and Audio Units:** since version 2.2.3 the app installs both. Logic Pro and GarageBand use the Audio Units, other DAWs
+  usually the VST3 plugins. Settings › *Plugin formats* turns either one off. The Audio Units pass Apple's validation tool, but have
+  not been tested in Logic Pro or GarageBand yet. FH Master is VST3 only for now.
+- **Plugins with MIDI input** (such as FH Tune and FH Vocoder) appear twice in Logic Pro: as a normal effect, and as *(MIDI)* under
+  *AU MIDI-controlled Effects* in the instrument slot, with the audio coming in through the side chain.
 - **Vocal Chain and Audio Splitter** need the free virtual audio device
   [BlackHole](https://existential.audio/blackhole/) (16 channels for Vocal Chain, 2 channels for Audio Splitter).
 - Source and build scripts of the Mac versions: [`Faderhaus-vst/mac-build`](https://github.com/Faderhaus-vst/mac-build).
 
 *Deutsch:* Die Mac-Versionen sind neu und bisher nur automatisch getestet, noch nicht in einer DAW. Beim ersten Start blockiert macOS
 die App einmal: öffnen, Meldung schließen, dann unter *Systemeinstellungen › Datenschutz & Sicherheit* auf *Dennoch öffnen* klicken.
-Die Plugins gibt es als VST3, also nicht für Logic Pro und GarageBand. Vocal Chain und Audio Splitter brauchen das kostenlose
+Ab Version 2.2.3 installiert die App die Plugins als VST3 und als Audio Unit für Logic Pro und GarageBand (FH Master vorerst nur als VST3).
+Die Audio Units bestehen Apples Prüfprogramm, sind aber noch nicht in Logic Pro oder GarageBand getestet. Vocal Chain und Audio Splitter brauchen das kostenlose
 [BlackHole](https://existential.audio/blackhole/) (16 Kanäle für Vocal Chain, 2 Kanäle für Audio Splitter).
 
 ## Catalog, versions, downloads
@@ -96,6 +100,7 @@ For the app to install a plugin, its release must contain these files:
 The Linux files sit in the same release with `-Linux` before the ending: `<Name>-Linux.vst3.zip`,
 `<Name>-Standalone-Linux.zip` and `<Name>-Linux.zip` for apps. Without them the app shows "Not on Linux yet".
 The macOS files follow the same rule with `-Mac`: `<Name>-Mac.vst3.zip`, `<Name>-Standalone-Mac.zip` and `<Name>-Mac.zip`.
+The Audio Unit is `<Name>-Mac.component.zip` with the bundle `<Name>.component/`; a release without it is offered as VST3 only.
 
 ## Updates
 
