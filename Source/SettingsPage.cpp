@@ -543,7 +543,7 @@ int SettingsPage::layout (int width)
              texts.push_back ({ "Version", { midX, top + 2, 64, 16 }, Style::label, {} });
              const auto version = String (JUCE_APPLICATION_VERSION_STRING);
              const int vw = (int) textWidth (sans (13.0f, ds::Weight::semiBold, true), version) + 20;
-             texts.push_back ({ version, { midX + 70, top, vw, 20 }, Style::title, update.isNotEmpty() ? t.statusUpd : t.statusOk });
+             texts.push_back ({ version, { midX + 70, top, vw, 20 }, Style::title, update.isNotEmpty() ? t.brand : t.statusOk });
              addText (update.isNotEmpty() ? de ("Version ") + update + L (" ist verfügbar", " is available") : L ("aktuell", "up to date"), midX + 70 + vw + 10, top + 1,
                       midWidth - 80 - vw, Style::muted);
              int x = midX;

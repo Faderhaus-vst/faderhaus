@@ -1174,7 +1174,7 @@ void LauncherComponent::setBanner (BannerKind kind, const String& title, const S
 {
     const auto& t = pb::T();
     const bool show = title.isNotEmpty();
-    const auto dot = kind == BannerKind::update  ? t.statusUpd
+    const auto dot = kind == BannerKind::update  ? t.brand
                    : kind == BannerKind::error   ? t.statusErr
                    : kind == BannerKind::warning ? t.statusUpd
                    : kind == BannerKind::success ? t.statusOk

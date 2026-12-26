@@ -1585,8 +1585,8 @@ void SamplesPage::paint (Graphics& g)
     auto sub = Rectangle<float> ((float) pad, 60.0f, (float) (leftmost - pad - 16), 22.0f);
     if (scanning)
     {
-        // Laden: Statuszeile mit Punkt accent + Meter
-        paint::statusDot (g, { sub.getX() + 3.0f, sub.getCentreY() }, t.accent);
+        // Laden: Statuszeile mit Punkt brand + Meter
+        paint::statusDot (g, { sub.getX() + 3.0f, sub.getCentreY() }, t.brand);
         sub.removeFromLeft (14.0f);
     }
     g.setColour (t.textMuted);
@@ -1598,7 +1598,7 @@ void SamplesPage::paint (Graphics& g)
         sub.removeFromLeft (16.0f);
         const float mw = jmin (250.0f, sub.getWidth());
         const float phase = (float) (Time::getMillisecondCounter() % 2000) / 2000.0f;
-        paint::meter (g, sub.removeFromLeft (mw).withSizeKeepingCentre (mw, 6.0f), 0.25f + 0.6f * phase, t.accent);
+        paint::meter (g, sub.removeFromLeft (mw).withSizeKeepingCentre (mw, 6.0f), 0.25f + 0.6f * phase, t.brand);
     }
 
     // Haarnaht unter der Kopfzeile

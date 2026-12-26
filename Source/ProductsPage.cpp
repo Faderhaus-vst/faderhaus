@@ -77,7 +77,7 @@ namespace
             r.removeFromLeft (8.0f);
             paint::svgIcon (g, icons::arrowRight, r.removeFromLeft (11.0f).withSizeKeepingCentre (11.0f, 11.0f), t.textMuted);
             r.removeFromLeft (9.0f);
-            paint::statusDot (g, { r.getX() + 3.0f, r.getCentreY() + 1.0f }, t.statusUpd);
+            paint::statusDot (g, { r.getX() + 3.0f, r.getCentreY() + 1.0f }, t.brand);
             r.removeFromLeft (11.0f);
             g.setColour (t.textBody);
             g.drawText (e.release->version, r, Justification::centredLeft, true);
@@ -174,7 +174,7 @@ public:
         if (count > 0)
         {
             content.removeFromLeft (9.0f);
-            paint::statusDot (g, { content.getX() + 3.0f, content.getCentreY() + 1.0f }, t.statusUpd);
+            paint::statusDot (g, { content.getX() + 3.0f, content.getCentreY() + 1.0f }, t.brand);
             content.removeFromLeft (10.0f);
             g.setColour (t.textMuted);
             g.setFont (Font (sans (12.5f, ds::Weight::semiBold, true)));
@@ -537,7 +537,7 @@ public:
         {
             const float f = s.busy > 0 ? jmax (0.03f, s.progress) : (float) s.installed / (float) s.total;
             paint::meter (g, content.removeFromTop ((float) M::meterH).withTrimmedTop (0.0f), f,
-                          s.busy == 0 && s.installed == s.total ? t.statusOk : t.accent);
+                          s.busy == 0 && s.installed == s.total ? t.statusOk : t.brand);
             content.removeFromTop (5.0f);
         }
 
@@ -1485,13 +1485,13 @@ void ProductsPage::paint (Graphics& g)
     const float cw = textWidth (cf, countText) + 2.0f;
     g.drawText (countText, count.removeFromLeft (cw), Justification::centredLeft);
 
-    // Laden: Statuszeile mit Punkt accent + Meter
+    // Laden: Statuszeile mit Punkt brand + Meter
     if (anyChecking() && data.entries != nullptr)
     {
         int done = 0;
         for (auto& e : *data.entries) if (! e.checking) ++done;
         count.removeFromLeft (20.0f);
-        paint::statusDot (g, { count.getX() + 3.0f, count.getCentreY() }, t.accent);
+        paint::statusDot (g, { count.getX() + 3.0f, count.getCentreY() }, t.brand);
         count.removeFromLeft (14.0f);
         const auto text = L ("Prüfe Versionen … ", "Checking versions … ") + String (done) + L (" von ", " of ") + String ((int) data.entries->size());
         const auto sf = sans (13.0f, ds::Weight::regular, true);
@@ -1502,7 +1502,7 @@ void ProductsPage::paint (Graphics& g)
         count.removeFromLeft (12.0f);
         if (count.getWidth() > 60.0f)
             paint::meter (g, count.removeFromLeft (jmin (160.0f, count.getWidth() - 20.0f)).withSizeKeepingCentre (jmin (160.0f, count.getWidth() - 20.0f), 6.0f),
-                          (float) done / (float) data.entries->size(), t.accent);
+                          (float) done / (float) data.entries->size(), t.brand);
     }
 
     // "Alle Produkte": die Gruppen bringen ihre Trennlinien mit, oben keine zweite Linie

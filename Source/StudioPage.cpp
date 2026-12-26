@@ -75,7 +75,7 @@ namespace
     Colour colourFor (const String& vendor)
     {
         const Colour palette[] = { Colour (0xff3fa9ff), Colour (0xfff5a524), Colour (0xffe0569b), Colour (0xff4cc9a6),
-                                   Colour (0xff8c93ff), Colour (0xffff7a59), Colour (0xffa3e635), Colour (0xff22b8c8) };
+                                   Colour (0xffc9ccd2), Colour (0xffff7a59), Colour (0xffa3e635), Colour (0xff22b8c8) };
         return palette[(size_t) ((uint32) vendor.hashCode() % std::size (palette))];
     }
 }
@@ -406,8 +406,8 @@ void StudioPage::paint (Graphics& g)
     const auto n = (int) tileIndex.size();
     if (scanning)
     {
-        // Laden: Statuszeile mit Punkt accent
-        pb::paint::statusDot (g, { sub.getX() + 3.0f, sub.getCentreY() }, t.accent);
+        // Laden: Statuszeile mit Punkt brand
+        pb::paint::statusDot (g, { sub.getX() + 3.0f, sub.getCentreY() }, t.brand);
         sub.removeFromLeft (14.0f);
     }
     g.setColour (t.textMuted);
