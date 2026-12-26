@@ -76,6 +76,14 @@
       "order": 10,
       "description": "Eigenständige Programme neben der DAW: Vocal Chain, Audio Splitter und Critter Band.",
       "description_en": "Standalone programs next to your DAW: Vocal Chain, Audio Splitter and Critter Band."
+    },
+    {
+      "id": "visualize",
+      "name": "Visualize",
+      "name_en": "Visualize",
+      "order": 11,
+      "description": "Musik zum Anschauen: FH Viewer zeigt Wellenform und Video-Looks, FH Oscilloscope zeichnet wie ein Röhren-Oszilloskop, FH Visuals macht Visuals für DJs, VJs und Musikvideos.",
+      "description_en": "Music to look at: FH Viewer shows waveforms and video looks, FH Oscilloscope draws like an analog tube scope, FH Visuals makes visuals for DJs, VJs and music videos."
     }
   ],
   "categories": [
