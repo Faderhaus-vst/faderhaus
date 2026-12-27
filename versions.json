@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-26T12:15:24Z",
+    "generated":  "2026-12-27T18:09:38Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -197,32 +197,32 @@
                      {
                          "id":  "fh-snapshot",
                          "repo":  "Faderhaus-vst/fh-snapshot",
-                         "version":  "1.0.0",
-                         "tag":  "v1.0.0",
-                         "date":  "2026-12-25T00:58:30Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/tag/v1.0.0",
-                         "notes":  "Erste Version: Vintage- und Lo-Fi-Färbung für Windows und Linux.\n- Sechs Module: Dust (Rauschen), Sway (Leiern), Warmth (Sättigung), Crunch (Samplerate und Bits), Glow (Hall), Fade (Bandabnutzung)\n- Typ, Feinschliff, Frequenzbereich und Flimmern für jedes Modul\n- Double Exposure: Echo im Songtempo mit Farbe und Ping-Pong\n- Jahrgang-Regler von heute bis 1950 für alles zusammen\n- 13 Presets, Zufall, A/B, helle und dunkle Ansicht",
-                         "notes_en":  "First release: vintage and lo-fi colour for Windows and Linux.\n- Six modules: Dust (noise), Sway (wow and flutter), Warmth (saturation), Crunch (sample rate and bits), Glow (reverb), Fade (tape wear)\n- Type, fine-tuning, frequency range and flicker for every module\n- Double Exposure: tempo-synced echo with colour and ping-pong\n- Vintage slider from today to 1950 for everything at once\n- 13 presets, Surprise me, A/B, light and dark view",
+                         "version":  "1.0.1",
+                         "tag":  "v1.0.1",
+                         "date":  "2026-12-27T17:46:13Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/tag/v1.0.1",
+                         "notes":  "Besser lesbar.\n- Mehr Kontrast und größere Schrift auf Karten und in der unteren Leiste\n- Kräftigere Stufen und Bahnen\n- Prozentwerte bei Crunch und Glow besser lesbar",
+                         "notes_en":  "Easier to read.\n- More contrast and larger text on the cards and in the bottom bar\n- Stronger steps and slider tracks\n- Percentages on Crunch and Glow are easier to read",
                          "assets":  [
                                         {
                                             "name":  "FHSnapshot-Linux.vst3.zip",
-                                            "size":  6377257,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.0/FHSnapshot-Linux.vst3.zip"
+                                            "size":  6377916,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.1/FHSnapshot-Linux.vst3.zip"
                                         },
                                         {
                                             "name":  "FHSnapshot-Mac.component.zip",
-                                            "size":  10336069,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.0/FHSnapshot-Mac.component.zip"
+                                            "size":  10338166,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.1/FHSnapshot-Mac.component.zip"
                                         },
                                         {
                                             "name":  "FHSnapshot-Mac.vst3.zip",
-                                            "size":  10531392,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.0/FHSnapshot-Mac.vst3.zip"
+                                            "size":  10532521,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.1/FHSnapshot-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHSnapshot.vst3.zip",
-                                            "size":  5123726,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.0/FHSnapshot.vst3.zip"
+                                            "size":  5123732,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-snapshot/releases/download/v1.0.1/FHSnapshot.vst3.zip"
                                         }
                                     ]
                      },
