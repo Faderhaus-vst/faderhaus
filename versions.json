@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-28T20:27:08Z",
+    "generated":  "2026-12-28T21:08:29Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -32,37 +32,37 @@
                      {
                          "id":  "faderhaus",
                          "repo":  "Faderhaus-vst/faderhaus",
-                         "version":  "2.2.3",
-                         "tag":  "v2.2.3",
-                         "date":  "2026-12-26T12:14:57Z",
-                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.2.3",
-                         "notes":  "Neu auf dem Mac (Beta): Die App installiert die Plugins jetzt auch als Audio Unit, damit sie in Logic Pro und GarageBand laufen. Welche Formate geladen werden, stellst du unter Einstellungen › Plugin-Formate ein. Für schon installierte Plugins gibt es „…“ › „Audio Unit installieren“. FH Master gibt es vorerst nur als VST3. Unter Windows und Linux ändert sich nichts.",
-                         "notes_en":  "New on macOS (Beta): the app now also installs the plugins as Audio Units, so they can be used in Logic Pro and GarageBand. You can choose the formats in Settings › Plugin formats. For plugins you already have, use \"…\" › \"Install Audio Unit\". FH Master stays VST3 only for now. Nothing changes on Windows and Linux.",
+                         "version":  "2.3.0",
+                         "tag":  "v2.3.0",
+                         "date":  "2026-12-28T21:08:14Z",
+                         "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/tag/v2.3.0",
+                         "notes":  "Neu: Preset Packs und Klangkarte.\n- **Preset Packs:** Füge deine Instrumente (Serum 2, FH Oszillo und andere) mit ihrem Preset-Ordner hinzu. Ziehe Presets, Ordner oder ZIP-Dateien hinein, die App sortiert sie in Bass, Keys, Pads und mehr. Presets kannst du ohne DAW anhören und ins Plugin ziehen.\n- **Bilder:** Nimm für ein Instrument ein eigenes Bild oder lass die App das Plugin kurz öffnen und eins machen.\n- **Klangkarte:** Alle deine Sounds und Presets auf einer Karte, ähnliche liegen nebeneinander. Klick zum Anhören, in die DAW ziehen und Favoriten merken.\nAnhören geht mit FH-Presets, Serum 2, Vital und .vstpreset-Dateien und braucht das VST3-Plugin. Vital-Presets sind noch nicht getestet.",
+                         "notes_en":  "New: Preset Packs and Sound Map.\n- **Preset Packs:** Add your instruments (Serum 2, FH Oszillo and others) with their preset folder. Drop in presets, folders or ZIP files and the app sorts them into Bass, Keys, Pads and more. Listen to presets without opening a DAW and drag them into the plugin.\n- **Pictures:** Use your own picture for an instrument, or let the app open the plugin briefly and take one.\n- **Sound Map:** All your sounds and presets on one map, similar ones next to each other. Click to listen, drag into your DAW, and mark favourites.\nListening works with FH presets, Serum 2, Vital and .vstpreset files, and needs the VST3 plugin. Vital presets are not tested yet.",
                          "assets":  [
                                         {
                                             "name":  "Faderhaus-Linux-Portable.tar.gz",
-                                            "size":  4865720,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Linux-Portable.tar.gz"
+                                            "size":  5395229,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.3.0/Faderhaus-Linux-Portable.tar.gz"
                                         },
                                         {
                                             "name":  "Faderhaus-Linux.tar.gz",
-                                            "size":  4865488,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Linux.tar.gz"
+                                            "size":  5395282,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.3.0/Faderhaus-Linux.tar.gz"
                                         },
                                         {
                                             "name":  "Faderhaus-Mac.zip",
-                                            "size":  8260721,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Mac.zip"
+                                            "size":  9166453,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.3.0/Faderhaus-Mac.zip"
                                         },
                                         {
                                             "name":  "Faderhaus-Windows-Portable.zip",
-                                            "size":  5295793,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus-Windows-Portable.zip"
+                                            "size":  5838877,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.3.0/Faderhaus-Windows-Portable.zip"
                                         },
                                         {
                                             "name":  "Faderhaus.exe",
-                                            "size":  12638208,
-                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.2.3/Faderhaus.exe"
+                                            "size":  13888000,
+                                            "url":  "https://github.com/Faderhaus-vst/faderhaus/releases/download/v2.3.0/Faderhaus.exe"
                                         }
                                     ]
                      },
