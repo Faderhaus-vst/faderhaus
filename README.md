@@ -38,6 +38,15 @@ Existing installations are detected; the version is read directly from the files
 - On macOS: plugins to `~/Library/Audio/Plug-Ins/VST3/Faderhaus`, Audio Units to `~/Library/Audio/Plug-Ins/Components`, apps to `/Applications` or `~/Applications`,
   settings in `~/Library/Application Support/Faderhaus`
 
+## Preset Packs and Sound Map
+
+- **Preset Packs** shows the presets of your instruments: add an instrument with its name and preset folder, drop in presets, folders or
+  ZIP files, and the app sorts them into Bass, Keys, Pads and more. Supported are FH presets (`.pbpreset`), Serum 2, Vital and `.vstpreset`
+  for listening; other formats are sorted and can be dragged into the plugin. Existing files stay where they are.
+- The picture of an instrument can be your own, or the app opens the VST3 briefly in the background and takes one.
+- **Sound Map** puts all sounds from Sample Packs and all presets on one map, similar ones next to each other. Click to listen, drag into your DAW.
+- To play presets the app loads the VST3 in a separate process, so a plugin crash does not affect the app.
+
 ## macOS (Beta)
 
 The Mac versions are new and have only been tested automatically on Apple silicon and Intel Macs, not yet in a DAW.
