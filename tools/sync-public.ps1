@@ -26,7 +26,7 @@ $repo = Split-Path $PSScriptRoot -Parent
 Set-Location $repo
 
 $paths = @(".github", ".gitignore", ".gitmodules", "CMakeLists.txt", "LICENSE", "VERSION", "release.ps1",
-           "Source", "Resources", "design", "tools",
+           "Source", "Resources", "design", "tools", "libs/zstd",
            "linux/README.md", "linux/Dockerfile", "linux/portable.txt", "linux/package.sh", "linux/fetch-products.sh",
            "linux/build-products.sh", "linux/check-products.sh", "linux/package-products.py", "linux/plugin-check",
            "linux/patches/juce-9.0.5.patch",

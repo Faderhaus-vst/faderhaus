@@ -3,6 +3,7 @@
 #if JUCE_MAC
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#import <AppKit/AppKit.h>   // vor "using namespace juce", sonst ist Point mehrdeutig
 #import <Foundation/Foundation.h>
 #include <libproc.h>
 #include <signal.h>
@@ -190,6 +191,30 @@ namespace Platform
     bool createShortcut (const File&, const File&, const String&) { return true; }
     int retargetShortcuts (const File&, const File&, const String&, const File&) { return 0; }
     int refreshShortcuts (const File&, const String&, const StringArray&, const File&) { return 0; }
+}
+
+//==============================================================================
+namespace Platform
+{
+    Image captureWindow (void* handle)
+    {
+        auto* view = (NSView*) handle;
+        if (view == nil)
+            return {};
+        auto* rep = [view bitmapImageRepForCachingDisplayInRect: view.bounds];
+        if (rep == nil)
+            return {};
+        [view cacheDisplayInRect: view.bounds toBitmapImageRep: rep];
+        auto* png = [rep representationUsingType: NSBitmapImageFileTypePNG properties: @{}];
+        return png != nil ? ImageFileFormat::loadFrom (png.bytes, (size_t) png.length) : Image();
+    }
+
+    void setWindowBehind (void* handle, bool behind)
+    {
+        auto* window = ((NSView*) handle).window;
+        if (behind) [window orderBack: nil];
+        else        [window orderFrontRegardless];
+    }
 }
 
 #endif
