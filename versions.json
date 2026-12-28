@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-28T21:08:29Z",
+    "generated":  "2026-12-28T22:31:20Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -3199,6 +3199,16 @@
                                             "name":  "FHWalnut-Linux.vst3.zip",
                                             "size":  4747217,
                                             "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/download/v0.2.0/FHWalnut-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHWalnut-Mac.component.zip",
+                                            "size":  7401768,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/download/v0.2.0/FHWalnut-Mac.component.zip"
+                                        },
+                                        {
+                                            "name":  "FHWalnut-Mac.vst3.zip",
+                                            "size":  7588142,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/download/v0.2.0/FHWalnut-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHWalnut.vst3.zip",
