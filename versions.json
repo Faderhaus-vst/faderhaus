@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-28T19:05:38Z",
+    "generated":  "2026-12-28T20:27:08Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -3195,6 +3195,11 @@
                          "notes":  "Preset-Packs mit eigenem Reiter in der Preset-Liste. Behoben: Klicken bei Anschlag, Tonwiederholung und Loslassen.",
                          "notes_en":  "Preset packs: drop a .fhpack file onto the window and its presets get their own tab. Five free packs with 60 presets are in https://github.com/Faderhaus-vst/walnut-presets. Fixed: clicks at note start, on repeated notes and on release, in all presets.",
                          "assets":  [
+                                        {
+                                            "name":  "FHWalnut-Linux.vst3.zip",
+                                            "size":  4747217,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/download/v0.2.0/FHWalnut-Linux.vst3.zip"
+                                        },
                                         {
                                             "name":  "FHWalnut.vst3.zip",
                                             "size":  3861913,
