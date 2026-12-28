@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-28T18:17:30Z",
+    "generated":  "2026-12-28T19:05:38Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -3188,17 +3188,17 @@
                      {
                          "id":  "pb-walnut",
                          "repo":  "Faderhaus-vst/fh-walnut",
-                         "version":  "0.1.0",
-                         "tag":  "v0.1.0",
-                         "date":  "2026-12-28T17:40:58Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/tag/v0.1.0",
-                         "notes":  "Erste Version von FH Walnut, einem Bass-Synthesizer im Stil alter Analoggeräte mit drei Oszillatoren, Leiterfilter und 104 Bass-Presets.",
-                         "notes_en":  "First release of FH Walnut, an analog-style bass synthesizer: three drifting oscillators, a 24 dB ladder filter, feedback, two contours, an LFO with tempo sync and 104 bass presets in 10 categories.",
+                         "version":  "0.2.0",
+                         "tag":  "v0.2.0",
+                         "date":  "2026-12-28T19:04:01Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/tag/v0.2.0",
+                         "notes":  "Preset-Packs mit eigenem Reiter in der Preset-Liste. Behoben: Klicken bei Anschlag, Tonwiederholung und Loslassen.",
+                         "notes_en":  "Preset packs: drop a .fhpack file onto the window and its presets get their own tab. Five free packs with 60 presets are in https://github.com/Faderhaus-vst/walnut-presets. Fixed: clicks at note start, on repeated notes and on release, in all presets.",
                          "assets":  [
                                         {
                                             "name":  "FHWalnut.vst3.zip",
-                                            "size":  3814385,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/download/v0.1.0/FHWalnut.vst3.zip"
+                                            "size":  3861913,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-walnut/releases/download/v0.2.0/FHWalnut.vst3.zip"
                                         }
                                     ]
                      },
