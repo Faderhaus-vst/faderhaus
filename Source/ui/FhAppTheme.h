@@ -46,7 +46,8 @@ struct FhAppTheme
     juce::Colour statusOk   { 0xFF4CC98A };
     juce::Colour statusUpd  { 0xFFF2C94C };
     juce::Colour statusErr  { 0xFFFF5B4F };
-    juce::Colour accent     { 0xFF8C93FF };        // Alu-Indigo: läuft, gewählt, Fokus, aktive Icons, Fortschritt
+    juce::Colour accent;                           // neutral (= Textfarbe, in make() gesetzt): gewählt, Fokus, aktive Icons
+    juce::Colour brand;                            // Markenblau, sparsam: nur Fortschritt, „läuft gerade“, „Update verfügbar“
     juce::Colour placeholderOnWell { 0xFF8C949E }; // Platzhalter in dunklen Mulden
 
     static const FhAppTheme& get (bool isDark)
@@ -96,6 +97,7 @@ private:
         t.hintBg = f.hintBg;
         t.hairLo = f.line;                  t.hairHi = none;
         t.accent = f.textTitle;
+        t.brand = dark ? c (0x5CB8F0) : c (0x1A6FB5);   // CI 12/2026: Blau auf Graphit (7,7:1) bzw. Weiß (5,3:1)
         t.statusOk = f.statusOk;            t.statusUpd = f.statusUpd;  t.statusErr = f.statusErr;
         return t;
     }
