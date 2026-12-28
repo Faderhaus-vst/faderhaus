@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-28T17:42:02Z",
+    "generated":  "2026-12-28T18:17:30Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -1669,27 +1669,32 @@
                      {
                          "id":  "pb-master",
                          "repo":  "Faderhaus-vst/fh-master",
-                         "version":  "0.2.4",
-                         "tag":  "v0.2.4",
-                         "date":  "2026-12-25T01:32:52Z",
-                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.4",
-                         "notes":  "EQ-2-Modul auf 1.2.0 aktualisiert: Heatmap, Notenleiste mit Frequenzbereichen, Band per Rechtsklick auf eine Note setzen und Ansicht-Menü für den Analyzer. Das Spektrum steht dort jetzt über dem Bedienfeld statt dahinter und ist besser zu sehen.",
-                         "notes_en":  "- EQ 2 module updated to 1.2.0: heatmap, note ruler with frequency ranges, set a band to a note (right-click a band) and view options for the analyzer\n- The spectrum in the EQ 2 module now stands above the control panel instead of behind it and is easier to see",
+                         "version":  "0.2.5",
+                         "tag":  "v0.2.5",
+                         "date":  "2026-12-28T18:17:01Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-master/releases/tag/v0.2.5",
+                         "notes":  "Der Assistent lässt deinen Mix jetzt, wie er ist: Bis „Ausgewogen“ macht er ihn klarer und lauter, ohne die Klangbalance umzubauen, und der Master wird nie leiser als der Mix (außer mit eigenem Lautheitsziel). Neu sind sanft offenere Höhen, wenn der Mix sie braucht, mehr Anschlag für Kick und Bass und etwas breitere Seiten. Neue Instanzen starten mit dem Ziel „Laut“ (-9 LUFS), bestehende Projekte behalten ihre Einstellung. Die Presets „Streaming Clean“ und „Loud \u0026 Punchy“ nehmen viel weniger Bass weg. Behoben: In Low End, Spectral und Bass Control teilten sich zwei Solo-Schalter eine Kennung für die Automation. Vorhandene Automation des inneren Solo-Schalters muss neu zugewiesen werden, alles andere in bestehenden Projekten bleibt gleich.",
+                         "notes_en":  "- The assistant now keeps your mix the way it is: up to \"Balanced\" it makes it clearer and louder without rebuilding its tonal balance, and a master never ends up quieter than the mix (unless you set your own loudness target)\n- New for the assistant: gently more open highs if the mix needs them, more punch for kick and bass, slightly wider sides\n- New instances start with the loudness target \"Loud\" (-9 LUFS); existing projects keep their setting\n- The presets \"Streaming Clean\" and \"Loud \u0026 Punchy\" take away much less bass\n- Fixed: in Low End, Spectral and Bass Control two solo switches shared the same automation ID. The inner solo switches now have their own IDs. Existing automation of the inner solo has to be assigned again; everything else in existing projects stays the same",
                          "assets":  [
                                         {
                                             "name":  "FHMaster-Linux.vst3.zip",
-                                            "size":  7564654,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster-Linux.vst3.zip"
+                                            "size":  7568209,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.5/FHMaster-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHMaster-Mac.component.zip",
+                                            "size":  12149420,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.5/FHMaster-Mac.component.zip"
                                         },
                                         {
                                             "name":  "FHMaster-Mac.vst3.zip",
-                                            "size":  12337107,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster-Mac.vst3.zip"
+                                            "size":  12343182,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.5/FHMaster-Mac.vst3.zip"
                                         },
                                         {
                                             "name":  "FHMaster.vst3.zip",
-                                            "size":  5734583,
-                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.4/FHMaster.vst3.zip"
+                                            "size":  5736546,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-master/releases/download/v0.2.5/FHMaster.vst3.zip"
                                         }
                                     ]
                      },
