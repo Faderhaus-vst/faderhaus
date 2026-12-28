@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- FH Walnut: Drehknopf mit Alukappe auf schwarzem Panel, Wangen aus Nussbaum -->
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#1c1a18"/>
+  <path d="M52 4H60C29 4 4 29 4 60v136c0 31 25 56 56 56h-8zM204 4h-8c31 0 56 25 56 56v136c0 31-25 56-56 56h8z" fill="#7a4824"/>
+  <path d="M52 4v248M204 4v248" stroke="#000" stroke-opacity=".5" stroke-width="3"/>
+  <g stroke="#f1e9d8" stroke-width="6" stroke-linecap="round">
+    <path d="M78 178l-5 5M65 128h-6M82 82l-5-5M128 64v-6M174 82l5-5M191 128h6M178 178l5 5"/>
+  </g>
+  <circle cx="128" cy="128" r="52" fill="#0b0a09" stroke="#3b3733" stroke-width="3"/>
+  <circle cx="128" cy="128" r="27" fill="#c9c4ba"/>
+  <path d="M149 107l15-15" stroke="#e2702b" stroke-width="8" stroke-linecap="round"/>
+</svg>
