@@ -2352,6 +2352,24 @@
         "asset": "FHWalnut.vst3.zip",
         "bundle": "FH Walnut.vst3"
       }
+    },
+    {
+      "id": "pb-air",
+      "name": "FH Air",
+      "description": "Dynamischer Exciter für Gesang: Präsenz und Air geben leisen Stellen mehr Glanz als lauten, mit Link, Smooth und Silk.",
+      "description_en": "Dynamic exciter for vocals: Presence and Air add more sheen to quiet passages than to loud ones, with Link, Smooth and Silk.",
+      "repo": "Faderhaus-vst/fh-air",
+      "category": "Filter & EQ",
+      "collections": [
+        "vocal-essentials"
+      ],
+      "logo": "Resources/logo.svg",
+      "icon": "icons/v1/pb-air.svg",
+      "colour": "#f0a93a",
+      "vst3": {
+        "asset": "FHAir.vst3.zip",
+        "bundle": "FH Air.vst3"
+      }
     }
   ]
 }
