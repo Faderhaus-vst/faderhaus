@@ -1,6 +1,6 @@
 {
     "format":  1,
-    "generated":  "2026-12-28T22:31:20Z",
+    "generated":  "2026-12-29T00:43:49Z",
     "products":  [
                      {
                          "id":  "audio-splitter",
@@ -351,6 +351,38 @@
                                             "name":  "FHVocalGate.vst3.zip",
                                             "size":  3687167,
                                             "url":  "https://github.com/Faderhaus-vst/fh-vocal-gate/releases/download/v1.1.1/FHVocalGate.vst3.zip"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  "pb-air",
+                         "repo":  "Faderhaus-vst/fh-air",
+                         "version":  "0.1.0",
+                         "tag":  "v0.1.0",
+                         "date":  "2026-12-29T00:36:41Z",
+                         "url":  "https://github.com/Faderhaus-vst/fh-air/releases/tag/v0.1.0",
+                         "notes":  "Erste Version von FH Air, einem dynamischen Exciter für Gesang mit den Reglern Präsenz und Air: leise Stellen bekommen mehr Glanz als laute.",
+                         "notes_en":  "First release of FH Air, a dynamic exciter for vocals: Presence and Air knobs that add more sheen to quiet material and less to loud passages, plus Link, Smooth, Silk, Mix and Output. Starts neutral at 0, zero latency.",
+                         "assets":  [
+                                        {
+                                            "name":  "FHAir-Linux.vst3.zip",
+                                            "size":  3684690,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-air/releases/download/v0.1.0/FHAir-Linux.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHAir-Mac.component.zip",
+                                            "size":  9939465,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-air/releases/download/v0.1.0/FHAir-Mac.component.zip"
+                                        },
+                                        {
+                                            "name":  "FHAir-Mac.vst3.zip",
+                                            "size":  10132720,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-air/releases/download/v0.1.0/FHAir-Mac.vst3.zip"
+                                        },
+                                        {
+                                            "name":  "FHAir.vst3.zip",
+                                            "size":  4912842,
+                                            "url":  "https://github.com/Faderhaus-vst/fh-air/releases/download/v0.1.0/FHAir.vst3.zip"
                                         }
                                     ]
                      },
